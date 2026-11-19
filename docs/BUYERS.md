@@ -48,6 +48,28 @@ Ordered by the benchmark strategy: teams that need failure-labeled data to train
 - Scale AI
 - AfterQuery
 
+## From the original brief: small Alzheimer's-focused biotechs (users of the search app)
+
+- Acumen Pharmaceuticals
+- AC Immune
+- Alzheon
+- Alector
+- Annovis Bio
+- Anavex Life Sciences
+- Athira Pharma
+- Cognition Therapeutics
+- Denali Therapeutics
+- INmune Bio
+- Prothena
+
+## From the original brief: translational research groups and funders
+
+- Alzheimer's Drug Discovery Foundation (ADDF)
+- Critical Path Institute (C-Path)
+- Gladstone Institutes
+- UK Dementia Research Institute
+- Dementia Discovery Fund
+
 ## Tier 5: pharma data and AI groups (later)
 
 - Eli Lilly (TuneLab)

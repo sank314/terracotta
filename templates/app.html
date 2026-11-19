@@ -27,12 +27,12 @@
       <ul>
         {% for s in analysis %}
           <li>{{ s.text }}
-            {% for i in s.refs[:8] %}<a class="ref" href="#entry-{{ i + 1 }}">[{{ i + 1 }}]</a>{% endfor %}
+            {% for i in s.refs[:8] %}{% set r = results[i] %}<a class="ref" href="{{ r.source_url or '#entry-' ~ (i + 1) }}" {% if r.source_url %}target="_blank" rel="noopener noreferrer"{% endif %} title="Source for [{{ i + 1 }}] {{ r.company_or_program }}">[{{ i + 1 }}]</a>{% endfor %}
             {% if s.refs|length > 8 %}<span class="muted">+{{ s.refs|length - 8 }} more</span>{% endif %}
           </li>
         {% endfor %}
       </ul>
-      <p class="analysis-note">Built only from the entries below. Bracketed numbers jump to the entry each statement comes from, and each entry links to its source.</p>
+      <p class="analysis-note">Built only from the entries below. Each bracketed number opens the source for that entry; the same number marks its card below.</p>
     </div>
 
     <div class="cards">

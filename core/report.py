@@ -78,11 +78,16 @@ def build_pdf(query, results, analysis):
     else:
         story.append(Paragraph("Analysis", S["h2"]))
         for s in analysis:
-            refs = "".join(f" [{i + 1}]" for i in s["refs"][:8])
+            refs = "".join(
+                f' <link href="{escape(results[i]["source_url"])}" color="#B5543A">[{i + 1}]</link>'
+                if results[i]["source_url"] else f" [{i + 1}]"
+                for i in s["refs"][:8]
+            )
             more = f" (+{len(s['refs']) - 8} more)" if len(s["refs"]) > 8 else ""
             story.append(Paragraph(escape(s["text"]) + refs + more, S["bullet"], bulletText="•"))
         story.append(Paragraph(
-            "Every statement above is built from the entries below; the bracketed numbers point to them.",
+            "Every statement above is built from the entries below. Each bracketed number links to that "
+            "entry's source and matches the entry's number.",
             S["small"]))
 
         story.append(Paragraph("Entries", S["h2"]))

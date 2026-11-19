@@ -20,6 +20,12 @@ import os
 import secrets
 from datetime import date
 
+try:  # read .env for local runs; on Railway the variables are set in the dashboard
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 from flask import (
     Flask, Response, jsonify, redirect, render_template, request, session, url_for,
 )

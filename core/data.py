@@ -33,6 +33,18 @@ FIELD_WEIGHTS = {
     "notes": 1,
 }
 
+# Searching one of these words also matches the words it maps to.
+SYNONYMS = {
+    "oncology": ["cancer", "tumor", "tumors", "carcinoma", "leukemia", "lymphoma", "myeloma", "melanoma", "glioblastoma"],
+    "cancer": ["tumor", "tumors", "carcinoma", "leukemia", "lymphoma", "myeloma", "melanoma", "glioblastoma"],
+    "tumor": ["cancer", "tumors", "carcinoma"],
+    "alzheimer": ["alzheimers"],
+    "mouse": ["mice", "murine"],
+    "mice": ["mouse", "murine"],
+    "heart": ["cardiac", "cardiovascular"],
+    "nash": ["nonalcoholic steatohepatitis", "mash"],
+}
+
 STOPWORDS = {
     "the", "a", "an", "and", "or", "of", "in", "for", "to", "with", "on",
     "drug", "drugs", "trial", "trials", "failed", "failure", "why",
@@ -110,11 +122,14 @@ def search(query, entries=None, limit=50):
             words = set(text.split())
             for t in tokens:
                 # whole-word match counts fully, a partial match (e.g. "bace" in "bace1") counts half
-                if t in words:
-                    score += weight
-                    matched.add(t)
-                elif t in text:
-                    score += weight / 2
+                best = 0
+                for alt in [t] + SYNONYMS.get(t, []):
+                    if alt in words or (" " in alt and alt in text):
+                        best = max(best, weight)
+                    elif alt in text:
+                        best = max(best, weight / 2)
+                if best:
+                    score += best
                     matched.add(t)
             if len(tokens) > 1 and phrase and phrase in text:
                 score += weight * 2

@@ -10,7 +10,7 @@ TERRACOTTA_DEV=1 python app.py      # login is skipped in dev mode
 # open http://localhost:5000
 ```
 
-To test the real login locally, copy `.env.example` to `.env`, fill it in, and run without `TERRACOTTA_DEV`. Plain `python app.py` doesn't read `.env` on its own, so export the variables first, for example with `set -a; source .env; set +a`.
+To test the real login locally, copy `.env.example` to `.env`, fill it in, and run `python app.py` without `TERRACOTTA_DEV`. The app reads `.env` automatically.
 
 ## 2. Create the Railway service
 
