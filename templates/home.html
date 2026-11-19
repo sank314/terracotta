@@ -2,7 +2,12 @@
 {% block content %}
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Failed drug programs, cited and checked</p>
+    {# Only claim "checked" once every entry is verified (brief rule: unverified data is labeled unverified). #}
+    {% if dataset.verified and dataset.verified == dataset.entries %}
+      <p class="eyebrow">Failed drug programs, cited and checked</p>
+    {% else %}
+      <p class="eyebrow">Failed drug programs, cited, with expert checks in progress</p>
+    {% endif %}
     <h1>Scientific intelligence.<br><em>Built on what didn't work.</em></h1>
     <p class="lede">
       Terracotta is a record of why drug programs failed: the mechanism, the failure category,

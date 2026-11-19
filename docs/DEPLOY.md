@@ -40,6 +40,8 @@ Service → **Variables**. Use `.env.example` as the checklist:
 
 Never set `TERRACOTTA_DEV` on Railway, because it turns login off.
 
+**Staying quiet before launch:** by default the site tells search engines not to list it (a `noindex` tag, an `X-Robots-Tag` header, and a `robots.txt` that blocks crawlers). People with the link can still open it. When you're ready to go public, add `ALLOW_INDEXING=1`.
+
 To invite someone, add `their@email.com:theircode` to `INVITES`. Railway redeploys, and they can sign in. To remove someone, delete their pair. Their session stops working on their next click.
 
 ## 5. Point helloterra.app at it

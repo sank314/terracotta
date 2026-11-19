@@ -76,9 +76,24 @@ def create_app():
         PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 30,
     )
 
+    # Hidden from search engines until ALLOW_INDEXING=1 is set (i.e. launch day).
+    allow_indexing = os.environ.get("ALLOW_INDEXING") == "1"
+
+    @app.after_request
+    def no_index(resp):
+        if not allow_indexing:
+            resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+        return resp
+
+    @app.route("/robots.txt")
+    def robots():
+        body = "User-agent: *\nAllow: /\n" if allow_indexing else "User-agent: *\nDisallow: /\n"
+        return Response(body, mimetype="text/plain")
+
     @app.context_processor
     def inject():
         return {
+            "allow_indexing": allow_indexing,
             "user": auth.current_user(),
             "is_admin": auth.is_admin(),
             "contact_email": os.environ.get("CONTACT_EMAIL", ""),
