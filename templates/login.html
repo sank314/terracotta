@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Terracotta{% endblock %}
+{% block content %}
+<section class="wrap narrow">
+  <div class="panel">
+    <h1>Sign in</h1>
+    <p class="muted">Terracotta is invite-only. Use the email and invite code you were sent.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" class="stack">
+      <input type="hidden" name="next" value="{{ next }}">
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Invite code<input type="password" name="code" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    {% if contact_email %}<p class="muted small">No invite? <a href="mailto:{{ contact_email }}?subject=Terracotta%20access">Request one</a>.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

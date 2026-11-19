@@ -22,9 +22,11 @@ from flask import Blueprint, request, jsonify
 learning_bp = Blueprint('learning', __name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTCOMES_PATH = os.path.join(BASE_DIR, "terracotta_outcomes.jsonl")
-WEIGHTS_PATH = os.path.join(BASE_DIR, "terracotta_ontology_weights.json")
-FAILURES_PATH = os.path.join(BASE_DIR, "terracotta_failures_100.csv")
+MEMORY_DIR = os.environ.get("MEMORY_DIR", os.path.join(BASE_DIR, "..", "memory"))
+os.makedirs(MEMORY_DIR, exist_ok=True)
+OUTCOMES_PATH = os.path.join(MEMORY_DIR, "outcomes.jsonl")
+WEIGHTS_PATH = os.path.join(MEMORY_DIR, "ontology_weights.json")
+FAILURES_PATH = os.path.join(BASE_DIR, "..", "data", "failures.csv")
 
 # ── ONTOLOGY CATEGORY DEFINITIONS ─────────────────────────────────────────────
 # These map to your existing CSV ontology codes.

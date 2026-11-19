@@ -8,7 +8,9 @@ from groq import Groq
 discovery_bp = Blueprint('discovery', __name__)
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
-client = Groq(api_key=GROQ_API_KEY)
+# No key → no client. synthesize_discoveries() catches the error and the
+# rest of the app keeps running.
+client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 # ── SEARCH SOURCES ────────────────────────────────────────────────────────────
 
@@ -262,7 +264,7 @@ def discover(gene):
     failure_cases = []
     failures_path = os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
-        "terracotta_failures_100.csv"
+        "..", "data", "failures.csv"
     )
     try:
         with open(failures_path, 'r') as f:

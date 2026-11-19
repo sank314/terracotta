@@ -1,0 +1,39 @@
+{# One failed program. Expects `e` (entry) and `n` (1-based number). #}
+<article class="card" id="entry-{{ n }}">
+  <header class="card-head">
+    <div>
+      <div class="card-num">[{{ n }}]</div>
+      <h3>{{ e.company_or_program }}</h3>
+      <div class="card-sub">{{ e.target }} · {{ e.indication }} · {{ e.year }}</div>
+    </div>
+    <div class="badges">
+      {% if e.is_verified %}
+        <span class="badge badge-ok" title="Checked by {{ e.checked_by or 'unknown' }} on {{ e.checked_date or 'unknown date' }}">✓ Verified</span>
+      {% else %}
+        <span class="badge badge-warn" title="Not yet checked by an expert">Unverified</span>
+      {% endif %}
+      <span class="badge badge-conf conf-{{ e.confidence_label|lower }}" title="Confidence score from the dataset">Confidence {{ e.confidence or '?' }}/10</span>
+      {% if e.category_code %}<span class="badge badge-cat" title="{{ e.category_label }}">{{ e.category_code }}</span>{% endif %}
+    </div>
+  </header>
+
+  <dl class="fields">
+    <div><dt>Stated failure reason</dt><dd>{{ e.stated_failure_reason or '—' }}</dd></div>
+    <div><dt>Mechanistic assessment</dt><dd>{{ e.mechanistic_assessment or '—' }}</dd></div>
+    <div class="two">
+      <div><dt>Failure category</dt><dd>{{ e.ontology_category or '—' }}</dd></div>
+      <div><dt>Preclinical model</dt><dd>{{ e.preclinical_model_used or '—' }}</dd></div>
+    </div>
+    {% if e.notes %}<div><dt>Notes</dt><dd>{{ e.notes }}</dd></div>{% endif %}
+  </dl>
+
+  <footer class="card-foot">
+    {% if e.source_url %}
+      <a href="{{ e.source_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>
+    {% else %}<span class="muted">No source listed</span>{% endif %}
+    <span class="verif-line">
+      {% if e.is_verified %}Checked by {{ e.checked_by or 'unknown' }} · {{ e.checked_date or 'undated' }}
+      {% else %}Not yet expert-checked{% endif %}
+    </span>
+  </footer>
+</article>

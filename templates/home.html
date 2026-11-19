@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Failed drug programs, cited and checked</p>
+    <h1>Scientific intelligence.<br><em>Built on what didn't work.</em></h1>
+    <p class="lede">
+      Terracotta is a record of why drug programs failed: the mechanism, the failure category,
+      the preclinical model that pointed the wrong way, and the source behind every claim.
+    </p>
+    <div class="hero-actions">
+      {% if user %}
+        <a class="btn" href="{{ url_for('search_page') }}">Open search</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('login') }}">Sign in with an invite</a>
+        {% if contact_email %}<a class="btn btn-ghost" href="mailto:{{ contact_email }}?subject=Terracotta%20access">Request access</a>{% endif %}
+      {% endif %}
+    </div>
+    <div class="stats">
+      <div><strong>{{ dataset.entries }}</strong><span>failed programs</span></div>
+      <div><strong>{{ dataset.indications }}</strong><span>indications</span></div>
+      <div><strong>{{ dataset.years }}</strong><span>readouts covered</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap how">
+  <div class="step"><span>1</span><h3>Search</h3><p>Type a target, drug, company, disease, or preclinical model.</p></div>
+  <div class="step"><span>2</span><h3>Read</h3><p>Get matching failed programs and a short analysis. Each claim points to the entry and source it came from.</p></div>
+  <div class="step"><span>3</span><h3>Check</h3><p>Every entry shows whether an expert has verified it, and who. Download the whole thing as a PDF.</p></div>
+</section>
+{% endblock %}

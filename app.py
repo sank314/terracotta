@@ -1,0 +1,177 @@
+"""
+Terracotta web app.
+
+Routes
+  /              home page (public)
+  /app           search (invite-only)
+  /app/report.pdf?q=...   PDF report for a search
+  /api/search?q=...       same search as JSON
+  /health        uptime check for Railway (public)
+  /login, /logout
+  /admin/queries query log (ADMIN_EMAILS only)
+  /api/engines/...        discovery, serendipity and learning engines (login required)
+
+Run locally:  TERRACOTTA_DEV=1 python app.py
+"""
+
+import csv
+import io
+import os
+import secrets
+from datetime import date
+
+from flask import (
+    Flask, Response, jsonify, redirect, render_template, request, session, url_for,
+)
+
+from core import auth, querylog
+from core.data import FAILURES, build_analysis, search, stats
+from core.report import build_pdf
+
+ENGINE_STATUS = {}
+
+
+def register_engines(app):
+    """
+    Plug the engines in as blueprints under /api/engines. A broken or
+    unconfigured engine is reported on /health instead of taking the
+    whole site down.
+    """
+    engines = [
+        ("discovery", "engines.discovery", "discovery_bp"),
+        ("serendipity", "engines.serendipity", "serendipity_bp"),
+        ("learning", "engines.recursive_learning", "learning_bp"),
+    ]
+    for name, module, attr in engines:
+        try:
+            mod = __import__(module, fromlist=[attr])
+            bp = getattr(mod, attr)
+            bp.before_request(auth.require_login_api)
+            app.register_blueprint(bp, url_prefix="/api/engines")
+            ENGINE_STATUS[name] = "loaded"
+        except Exception as e:  # noqa: BLE001 — report any failure, keep serving
+            ENGINE_STATUS[name] = f"not loaded: {type(e).__name__}: {e}"
+    if not os.environ.get("GROQ_API_KEY") and ENGINE_STATUS.get("discovery") == "loaded":
+        ENGINE_STATUS["discovery"] = "loaded (no GROQ_API_KEY: AI synthesis off)"
+
+
+def create_app():
+    app = Flask(__name__)
+
+    secret = os.environ.get("SECRET_KEY")
+    if not secret:
+        print("WARNING: SECRET_KEY not set. Using a random key; everyone is logged out on restart.")
+        secret = secrets.token_hex(32)
+    app.config.update(
+        SECRET_KEY=secret,
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=not auth.dev_mode(),
+        PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 30,
+    )
+
+    @app.context_processor
+    def inject():
+        return {
+            "user": auth.current_user(),
+            "is_admin": auth.is_admin(),
+            "contact_email": os.environ.get("CONTACT_EMAIL", ""),
+            "dataset": stats(),
+        }
+
+    # ── public ──────────────────────────────────────────────────────────────
+    @app.route("/")
+    def home():
+        examples = ["Alzheimer's", "BACE1", "sepsis", "transgenic mouse", "obesity"]
+        return render_template("home.html", examples=examples)
+
+    @app.route("/health")
+    def health():
+        return jsonify({
+            "status": "ok",
+            "entries": len(FAILURES),
+            "engines": ENGINE_STATUS,
+            "auth_configured": bool(auth.invites()) or auth.dev_mode(),
+        })
+
+    # ── auth ────────────────────────────────────────────────────────────────
+    @app.route("/login", methods=["GET", "POST"])
+    def login():
+        nxt = request.values.get("next") or url_for("search_page")
+        if not nxt.startswith("/") or nxt.startswith("//"):
+            nxt = url_for("search_page")  # no open redirects
+        error = None
+        if request.method == "POST":
+            email = request.form.get("email", "").strip().lower()
+            code = request.form.get("code", "")
+            if auth.check_invite(email, code):
+                session.clear()
+                session.permanent = True
+                session["email"] = email
+                querylog.log("login", email=email)
+                return redirect(nxt)
+            querylog.log("login_failed", query=email)
+            error = "That email and invite code don't match an invite."
+        return render_template("login.html", error=error, next=nxt)
+
+    @app.route("/logout")
+    def logout():
+        session.clear()
+        return redirect(url_for("home"))
+
+    # ── search ──────────────────────────────────────────────────────────────
+    def run_search(kind):
+        q = request.args.get("q", "").strip()[:200]
+        results = search(q) if q else []
+        if q:
+            querylog.log(kind, query=q, email=auth.current_user(), n_results=len(results))
+        return q, results
+
+    @app.route("/app")
+    @auth.login_required
+    def search_page():
+        q, results = run_search("search")
+        analysis = build_analysis(results)
+        return render_template("app.html", q=q, results=results, analysis=analysis)
+
+    @app.route("/app/report.pdf")
+    @auth.login_required
+    def report_pdf():
+        q, results = run_search("pdf")
+        if not q:
+            return redirect(url_for("search_page"))
+        pdf = build_pdf(q, results, build_analysis(results))
+        slug = "".join(c if c.isalnum() else "-" for c in q.lower()).strip("-")[:40] or "report"
+        return Response(pdf, mimetype="application/pdf", headers={
+            "Content-Disposition": f'attachment; filename="terracotta-{slug}-{date.today()}.pdf"'
+        })
+
+    @app.route("/api/search")
+    @auth.login_required
+    def api_search():
+        q, results = run_search("search")
+        return jsonify({"query": q, "count": len(results), "analysis": build_analysis(results), "results": results})
+
+    # ── admin ───────────────────────────────────────────────────────────────
+    @app.route("/admin/queries")
+    @auth.admin_required
+    def admin_queries():
+        if request.args.get("format") == "csv":
+            rows = querylog.recent(limit=100000)
+            buf = io.StringIO()
+            w = csv.DictWriter(buf, fieldnames=["id", "ts", "email", "kind", "query", "n_results"])
+            w.writeheader()
+            w.writerows(rows)
+            return Response(buf.getvalue(), mimetype="text/csv", headers={
+                "Content-Disposition": f'attachment; filename="terracotta-queries-{date.today()}.csv"'
+            })
+        return render_template("admin.html", rows=querylog.recent(), summary=querylog.summary())
+
+    register_engines(app)
+    return app
+
+
+app = create_app()
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=auth.dev_mode())

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{% if q %}{{ q }} · {% endif %}Terracotta{% endblock %}
+{% block content %}
+<section class="wrap search-section">
+  <form class="search" action="{{ url_for('search_page') }}" method="get" role="search">
+    <input type="search" name="q" value="{{ q }}" placeholder="Target, drug, company, disease, or model (e.g. BACE1)" autofocus aria-label="Search failed programs" maxlength="200">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <div class="chips">
+    <span class="muted">Try:</span>
+    {% for ex in ["Alzheimer's", "BACE1", "sepsis", "transgenic mouse", "obesity", "Pfizer"] %}
+      <a class="chip" href="{{ url_for('search_page', q=ex) }}">{{ ex }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if q %}
+<section class="wrap">
+  {% if results %}
+    <div class="results-head">
+      <h2>{{ results|length }} failed program{{ '' if results|length == 1 else 's' }} for “{{ q }}”</h2>
+      <a class="btn btn-ghost" href="{{ url_for('report_pdf', q=q) }}">Download report as PDF</a>
+    </div>
+
+    <div class="analysis">
+      <h3>Analysis</h3>
+      <ul>
+        {% for s in analysis %}
+          <li>{{ s.text }}
+            {% for i in s.refs[:8] %}<a class="ref" href="#entry-{{ i + 1 }}">[{{ i + 1 }}]</a>{% endfor %}
+            {% if s.refs|length > 8 %}<span class="muted">+{{ s.refs|length - 8 }} more</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="analysis-note">Built only from the entries below. Bracketed numbers jump to the entry each statement comes from, and each entry links to its source.</p>
+    </div>
+
+    <div class="cards">
+      {% for e in results %}{% set n = loop.index %}{% include "_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <h2>No failed programs match “{{ q }}”</h2>
+      <p>The dataset has {{ dataset.entries }} entries so far. Try a broader term, such as a disease instead of a drug name. Searches with no results are logged so we know what to add next.</p>
+    </div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

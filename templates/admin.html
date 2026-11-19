@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Query log · Terracotta{% endblock %}
+{% block content %}
+<section class="wrap">
+  <div class="results-head">
+    <h2>Query log</h2>
+    <a class="btn btn-ghost" href="{{ url_for('admin_queries', format='csv') }}">Download CSV</a>
+  </div>
+  <div class="stats stats-plain">
+    <div><strong>{{ summary.searches }}</strong><span>searches</span></div>
+    <div><strong>{{ summary.users }}</strong><span>people searching</span></div>
+    <div><strong>{{ summary.no_results }}</strong><span>searches with no results</span></div>
+  </div>
+  {% if summary.top %}
+  <h3>Top searches</h3>
+  <p class="chips">{% for t in summary.top %}<span class="chip">{{ t.query }} · {{ t.n }}</span>{% endfor %}</p>
+  {% endif %}
+  <div class="table-wrap">
+    <table class="log">
+      <thead><tr><th>Time (UTC)</th><th>User</th><th>Type</th><th>Query</th><th>Results</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr class="{{ 'zero' if r.kind == 'search' and r.n_results == 0 }}">
+          <td>{{ r.ts.replace('T', ' ')[:19] }}</td><td>{{ r.email or '—' }}</td><td>{{ r.kind }}</td>
+          <td>{{ r.query or '' }}</td><td>{{ '' if r.n_results is none else r.n_results }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="muted">No activity yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
