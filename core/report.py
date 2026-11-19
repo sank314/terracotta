@@ -16,10 +16,11 @@ from reportlab.platypus import (
     HRFlowable, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
 )
 
-TERRACOTTA = colors.HexColor("#B5543A")
-INK = colors.HexColor("#2A211C")
-MUTED = colors.HexColor("#6E625A")
-LINE = colors.HexColor("#E4D9CF")
+BRAND = "#1F5BD8"
+TERRACOTTA = colors.HexColor(BRAND)
+INK = colors.HexColor("#0E1B2E")
+MUTED = colors.HexColor("#5A6A80")
+LINE = colors.HexColor("#E2E9F3")
 AMBER = colors.HexColor("#9A6A12")
 GREEN = colors.HexColor("#2F6B45")
 
@@ -44,7 +45,7 @@ def _link(url):
     if not url:
         return _p("No source listed", "small")
     u = escape(url)
-    return Paragraph(f'<link href="{u}" color="#B5543A">{u}</link>', S["small"])
+    return Paragraph(f'<link href="{u}" color="{BRAND}">{u}</link>', S["small"])
 
 
 def _verification(entry):
@@ -79,7 +80,7 @@ def build_pdf(query, results, analysis):
         story.append(Paragraph("Analysis", S["h2"]))
         for s in analysis:
             refs = "".join(
-                f' <link href="{escape(results[i]["source_url"])}" color="#B5543A">[{i + 1}]</link>'
+                f' <link href="{escape(results[i]["source_url"])}" color="{BRAND}">[{i + 1}]</link>'
                 if results[i]["source_url"] else f" [{i + 1}]"
                 for i in s["refs"][:8]
             )

@@ -1,12 +1,15 @@
 :root {
-  --bg: #FBF7F2;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --ink: #2A211C;
-  --muted: #6E625A;
-  --line: #E8DED4;
-  --terra: #B5543A;
-  --terra-dark: #964129;
-  --terra-tint: #F6E6DF;
+  --ink: #0E1B2E;
+  --muted: #5A6A80;
+  --line: #E2E9F3;
+  /* "terra" kept as the variable name for the brand color; it's blue now */
+  --terra: #1F5BD8;
+  --terra-dark: #1746AB;
+  --terra-tint: #EBF2FF;
+  --sheen: linear-gradient(180deg, #F3F7FF 0%, #FFFFFF 70%);
+  --shadow: 0 1px 2px rgba(14, 27, 46, .04), 0 4px 16px rgba(31, 91, 216, .06);
   --ok: #2F6B45;
   --ok-tint: #E3F0E7;
   --warn: #8A5C0B;
@@ -33,7 +36,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; marg
 .narrow { max-width: 440px; }
 
 /* header / footer */
-.site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+.site-header { border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 5; }
 .header-row { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .wordmark { display: flex; align-items: center; gap: 10px; font: 600 20px var(--serif); color: var(--ink); text-decoration: none; }
 .mark { width: 30px; height: 30px; border-radius: 7px; background: var(--terra); color: var(--bg); display: grid; place-items: center; font: 600 17px var(--serif); }
@@ -55,7 +58,8 @@ nav a:hover { color: var(--terra); }
 .btn-small { padding: 7px 14px; font-size: 14px; }
 
 /* home */
-.hero { padding: 88px 0 56px; }
+.hero { padding: 88px 0 56px; background: var(--sheen); }
+body:has(.search-section) main { background: linear-gradient(180deg, #F3F7FF 0, #FFFFFF 260px); }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 600; color: var(--terra); margin: 0 0 18px; }
 .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 500; letter-spacing: -.01em; max-width: 14em; }
 .hero h1 em { color: var(--terra); font-style: italic; }
@@ -67,7 +71,7 @@ nav a:hover { color: var(--terra); }
 .stats span { color: var(--muted); font-size: 13px; }
 .stats-plain { margin: 8px 0 28px; padding-top: 0; border: 0; }
 .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
 .step span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--terra-tint); color: var(--terra); font-weight: 600; font-size: 14px; margin-bottom: 12px; }
 .step h3 { font-size: 19px; }
 .step p { margin: 0; color: var(--muted); }
@@ -77,7 +81,7 @@ nav a:hover { color: var(--terra); }
 .search { display: flex; gap: 10px; }
 .search input {
   flex: 1; min-width: 0; padding: 14px 18px; font: 16px var(--sans); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow);
 }
 .search input:focus, .stack input:focus { outline: 2px solid var(--terra); outline-offset: 1px; border-color: transparent; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; font-size: 14px; }
@@ -96,7 +100,7 @@ a.chip:hover { border-color: var(--terra); color: var(--terra); }
 
 /* cards */
 .cards { display: grid; gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; scroll-margin-top: 80px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; scroll-margin-top: 80px; box-shadow: var(--shadow); }
 .card:target { border-color: var(--terra); box-shadow: 0 0 0 3px var(--terra-tint); }
 .card-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
 .card-num { font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -121,7 +125,7 @@ a.chip:hover { border-color: var(--terra); color: var(--terra); }
 .empty h2 { font-size: 22px; }
 
 /* login */
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-top: 56px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-top: 56px; box-shadow: var(--shadow); }
 .panel h1 { font-size: 28px; }
 .stack { display: grid; gap: 14px; margin: 20px 0; }
 .stack label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
