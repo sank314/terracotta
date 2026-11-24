@@ -4,22 +4,25 @@
     <div>
       <div class="card-num">[{{ n }}]</div>
       <h3>{{ e.company_or_program }}</h3>
-      <div class="card-sub">{{ e.target }} · {{ e.indication }} · {{ e.year }}</div>
+      <div class="card-sub">{% if e.target %}{{ e.target }} · {% endif %}{{ e.indication }} · {{ e.year }}{% if e.phase %} · {{ e.phase }}{% endif %}{% if e.nct_id %} · {{ e.nct_id }}{% endif %}</div>
     </div>
     <div class="badges">
-      {% if e.is_verified %}
-        <span class="badge badge-ok" title="Checked by {{ e.checked_by or 'unknown' }} on {{ e.checked_date or 'unknown date' }}">✓ Verified</span>
-      {% else %}
-        <span class="badge badge-warn" title="Not yet checked by an expert">Unverified</span>
+      {% if e.is_facts_checked %}
+        <span class="badge badge-ok" title="{{ e.facts_check_method or 'Facts checked against the source' }} ({{ e.facts_checked_date or 'undated' }})">✓ Facts checked</span>
       {% endif %}
-      <span class="badge badge-conf conf-{{ e.confidence_label|lower }}" title="Confidence score from the dataset">Confidence {{ e.confidence or '?' }}/10</span>
+      {% if e.is_verified %}
+        <span class="badge badge-ok" title="Checked by {{ e.checked_by or 'unknown' }} on {{ e.checked_date or 'unknown date' }}">✓ Expert verified</span>
+      {% else %}
+        <span class="badge badge-warn" title="Mechanism and category not yet checked by an expert">Not expert-reviewed</span>
+      {% endif %}
+      {% if e.confidence %}<span class="badge badge-conf conf-{{ e.confidence_label|lower }}" title="Confidence score from the dataset">Confidence {{ e.confidence }}/10</span>{% endif %}
       {% if e.category_code %}<span class="badge badge-cat" title="{{ e.category_label }}">{{ e.category_code }}</span>{% endif %}
     </div>
   </header>
 
   <dl class="fields">
     <div><dt>Stated failure reason</dt><dd>{{ e.stated_failure_reason or '—' }}</dd></div>
-    <div><dt>Mechanistic assessment</dt><dd>{{ e.mechanistic_assessment or '—' }}</dd></div>
+    <div><dt>Mechanistic assessment</dt><dd>{{ e.mechanistic_assessment or '—' }}{% if e.mechanism_status %} <span class="muted">({{ e.mechanism_status }})</span>{% endif %}</dd></div>
     <div class="two">
       <div><dt>Failure category</dt><dd>{{ e.ontology_category or '—' }}</dd></div>
       <div><dt>Preclinical model</dt><dd>{{ e.preclinical_model_used or '—' }}</dd></div>
@@ -30,6 +33,7 @@
   <footer class="card-foot">
     {% if e.source_url %}
       <a href="{{ e.source_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>
+      {% if e.second_source_url %}<a href="{{ e.second_source_url }}" target="_blank" rel="noopener noreferrer">Publication ↗</a>{% endif %}
     {% else %}<span class="muted">No source listed</span>{% endif %}
     <span class="verif-line">
       {% if e.is_verified %}Checked by {{ e.checked_by or 'unknown' }} · {{ e.checked_date or 'undated' }}

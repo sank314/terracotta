@@ -6,7 +6,7 @@ Terracotta gives biotech and AI drug-discovery teams expert-checked, cited analy
 Tagline on the site: "Scientific intelligence. Built on what didn't work."
 
 ## Who it's for
-Small biotechs, AI drug-discovery startups, and translational research groups. Start with Alzheimer's (deepest area in our data: 11 of 100 entries). Oncology is the likely second area.
+Small biotechs, AI drug-discovery startups, and translational research groups. Start with Alzheimer's. Oncology is the likely second area.
 
 ## What v0 does
 A stranger opens helloterra.app/app, types a target, drug, or disease, and gets back in under a minute:
@@ -16,7 +16,7 @@ A stranger opens helloterra.app/app, types a target, drug, or disease, and gets 
 4. A "download report as PDF" button.
 
 ## What we already have (in this repo)
-- `data/failures.csv`: 100 failed-trial entries. Columns: target, indication, company_or_program, year, stated_failure_reason, mechanistic_assessment, preclinical_model_used, ontology_category, confidence, source_url, notes.
+- `data/failures.csv`: 1,000 failed drug programs (905 from ClinicalTrials.gov, 45 FDA rejection letters, 50 checked originals), with every fact checked against its source. `data/controls.csv`: 973 trials that succeeded. See `data/DATA_README.md` for columns, sources and how facts were checked.
 - `data/lincs_cache.npy`, `data/lincs_meta.json`: LINCS gene-perturbation cache.
 - `engines/discovery.py`: searches old and obscure literature (Europe PMC, PubMed) for gene-level signal.
 - `engines/serendipity.py`: surfaces unexpected links using the LINCS cache.

@@ -25,6 +25,7 @@
       <div><strong>{{ dataset.entries }}</strong><span>failed programs</span></div>
       <div><strong>{{ dataset.indications }}</strong><span>indications</span></div>
       <div><strong>{{ dataset.years }}</strong><span>readouts covered</span></div>
+      {% if dataset.facts_checked %}<div><strong>{{ dataset.facts_checked }}</strong><span>facts checked against source</span></div>{% endif %}
     </div>
   </div>
 </section>

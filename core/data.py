@@ -21,9 +21,20 @@ COLUMNS = [
     "verified", "checked_by", "checked_date",
 ]
 
+# Optional columns added with the 1,000-case Atlas (data-1000). Older CSVs without
+# them still load; missing values are blank.
+EXTRA_COLUMNS = [
+    "case_id", "drug", "sponsor", "phase", "nct_id", "source_type", "failure_type",
+    "dossier_cutoff", "outcome_public_by",
+    "facts_checked", "facts_checked_date", "facts_check_method",
+    "second_source_url", "target_source", "mechanism_status", "source_license",
+]
+
 # How much a match in each field counts toward the score.
 FIELD_WEIGHTS = {
     "target": 4,
+    "drug": 4,
+    "nct_id": 4,
     "company_or_program": 4,
     "indication": 3,
     "ontology_category": 2,
@@ -86,12 +97,14 @@ def load_failures(path=FAILURES_PATH):
     entries = []
     with open(path, newline="", encoding="utf-8") as f:
         for i, row in enumerate(csv.DictReader(f)):
-            row = {k: (row.get(k) or "").strip() for k in COLUMNS}
+            row = {k: (row.get(k) or "").strip() for k in COLUMNS + EXTRA_COLUMNS}
             code, label = _split_category(row["ontology_category"])
             row["id"] = i
             row["category_code"] = code
             row["category_label"] = label
             row["is_verified"] = row["verified"].lower() in ("yes", "true", "1", "y")
+            # facts (who, what, when, outcome) checked against the source; separate from expert review
+            row["is_facts_checked"] = row["facts_checked"].lower() in ("yes", "true", "1", "y")
             row["confidence_label"] = _confidence_label(row["confidence"])
             row["_search"] = {k: _norm(row[k]) for k in FIELD_WEIGHTS}
             entries.append(row)
@@ -208,5 +221,6 @@ def stats():
         "years": f"{min(years)}–{max(years)}" if years else "—",
         "entries": len(FAILURES),
         "verified": sum(1 for e in FAILURES if e["is_verified"]),
+        "facts_checked": sum(1 for e in FAILURES if e["is_facts_checked"]),
         "indications": len({e["indication"] for e in FAILURES}),
     }

@@ -49,11 +49,15 @@ def _link(url):
 
 
 def _verification(entry):
+    facts = ""
+    if entry.get("is_facts_checked"):
+        facts = (f'<font color="#2F6B45"><b>FACTS CHECKED</b></font> against source on '
+                 f'{escape(entry.get("facts_checked_date") or "undated")} · ')
     if entry["is_verified"]:
         who = entry["checked_by"] or "unknown"
         when = entry["checked_date"] or "undated"
-        return f'<font color="#2F6B45"><b>VERIFIED</b></font> by {escape(who)} on {escape(when)}'
-    return '<font color="#9A6A12"><b>UNVERIFIED</b></font> — not yet checked by an expert'
+        return facts + f'<font color="#2F6B45"><b>EXPERT VERIFIED</b></font> by {escape(who)} on {escape(when)}'
+    return facts + '<font color="#9A6A12"><b>NOT EXPERT-REVIEWED</b></font> — mechanism and category not yet checked by an expert'
 
 
 def build_pdf(query, results, analysis):
@@ -110,8 +114,9 @@ def build_pdf(query, results, analysis):
                 Paragraph(f"[{i + 1}] {escape(e['company_or_program'])}", S["entry_title"]),
                 Spacer(1, 3),
                 Paragraph(
-                    f"{_verification(e)} · Confidence {escape(e['confidence'] or '?')}/10 "
-                    f"({escape(e['confidence_label'])}) · Category {escape(e['ontology_category'] or '—')}",
+                    f"{_verification(e)}"
+                    + (f" · Confidence {escape(e['confidence'])}/10 ({escape(e['confidence_label'])})" if e['confidence'] else "")
+                    + f" · Category {escape(e['ontology_category'] or '—')}",
                     S["small"]),
                 Spacer(1, 6),
                 grid,
