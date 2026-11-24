@@ -52,6 +52,14 @@
 | `mechanism_status` | Whether the mechanism text exists and who wrote it |
 | `source_license` | ClinicalTrials.gov and openFDA are public domain; ChEMBL targets are CC BY-SA 3.0 |
 
+## Benchmark task candidates
+
+`benchmark_candidates.csv` lists the 392 cases whose outcome became public in 2025 or later: 205 failures and 187 successes, newest first. These are the raw material for time-locked tasks, because older outcomes are likely in models' training data.
+
+- 70 of them (44 failures, 26 successes) became public after June 30, 2026, which is safe even for models with mid-2026 training cutoffs.
+- Before turning one into a task, check the model's published training cutoff and search for a company press release. `outcome_public_by` comes from the registry or a publication, and a press release may have come out earlier.
+- FDA letter dates are the letter date; companies usually announce a rejection within days.
+
 ## Rebuilding it
 
 The scripts are in `pipeline/atlas/`, in run order: `fetch_ctgov.py` → `parse.py` → `refetch.py` → `targets.py` → `crl_rows.py` → `originals.py` → `build.py` → `make_csv.py`. The raw downloads (about 500 MB) are not committed.
