@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{% if q %}{{ q }} · {% endif %}Terracotta{% endblock %}
 {% block content %}
+{% macro pager() %}
+  {% if pages > 1 %}
+  <nav class="pager" aria-label="Pages">
+    {% if page > 1 %}<a class="btn btn-ghost" href="{{ url_for('search_page', q=q or none, page=page - 1) }}">← Previous</a>{% else %}<span></span>{% endif %}
+    <span class="muted">Page {{ page }} of {{ pages }} · entries {{ start + 1 }}–{{ start + shown|length }} of {{ total }}</span>
+    {% if page < pages %}<a class="btn btn-ghost" href="{{ url_for('search_page', q=q or none, page=page + 1) }}">Next →</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+{% endmacro %}
 <section class="wrap search-section">
   <form class="search" action="{{ url_for('search_page') }}" method="get" role="search">
     <input type="search" name="q" value="{{ q }}" placeholder="Target, drug, company, disease, or model (e.g. BACE1)" autofocus aria-label="Search failed programs" maxlength="200">
@@ -36,14 +45,26 @@
     </div>
 
     <div class="cards">
-      {% for e in results %}{% set n = loop.index %}{% include "_card.html" %}{% endfor %}
+      {% for e in shown %}{% set n = start + loop.index %}{% include "_card.html" %}{% endfor %}
     </div>
+    {{ pager() }}
   {% else %}
     <div class="empty">
       <h2>No failed programs match “{{ q }}”</h2>
       <p>The dataset has {{ dataset.entries }} entries so far. Try a broader term, such as a disease instead of a drug name. Searches with no results are logged so we know what to add next.</p>
     </div>
   {% endif %}
+</section>
+{% else %}
+<section class="wrap">
+  <div class="results-head">
+    <h2>All {{ total }} failed programs</h2>
+    <span class="muted">Newest first. Search above to narrow down.</span>
+  </div>
+  <div class="cards">
+    {% for e in shown %}{% set n = start + loop.index %}{% include "_card.html" %}{% endfor %}
+  </div>
+  {{ pager() }}
 </section>
 {% endif %}
 {% endblock %}

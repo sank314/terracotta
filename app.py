@@ -31,7 +31,7 @@ from flask import (
 )
 
 from core import auth, querylog
-from core.data import FAILURES, build_analysis, search, stats
+from core.data import FAILURES, browse, build_analysis, search, stats
 from core.report import build_pdf
 
 ENGINE_STATUS = {}
@@ -141,19 +141,31 @@ def create_app():
         return redirect(url_for("home"))
 
     # ── search ──────────────────────────────────────────────────────────────
-    def run_search(kind):
+    PAGE_SIZE = 50
+
+    def run_search(kind, limit=50):
         q = request.args.get("q", "").strip()[:200]
-        results = search(q) if q else []
-        if q:
+        results = search(q, limit=limit) if q else []
+        if q and request.args.get("page", 1, type=int) in (None, 1):  # log a search once, not per page
             querylog.log(kind, query=q, email=auth.current_user(), n_results=len(results))
         return q, results
 
     @app.route("/app")
     @auth.login_required
     def search_page():
-        q, results = run_search("search")
+        # With a search: every match. Without one: the whole dataset, newest first.
+        q, results = run_search("search", limit=None)
         analysis = build_analysis(results)
-        return render_template("app.html", q=q, results=results, analysis=analysis)
+        if not q:
+            results = browse()
+        total = len(results)
+        pages = max(1, -(-total // PAGE_SIZE))
+        page = min(max(request.args.get("page", 1, type=int) or 1, 1), pages)
+        start = (page - 1) * PAGE_SIZE
+        return render_template(
+            "app.html", q=q, results=results, analysis=analysis,
+            shown=results[start:start + PAGE_SIZE], start=start, total=total, page=page, pages=pages,
+        )
 
     @app.route("/app/report.pdf")
     @auth.login_required

@@ -154,6 +154,13 @@ def search(query, entries=None, limit=50):
     return [public(e) for _, _, e in scored[:limit]]
 
 
+def browse(entries=None):
+    """Every entry, newest first, for the browse view shown when there is no search."""
+    entries = FAILURES if entries is None else entries
+    ordered = sorted(entries, key=lambda e: (-int(e["year"] or 0) if e["year"].isdigit() else 0, e["company_or_program"].lower()))
+    return [public(e) for e in ordered]
+
+
 def build_analysis(results):
     """
     A short written summary of the matched entries.

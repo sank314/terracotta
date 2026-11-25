@@ -152,3 +152,6 @@ a.chip:hover { border-color: var(--terra); color: var(--terra); }
   .search .btn { width: 100%; }
   nav { gap: 14px; }
 }
+
+/* pages for browse and long result lists */
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 24px 0 48px; font-size: 14px; }
