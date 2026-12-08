@@ -1,0 +1,8 @@
+{
+  "_readme": "Copy to bench/models.json and fill in. 'training_cutoff' must be the date the provider publishes for that exact model; a model is only scored on tasks whose outcome became public after it. API keys go in .env (ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY), never in this file.",
+  "models": [
+    {"name": "Claude (fill in exact model)", "provider": "anthropic", "model": "FILL-IN-MODEL-ID", "training_cutoff": "YYYY-MM-DD"},
+    {"name": "GPT (fill in exact model)", "provider": "openai", "model": "FILL-IN-MODEL-ID", "training_cutoff": "YYYY-MM-DD"},
+    {"name": "Gemini (fill in exact model)", "provider": "google", "model": "FILL-IN-MODEL-ID", "training_cutoff": "YYYY-MM-DD"}
+  ]
+}

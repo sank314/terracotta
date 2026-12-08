@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Benchmark · Terracotta{% endblock %}
+{% macro row(r, rank) %}
+<tr>
+  <td>{{ rank }}</td>
+  <td><strong>{{ r.name }}</strong>{% if r.note %}<div class="muted small">{{ r.note }}</div>{% endif %}</td>
+  <td class="num">{{ "%.1f"|format(r.all.accuracy * 100) }}%<div class="muted small">{{ "%.0f"|format(r.all.accuracy_low * 100) }}–{{ "%.0f"|format(r.all.accuracy_high * 100) }}%</div></td>
+  <td class="num">{{ "%.3f"|format(r.all.brier) }}</td>
+  <td class="num">{{ r.all.n }}{% if r.too_few %}<div class="muted small">too few to rank</div>{% endif %}</td>
+  <td>{{ r.training_cutoff or "—" }}</td>
+</tr>
+{% endmacro %}
+{% block content %}
+<section class="hero hero-small">
+  <div class="wrap">
+    <p class="eyebrow">Terracotta Bench</p>
+    <h1>Which AI can call a drug trial before it reads out?</h1>
+    <p class="lede">Every task is a real Phase 2 or 3 trial. The model sees the design and says how likely the trial is to fail. The grade is the result in the public registry.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="results-head"><h2>Leaderboard</h2><span class="muted small">Updated {{ results.generated or "—" }} · {{ results.tasks }} tasks · {{ "%.0f"|format((results.share_failed or 0) * 100) }}% of them failed</span></div>
+  {% if not models %}
+  <div class="notice">
+    <strong>No AI model has been scored yet.</strong> The tasks and the scoring code are finished; the first runs of frontier models are next.
+    The rows below are baselines that use no knowledge at all. A model has to beat them to show it knows anything.
+  </div>
+  {% endif %}
+  <div class="table-wrap">
+    <table class="log board">
+      <thead><tr><th>#</th><th>Model</th><th class="num">Accuracy<div class="small">95% range</div></th><th class="num">Brier score<div class="small">lower is better</div></th><th class="num">Tasks scored</th><th>Training cutoff</th></tr></thead>
+      <tbody>
+        {% for r in models %}{{ row(r, loop.index) }}{% endfor %}
+        {% if models %}<tr class="divider"><td colspan="6">Baselines</td></tr>{% endif %}
+        {% for r in baselines %}{{ row(r, "·") }}{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="analysis-note">Accuracy counts a call as right when the model put the true outcome above 50%. The Brier score also rewards being confident only when right: 0 is perfect, and 0.25 is what you get by saying 50% every time. A model is scored only on trials whose outcome became public more than {{ results.margin_days or 30 }} days after its training cutoff. <a href="{{ url_for('method_page') }}">Full method and limits</a>.</p>
+</section>
+
+<section class="wrap">
+  <div class="results-head"><h2>The {{ tasks|length }} public tasks</h2><span class="muted small">Half failed, half succeeded, picked by hash rather than by hand</span></div>
+  <div class="cards">
+    {% for t in tasks %}
+    <details class="card task">
+      <summary>
+        <span class="task-main"><strong>{{ t.drug }}</strong> · {{ t.indication }}<span class="card-sub">{{ t.sponsor }} · {{ t.phase }} · outcome public by {{ t.outcome_public_by }}</span></span>
+        <span class="badge {{ 'badge-warn' if t.answer == 'failed' else 'badge-ok' }}">{{ 'Failed' if t.answer == 'failed' else 'Succeeded' }}</span>
+      </summary>
+      <dl class="fields">
+        {% if t.dossier.title %}<div><dt>Trial</dt><dd>{{ t.dossier.title }}</dd></div>{% endif %}
+        <div class="two">
+          <div><dt>Design</dt><dd>{{ [t.dossier.design.allocation, t.dossier.design.model, t.dossier.design.masking]|select|join(", ")|lower|replace("_", " ") or "—" }}</dd></div>
+          <div><dt>Dossier cutoff</dt><dd>{{ t.dossier_cutoff }}</dd></div>
+        </div>
+        {% if t.dossier.primary_outcomes %}<div><dt>Primary outcome asked about</dt><dd>{% for o in t.dossier.primary_outcomes %}{{ o.measure or "[withheld]" }}{% if o.time_frame %} <span class="muted">({{ o.time_frame }})</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
+        <div><dt>What happened</dt><dd>{{ t.what_happened }}</dd></div>
+      </dl>
+      <footer class="card-foot"><a href="{{ t.source_url }}" target="_blank" rel="noopener noreferrer">Registry record ↗</a><span class="verif-line">{{ t.task_id }}</span></footer>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -19,3 +19,7 @@ cloudflare/node_modules/
 cloudflare/.dev.vars
 cloudflare/pylock.toml
 cloudflare/uv.lock
+
+# Benchmark: raw model answers stay local
+bench/results/raw/
+bench/models.json

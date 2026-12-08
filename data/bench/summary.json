@@ -1,0 +1,12 @@
+{
+ "tasks": 378,
+ "failed": 191,
+ "succeeded": 187,
+ "public": 30,
+ "private": 348,
+ "outcome_public_from": "2025-01-09",
+ "outcome_public_to": "2026-11-20",
+ "after_2026_06_30": 68,
+ "with_redactions": 56,
+ "fda_letters_left_out": 14
+}

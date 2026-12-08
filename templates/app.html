@@ -41,7 +41,7 @@
   {% else %}
     <div class="empty">
       <h2>No failed programs match “{{ q }}”</h2>
-      <p>The dataset has {{ dataset.entries }} entries so far. Try a broader term, such as a disease instead of a drug name. Searches with no results are logged so we know what to add next.</p>
+      <p>The dataset has {{ dataset.entries }} entries so far. Try a broader term, such as a disease instead of a drug name.{% if log_stored %} Searches with no results are logged so we know what to add next.{% endif %}</p>
     </div>
   {% endif %}
 </section>

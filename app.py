@@ -3,6 +3,8 @@ Terracotta web app.
 
 Routes
   /              home page (public)
+  /bench         benchmark leaderboard and the public tasks (public)
+  /method        how tasks are built and scored, limits, neutrality policy (public)
   /app           search (invite-only)
   /app/report.pdf?q=...   PDF report for a search
   /api/search?q=...       same search as JSON
@@ -31,7 +33,7 @@ from flask import (
     Flask, Response, jsonify, redirect, render_template, request, session, url_for,
 )
 
-from core import auth, querylog
+from core import auth, bench, querylog
 from core.data import FAILURES, build_analysis, search, stats
 
 ENGINE_STATUS = {}
@@ -113,6 +115,8 @@ def create_app():
             "contact_email": os.environ.get("CONTACT_EMAIL", ""),
             "dataset": stats(),
             "pdf_available": PDF_AVAILABLE,
+            "bench": bench.SUMMARY,
+            "log_stored": querylog.stored(),
         }
 
     # ── public ──────────────────────────────────────────────────────────────
@@ -120,6 +124,16 @@ def create_app():
     def home():
         examples = ["Alzheimer's", "BACE1", "sepsis", "transgenic mouse", "obesity"]
         return render_template("home.html", examples=examples)
+
+    @app.route("/bench")
+    def bench_page():
+        models, baselines = bench.leaderboard()
+        return render_template("bench.html", models=models, baselines=baselines,
+                               results=bench.RESULTS, tasks=bench.PUBLIC_TASKS)
+
+    @app.route("/method")
+    def method_page():
+        return render_template("method.html", results=bench.RESULTS)
 
     @app.route("/health")
     def health():

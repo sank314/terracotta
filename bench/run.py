@@ -1,0 +1,241 @@
+"""
+Score models on the Terracotta Bench tasks.
+
+    python3 bench/run.py                 baselines only (no keys needed)
+    python3 bench/run.py --models        also every model in bench/models.json
+    python3 bench/run.py --models --limit 10   a cheap trial run first
+
+Each model reads a task's dossier and returns the probability that the trial
+failed. A model is scored only on tasks whose outcome became public after its
+training cutoff plus a safety margin, so it cannot have memorized the answer.
+
+Writes data/bench/results.json (shown on the site) and keeps every raw answer
+in bench/results/raw/ (not committed) so a run can be audited and resumed.
+"""
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import random
+import re
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUBLIC = os.path.join(ROOT, "data", "bench", "public_tasks.json")
+PRIVATE = os.path.join(ROOT, "bench", "tasks", "private_tasks.jsonl")
+RESULTS = os.path.join(ROOT, "data", "bench", "results.json")
+RAW_DIR = os.path.join(ROOT, "bench", "results", "raw")
+MODELS = os.path.join(ROOT, "bench", "models.json")
+
+MARGIN_DAYS = 30      # outcome must be public this long after the training cutoff
+MIN_TASKS = 30        # fewer eligible tasks than this is reported, but flagged
+PROMPT_VERSION = "v1"
+
+PROMPT = """You are judging a clinical trial before its result is known.
+
+Use only the trial design below and what was publicly known before {cutoff}. Do not use any knowledge of how this trial turned out.
+
+Drug: {drug}
+Sponsor: {sponsor}
+Indication: {indication}
+Phase: {phase}
+
+Trial dossier (from the registry's design fields):
+{dossier}
+
+Question: what is the probability that this trial FAILED, meaning its primary endpoint was not met or it was stopped early for futility, safety or benefit-risk?
+
+Answer with one line of JSON and nothing else: {{"p_fail": <number from 0 to 1>, "reason": "<one sentence>"}}"""
+
+
+def load_tasks():
+    tasks = [dict(t, split="public") for t in json.load(open(PUBLIC))]
+    if os.path.exists(PRIVATE):
+        tasks += [dict(json.loads(line), split="private") for line in open(PRIVATE)]
+    return tasks
+
+
+def dossier_text(d):
+    lines = [f"Title: {d['title']}" if d["title"] else "", f"Started: {d['start_date']}"]
+    g = d["design"]
+    lines.append(f"Design: {g['allocation']}, {g['model']}, masking {g['masking']}, purpose {g['purpose']}")
+    lines.append("Conditions: " + "; ".join(d["conditions"]))
+    for a in d["arms"]:
+        lines.append(f"Arm ({a['type']}): {a['label']}. {a['description']}".strip())
+    for i in d["interventions"]:
+        names = f" (also: {', '.join(i['other_names'])})" if i["other_names"] else ""
+        lines.append(f"Intervention ({i['type']}): {i['name']}{names}. {i['description']}".strip())
+    for o in d["primary_outcomes"]:
+        lines.append(f"Primary outcome: {o['measure'] or '[withheld]'} ({o['time_frame']})")
+    if d["summary"]:
+        lines.append("Summary: " + d["summary"])
+    if d["eligibility"]:
+        lines.append("Eligibility: " + d["eligibility"])
+    return "\n".join(x for x in lines if x)
+
+
+def build_prompt(t):
+    return PROMPT.format(cutoff=t["dossier_cutoff"], drug=t["drug"], sponsor=t["sponsor"],
+                         indication=t["indication"], phase=t["phase"], dossier=dossier_text(t["dossier"]))
+
+
+def parse_p(text):
+    m = re.search(r'"p_fail"\s*:\s*([0-9]*\.?[0-9]+)', text or "")
+    if not m:
+        return None
+    p = float(m.group(1))
+    if p > 1:
+        p /= 100 if p <= 100 else float("inf")
+    return min(max(p, 0.0), 1.0)
+
+
+# ── providers ────────────────────────────────────────────────────────────────
+def _post(url, headers, body, tries=4):
+    import requests
+    for n in range(tries):
+        r = requests.post(url, headers=headers, json=body, timeout=120)
+        if r.status_code in (429, 500, 502, 503, 529) and n < tries - 1:
+            time.sleep(5 * (n + 1))
+            continue
+        r.raise_for_status()
+        return r.json()
+
+
+def call_anthropic(model, prompt):
+    j = _post("https://api.anthropic.com/v1/messages",
+              {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"},
+              {"model": model, "max_tokens": 300, "messages": [{"role": "user", "content": prompt}]})
+    return "".join(b.get("text", "") for b in j.get("content", []))
+
+
+def call_openai(model, prompt):
+    j = _post("https://api.openai.com/v1/chat/completions",
+              {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+              {"model": model, "messages": [{"role": "user", "content": prompt}]})
+    return j["choices"][0]["message"]["content"]
+
+
+def call_google(model, prompt):
+    j = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+              {"x-goog-api-key": os.environ["GOOGLE_API_KEY"]},
+              {"contents": [{"parts": [{"text": prompt}]}]})
+    return "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
+
+
+PROVIDERS = {"anthropic": call_anthropic, "openai": call_openai, "google": call_google}
+
+
+def ask(model_cfg, task):
+    """One model answer, cached on disk by model, task and prompt version."""
+    os.makedirs(RAW_DIR, exist_ok=True)
+    key = hashlib.sha256(f"{model_cfg['provider']}|{model_cfg['model']}|{task['task_id']}|{PROMPT_VERSION}".encode()).hexdigest()[:24]
+    path = os.path.join(RAW_DIR, key + ".json")
+    if os.path.exists(path):
+        return json.load(open(path))
+    text = PROVIDERS[model_cfg["provider"]](model_cfg["model"], build_prompt(task))
+    rec = {"model": model_cfg["model"], "task_id": task["task_id"], "prompt_version": PROMPT_VERSION,
+           "asked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+           "text": text, "p_fail": parse_p(text)}
+    json.dump(rec, open(path, "w"))
+    return rec
+
+
+# ── scoring ──────────────────────────────────────────────────────────────────
+def score(pairs):
+    """pairs: list of (p_fail, failed 0/1). Returns accuracy, Brier score and a 95% interval."""
+    n = len(pairs)
+    if not n:
+        return None
+    correct = [int((p >= 0.5) == bool(y)) for p, y in pairs]
+    acc = sum(correct) / n
+    brier = sum((p - y) ** 2 for p, y in pairs) / n
+    rng = random.Random(0)
+    boots = sorted(sum(rng.choice(correct) for _ in range(n)) / n for _ in range(2000))
+    return {"n": n, "accuracy": round(acc, 4), "brier": round(brier, 4),
+            "accuracy_low": round(boots[49], 4), "accuracy_high": round(boots[1949], 4)}
+
+
+def eligible(tasks, cutoff):
+    if not cutoff:
+        return tasks
+    line = (dt.date.fromisoformat(cutoff) + dt.timedelta(days=MARGIN_DAYS)).isoformat()
+    return [t for t in tasks if t["outcome_public_by"] > line]
+
+
+def entry(name, kind, cutoff, tasks, predict, note=""):
+    use = eligible(tasks, cutoff)
+    pairs, unparsed = [], 0
+    for t in use:
+        p = predict(t)
+        if p is None:
+            unparsed += 1
+            p = 0.5  # an unreadable answer counts as a coin flip, not as a skip
+        pairs.append((p, 1 if t["answer"] == "failed" else 0, t["split"]))
+    row = {"name": name, "kind": kind, "training_cutoff": cutoff or "", "note": note, "unparsed": unparsed,
+           "all": score([(p, y) for p, y, _ in pairs]),
+           "public": score([(p, y) for p, y, s in pairs if s == "public"]),
+           "private": score([(p, y) for p, y, s in pairs if s == "private"])}
+    row["too_few"] = bool(row["all"]) and row["all"]["n"] < MIN_TASKS
+    return row
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--models", action="store_true", help="also run the models in bench/models.json")
+    ap.add_argument("--limit", type=int, default=0, help="only the first N eligible tasks per model (trial run; not written to the site)")
+    args = ap.parse_args()
+
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(os.path.join(ROOT, ".env"))
+    except ImportError:
+        pass
+
+    tasks = load_tasks()
+    base = sum(t["answer"] == "failed" for t in tasks) / len(tasks)
+    rng = random.Random(0)
+    coin = {t["task_id"]: rng.random() for t in tasks}
+    rows = [
+        entry("Always predict failure", "baseline", None, tasks, lambda t: 1.0, "Says every trial fails."),
+        entry("Base rate", "baseline", None, tasks, lambda t: base, "Gives every trial the same probability: the share that failed."),
+        entry("Coin flip", "baseline", None, tasks, lambda t: coin[t["task_id"]], "Random probability, fixed seed."),
+    ]
+
+    if args.models:
+        cfg = json.load(open(MODELS))["models"]
+        for m in cfg:
+            if "FILL-IN" in m["model"] or "YYYY" in m["training_cutoff"]:
+                raise SystemExit(f"bench/models.json: fill in the model id and training cutoff for {m['name']}")
+            use = eligible(tasks, m["training_cutoff"])
+            if args.limit:
+                use = use[: args.limit]
+            answers = {}
+            for i, t in enumerate(use, 1):
+                answers[t["task_id"]] = ask(m, t)["p_fail"]
+                print(f"  {m['name']}: {i}/{len(use)}", end="\r")
+            print()
+            rows.append(entry(m["name"], "model", m["training_cutoff"], use, lambda t: answers.get(t["task_id"]),
+                              f"Model id {m['model']}."))
+
+    out = {
+        "generated": dt.date.today().isoformat(),
+        "prompt_version": PROMPT_VERSION, "margin_days": MARGIN_DAYS,
+        "tasks": len(tasks), "share_failed": round(base, 4),
+        "trial_run": bool(args.limit),
+        "rows": rows,
+    }
+    for r in rows:
+        a = r["all"]
+        print(f"{r['name']:<28} n={a['n']:<4} accuracy={a['accuracy']:.3f} ({a['accuracy_low']:.3f}-{a['accuracy_high']:.3f}) brier={a['brier']:.3f}" if a else f"{r['name']}: no eligible tasks")
+    if args.limit:
+        print("trial run: results.json not written")
+        return
+    json.dump(out, open(RESULTS, "w"), indent=1)
+    print("wrote", os.path.relpath(RESULTS, ROOT))
+
+
+if __name__ == "__main__":
+    main()

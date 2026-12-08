@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Terracotta{% endblock %}</title>
-  <meta name="description" content="Scientific intelligence. Built on what didn't work.">
+  <meta name="description" content="Terracotta Bench: an independent benchmark that grades AI models on real drug-trial outcomes.">
   {% if not allow_indexing %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,10 @@
     <div class="wrap header-row">
       <a class="wordmark" href="{{ url_for('home') }}"><span class="mark">T</span>Terracotta</a>
       <nav>
+        <a href="{{ url_for('bench_page') }}">Benchmark</a>
+        <a href="{{ url_for('method_page') }}">Method</a>
         {% if user %}
-          <a href="{{ url_for('search_page') }}">Search</a>
+          <a href="{{ url_for('search_page') }}">Atlas search</a>
           {% if is_admin %}<a href="{{ url_for('admin_queries') }}">Query log</a>{% endif %}
           <a href="{{ url_for('logout') }}" class="muted">Sign out</a>
         {% else %}
@@ -29,7 +31,7 @@
   </header>
   <main>{% block content %}{% endblock %}</main>
   <footer class="site-footer">
-    <div class="wrap">Terracotta · Scientific intelligence. Built on what didn't work.</div>
+    <div class="wrap">Terracotta Bench · An independent benchmark for AI in drug development · <a href="{{ url_for('method_page') }}#neutrality">Neutrality policy</a></div>
   </footer>
 </body>
 </html>

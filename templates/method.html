@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Method · Terracotta{% endblock %}
+{% block content %}
+<section class="wrap prose">
+  <p class="eyebrow">Method</p>
+  <h1>How Terracotta Bench works, and where it's weak</h1>
+  <p class="lede">A benchmark is only worth trusting if you can see how it was made. This page says what we do, what we haven't done yet, and what we will never do.</p>
+
+  <h2>What a task is</h2>
+  <p>One task is one industry-sponsored Phase 2 or 3 drug trial. The model gets the drug, sponsor, indication, phase and the trial's design as written in ClinicalTrials.gov: arms, interventions, masking, the primary outcome being measured and who could enroll. It answers one question: how likely is it that this trial failed?</p>
+  <p>"Failed" means the trial finished and no primary efficacy result reached p ≤ 0.05, or it was stopped early for futility, safety or benefit-risk. "Succeeded" means a primary endpoint was met. There are {{ bench.tasks }} tasks: {{ bench.failed }} failed and {{ bench.succeeded }} succeeded, so always guessing "fail" scores about half.</p>
+
+  <h2>How we keep answers out of the model's memory</h2>
+  <ul>
+    <li><strong>Time-locking.</strong> Every task records the earliest date we know its outcome was public. A model is scored only on tasks whose outcome became public more than {{ results.margin_days or 30 }} days after the model's published training cutoff.</li>
+    <li><strong>Design-only dossiers.</strong> The dossier leaves out the trial's status, how many patients it reached, its stop reason, its end dates and its results.</li>
+    <li><strong>Leak scan.</strong> Registry text is sometimes edited after a trial ends. Any field that mentions how the trial went is removed; {{ bench.with_redactions }} tasks had a field removed this way.</li>
+    <li><strong>A private set.</strong> {{ bench.public }} tasks are public. The other {{ bench.private }} are held back so they can't be trained on.</li>
+  </ul>
+
+  <h2>How answers are graded</h2>
+  <p>The grade comes from the registry record, pulled twice through two different interfaces; a case was dropped unless both pulls agreed. We report accuracy with a 95% range, and the Brier score, which rewards a model for being confident only when it is right. An answer we can't read counts as a 50% guess, not a skip.</p>
+
+  <h2>Where it's weak today</h2>
+  <ul>
+    <li><strong>No expert has reviewed the tasks.</strong> Facts are checked against sources; whether each task is a fair question has not been checked by a drug developer.</li>
+    <li><strong>"Public by" dates can be late.</strong> They come from the registry or a publication. A company press release may have come out earlier, which would let a model see the answer. Tasks close to a model's cutoff are the most at risk.</li>
+    <li><strong>The dossier is thin.</strong> It holds the trial's design, not the preclinical data or earlier trial results a real analyst would read. Richer dossiers are the next version.</li>
+    <li><strong>Small numbers for new models.</strong> Only {{ bench.after_2026_06_30 }} tasks have outcomes public after June 2026, so a model with a recent cutoff is scored on few trials and its range is wide.</li>
+    <li><strong>Registry results only.</strong> Trials that never post results aren't here, and p ≤ 0.05 on a primary endpoint is a blunt measure of success.</li>
+    <li><strong>Yes or no, not why.</strong> Grading whether a model can explain why a program failed needs expert rubrics, which don't exist yet.</li>
+  </ul>
+
+  <h2 id="neutrality">Neutrality policy</h2>
+  <ol>
+    <li>Paying us never changes a public score. Paid private evaluations and the public leaderboard are kept separate.</li>
+    <li>Every model on the public board is run with the same prompt and the same scoring code.</li>
+    <li>No one sees the private tasks' answers before a run, including the companies we score.</li>
+    <li>We publish the method, the public tasks and every known weakness on this page, and we date every change.</li>
+    <li>We don't bet or trade on trial outcomes, and we don't sell trading signals.</li>
+  </ol>
+
+  <h2>The Failure Atlas</h2>
+  <p>The benchmark draws on a record of {{ "{:,}".format(dataset.entries) }} failed drug programs from ClinicalTrials.gov, FDA complete response letters and published trial reports. Every entry links to its source and its facts were checked against it. Mechanism and failure-category notes exist for only 50 entries; they were drafted with AI and no expert has reviewed them, and each entry is labeled that way.</p>
+
+  {% if contact_email %}<p>Questions, corrections or a model you want scored: <a href="mailto:{{ contact_email }}?subject=Terracotta%20Bench">{{ contact_email }}</a>.</p>{% endif %}
+</section>
+{% endblock %}

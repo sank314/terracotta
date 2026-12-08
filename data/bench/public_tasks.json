@@ -1,0 +1,2278 @@
+[
+ {
+  "task_id": "TB-NCT04931563",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Anifrolumab",
+  "sponsor": "AstraZeneca",
+  "indication": "Active Systemic Lupus Erythematosus",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Multicentre, Randomised, Double-blind, Placebo-controlled, Phase III Study Evaluating the Efficacy and Safety of Anifrolumab in Asian Participants With Active Systemic Lupus Erythematosus",
+   "acronym": "",
+   "start_date": "2021-09-13",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Active Systemic Lupus Erythematosus"
+   ],
+   "arms": [
+    {
+     "label": "placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Placebo will be administered via controlled IV infusion pump into a peripheral vein over a minimum of 30 minutes Q4W from Week 0 to Week 48. Each dose must be at least 14 days apart."
+    },
+    {
+     "label": "anifrolumab",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Anifrolumab will be administered via controlled IV infusion pump into a peripheral vein over a minimum of 30 minutes Q4W from Week 0 to Week 48. Each dose must be at least 14 days apart."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "BIOLOGICAL",
+     "name": "Anifrolumab",
+     "other_names": [],
+     "description": "Intravenous infusion (IV)"
+    },
+    {
+     "type": "DRUG",
+     "name": "placebo",
+     "other_names": [],
+     "description": "Intravenous infusion (IV)"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Difference in Proportion of Participants Who Are Responders Between Anifrolumab and Placebo",
+     "time_frame": "Week 52"
+    }
+   ],
+   "summary": "The purpose of this study is to evaluate the efficacy and safety of an intravenous treatment regimen of anifrolumab versus placebo in Asian participants with active systemic lupus erythematosus (SLE).",
+   "eligibility": ""
+  },
+  "dossier_cutoff": "2025-04-06",
+  "outcome_public_by": "2026-05-20",
+  "answer": "failed",
+  "what_happened": "Primary endpoint not met (registry results): Difference in Proportion of Participants Who Are Responders Between Anifrolumab and Placebo (p = >0.999)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04931563",
+  "redacted_fields": [
+   "eligibility"
+  ]
+ },
+ {
+  "task_id": "TB-NCT05350969",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "CDR132L",
+  "sponsor": "Cardior Pharmaceuticals GmbH",
+  "indication": "Myocardial Infarction, Acute",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "Phase 2, Multicenter, Randomized, Parallel, 3-arm, Placebo-controlled Study to Assess Efficacy and Safety of CDR132L in Patients With Reduced Left Ventricular Ejection Fraction (≤ 45%) After Myocardial Infarction",
+   "acronym": "HF-REVERT",
+   "start_date": "2022-07-11",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Myocardial Infarction, Acute",
+    "Heart Failure, Left Sided"
+   ],
+   "arms": [
+    {
+     "label": "CDR132L 5 mg",
+     "type": "EXPERIMENTAL",
+     "description": "CDR132L 5 mg/kg body weight intravenous in single dose on Day 1, Day 29 and Day 57"
+    },
+    {
+     "label": "CDR132L 10 mg",
+     "type": "EXPERIMENTAL",
+     "description": "CDR132L 10 mg/kg body weight intravenous in single dose on Day 1, Day 29 and Day 57"
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Placebo intravenous in single dose on Day 1, Day 29 and Day 57"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "CDR132L",
+     "other_names": [],
+     "description": "CDR132L is a synthetic antisense oligonucleotide (ASO) and a selective inhibitor of microRNA-132-3p (miR-132). miR-132 in cardiomyocytes is a central switch affecting the expression of genes that are crucially involved in maladaptive cardiac remodeling, transformation, and pathological cardiac …"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo to CDR132L",
+     "other_names": [],
+     "description": "Placebo to CDR132L"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Percent Change From Baseline in LVESVI (Left Ventricular End-systolic Volume Index) at Month 6",
+     "time_frame": "Baseline (Day 1), Month 6"
+    }
+   ],
+   "summary": "This is a Phase 2, multicenter, randomized, parallel, 3-arm, placebo-controlled study to assess efficacy and safety of CDR132L in patients with reduced Left Ventricular Ejection Fraction (LVEF) (≤ 45%) after myocardial infarction (MI). This study consists of a screening period (to occur at least 3 days after MI diagnosis), a 6-month double-blind period, and a 6-month extension period with the End of Study (EOS) Visit at Day 360/Month 12.\nTwo dosages of CDR132L will be tested against placebo on their effects on patients, who just had a heart attack in addition to standard care. The aim of the study is to show that CDR132L is safe and effective to improve heart failure in such patients.",
+   "eligibility": "Main Inclusion Criteria:\n1. Male or female patients, aged ≥ 30 to ≤ 80 years at the date of signing informed consent which is defined as the beginning of the Screening Period.\n2. Spontaneous acute mycardial infarction (AMI) (type I) based on the universal MI definition with randomization to occur no later than 14 days after index event diagnosis.\n3. Patient with a LVEF ≤ 45% as measured by ECHO after MI diagnosis (STEMI or NSTEMI).\n4. Patient with previous MI events in history can be included.\n5. Patient with body weight of ≤ 120 kg.\n6. N-terminal pro B-type natriuretic peptide level ≥ 125 pg/ml and < 8000 pg/ml at screening.\n7. Patient with STEMI/NSTEMI who underwent percutaneous coronary intervention for this event.\nExclusion Criteria:\n1. A woman of childbearing potential (WOCBP).\n2. Patient with HF of non-ischemic origin; e.g., myocarditis, alcoholic cardiomyopathy.\n3. Patient with New York Heart Association (NYHA) class IV at screening or randomization.\n4. Patient has any planned cardiac intervention (angiogram without angioplasty is acceptable) or any other planned surgery after the Screening Period.\n5. Patient has severe valvular heart disease.\n6. Patient has systolic BP < 90 mmHg or > 180 mmHg, diastolic BP < 50 mmHg or > 110 mmHg, and/or heart rate < 50 or > 100 beats/minute at screening or randomization.\n7. Patient with an estimated glomerular filtration rate < 30 mL/min/1.73 m2 or on dialysis.\n8. Patient with hepatic insufficiency classified as Child-Pugh B or …"
+  },
+  "dossier_cutoff": "2024-09-25",
+  "outcome_public_by": "2026-05-10",
+  "answer": "failed",
+  "what_happened": "Primary endpoint not met (registry results): Percent Change From Baseline in LVESVI (Left Ventricular End-systolic Volume Index) at Month 6 (p = 0.257); Percent Change From Baseline in LVESVI (Left Ventricular End-systolic Volume Index) at Month 6 (p = 0.371)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05350969",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05357755",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "JNJ-77242113",
+  "sponsor": "Janssen Research & Development, LLC",
+  "indication": "Plaque Psoriasis",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2a Multicenter, Randomized, Double-blind, Placebo-controlled Study to Evaluate the Efficacy, Safety, and Tolerability of an Oral Tablet Formulation of JNJ-77242113 for the Treatment of Moderate-to-Severe Plaque Psoriasis",
+   "acronym": "SUMMIT",
+   "start_date": "2022-06-13",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Plaque Psoriasis"
+   ],
+   "arms": [
+    {
+     "label": "Group 1: JNJ-77242113 Dose 1",
+     "type": "EXPERIMENTAL",
+     "description": "Participants will receive JNJ-77242113 Dose 1 as delayed release tablets orally once daily from Week 0 through Week 16."
+    },
+    {
+     "label": "Group 2: JNJ-77242113 Dose 2",
+     "type": "EXPERIMENTAL",
+     "description": "Participants will receive JNJ-77242113 Dose 2 as delayed release tablets orally once daily from Week 0 through Week 16."
+    },
+    {
+     "label": "Group 3: Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Participants will receive oral dose of matching placebo once daily from Week 0 through Week 16."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "JNJ-77242113",
+     "other_names": [
+      "PN-21235,",
+      "PN-235"
+     ],
+     "description": "JNJ-77242113 will be administered orally as delayed release tablets."
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Matching placebo will be administered orally as delayed release tablets."
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Percentages of Participants Who Achieved at Least 75 Percent (%) Improvement From Baseline in Psoriasis Area and Severity Index (PASI 75) Score at Week 16",
+     "time_frame": "Baseline (Week 0), Week 16"
+    }
+   ],
+   "summary": "The purpose of the study is to evaluate the efficacy of an oral tablet formulation of JNJ-77242113 compared with placebo in participants with moderate-to-severe plaque psoriasis.",
+   "eligibility": "Inclusion Criteria:\n* Participant has a diagnosis of plaque psoriasis, with or without psoriatic arthritis, for at least 26 weeks prior to the first administration of study intervention\n* Participant has a total Body Surface Area (BSA) greater than or equal to (>=) 10 percentage (%) at screening and baseline\n* Participant has a total Psoriasis Area and Severity Index (PASI) >= 12 at screening and baseline\n* Participant has a total Investigator's Global Assessment (IGA) >= 3 at screening and baseline\n* Participant be a candidate for phototherapy or systemic treatment for plaque psoriasis\nExclusion Criteria:\n* Participant has a nonplaque form of psoriasis (for example, erythrodermic, guttate, or pustular)\n* Participant has current drug-induced psoriasis (for example, a new onset of psoriasis or an exacerbation of psoriasis from beta blockers, calcium channel blockers, or lithium)\n* Participant have previously received any other therapeutic agent directly targeted to interleukin 23 (including but not limited to guselkumab, tildrakizumab, or risankizumab)\n* Participant has received any therapeutic agent directly targeted to interleukin 17 (IL-17), interleukin 17 receptor (IL-17R) or interleukin 12/23 (IL-12/23) (including but not limited to secukinumab, ixekizumab, brodalumab, or ustekinumab) or has received biological therapy targeting tumor necrosis factor (TNF) (including, but not limited to adalimumab, infliximab, or etanercept) within 12 weeks or 5 half-lives, whichever is …"
+  },
+  "dossier_cutoff": "2023-03-22",
+  "outcome_public_by": "2026-05-05",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Percentages of Participants Who Achieved at Least 75 Percent (%) Improvement From Baseline in Psoriasis Area and Severity Index (PASI 75) Score at Week 16 (p = =0.002); Percentages of Participants Who Achieved at Least 75 Percent (%) Improvement From Baseline in Psoriasis Area and Severity Index (PASI 75) Score at Week 16 (p = <0.001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05357755",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05039515",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "IPN60130",
+  "sponsor": "Clementia Pharmaceuticals Inc.",
+  "indication": "Fibrodysplasia Ossificans Progressiva",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2 Study to Assess the Efficacy and Safety of 2 Dosage Regimens of Oral Fidrisertib (IPN60130) for the Treatment of Fibrodysplasia Ossificans Progressiva in Male and Female Paediatric and Adult Participants.",
+   "acronym": "FALKON",
+   "start_date": "2021-12-01",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Fibrodysplasia Ossificans Progressiva"
+   ],
+   "arms": [
+    {
+     "label": "IPN60130 high dosage",
+     "type": "EXPERIMENTAL",
+     "description": "Oral capsule, swallowed whole or sprinkled onto food, once daily"
+    },
+    {
+     "label": "IPN60130 low dosage",
+     "type": "EXPERIMENTAL",
+     "description": "Oral capsule, swallowed whole or sprinkled onto food, once daily"
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Oral capsule, swallowed whole or sprinkled onto food, once daily"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "IPN60130",
+     "other_names": [
+      "Fidrisertib"
+     ],
+     "description": "Immediate-release capsule containing high dose of the drug substance."
+    },
+    {
+     "type": "DRUG",
+     "name": "IPN60130",
+     "other_names": [
+      "Fidrisertib"
+     ],
+     "description": "Immediate-release capsule containing low dose of the drug substance."
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Placebo will be supplied as powder filled hard capsules"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Annualized change in HO volume as assessed by low-dose WBCT (excluding the head) in treated participants receiving IPN60130 compared with placebo.",
+     "time_frame": "From baseline to 12 months"
+    },
+    {
+     "measure": "Incidence of Adverse Events / Serious Adverse Events (AEs/SAE)",
+     "time_frame": "From baseline until the end of study (63 months)"
+    },
+    {
+     "measure": "Change from baseline in clinically significant abnormal values in laboratory parameters (haematology, biochemistry, and urinalysis)",
+     "time_frame": "From baseline until the end of study (63 months)"
+    },
+    {
+     "measure": "Change from baseline in physical examination findings",
+     "time_frame": "From baseline until the end of study (63 months)"
+    }
+   ],
+   "summary": "Fibrodysplasia Ossificans Progressiva (FOP) is a rare, severely disabling disease characterized by the presence of bone in soft tissue where bone normally does not exist, known as Heterotopic Ossification (HO). It is often associated with painful, recurrent episodes of soft tissue swelling (flare-ups) that lead to abnormal stiffening and immobility (ankyloses) of major joints with cumulative and irreversible loss of movement and disability.\nThis study will evaluate the efficacy of 2 dosing regimens of IPN60130 in inhibiting new HO volume compared with placebo (a dummy treatment) in adult and paediatric participants with FOP. It will be assessed by a scan (provides internal images of the body) called low dose Whole Body Computed Tomography (WBCT), excluding head.\nAdults and participants 5 years of age or older are also eligible for a sub study to evaluate HO lesions assessed by another type of scan, Fluorine-18-labelled natrium fluoride Positron Emission Tomography-Computed Tomography ([18F]NaF PET-CT ).",
+   "eligibility": ""
+  },
+  "dossier_cutoff": "2025-09-25",
+  "outcome_public_by": "2026-04-24",
+  "answer": "failed",
+  "what_happened": "Trial terminated. Reason given in the registry: \"Following the planned FALKON Part A primary analysis, the study did not meet its primary endpoint of reducing heterotopic ossification (HO) volume compared with placebo and met predefined futility criteria.\"",
+  "source_url": "https://clinicaltrials.gov/study/NCT05039515",
+  "redacted_fields": [
+   "eligibility"
+  ]
+ },
+ {
+  "task_id": "TB-NCT05411367",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "SI-614",
+  "sponsor": "Seikagaku Corporation",
+  "indication": "Dry Eye Disease",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Multicenter, Randomized, Double-masked and Placebo-controlled Study Evaluating the Efficacy and Safety of SI-614 Ophthalmic Solution in Patients With Dry Eye",
+   "acronym": "SIDE",
+   "start_date": "2022-07-28",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Dry Eye Disease"
+   ],
+   "arms": [
+    {
+     "label": "SI-614",
+     "type": "EXPERIMENTAL",
+     "description": "One drop of study drug was instilled in each eye 4 times daily for 84 days"
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "One drop of study drug was instilled in each eye 4 times daily for 84 days"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "SI-614",
+     "other_names": [
+      "Chemically modified sodium hyaluronate"
+     ],
+     "description": "One drop of study drug was instilled in each eye 4 times daily for 84 days"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [
+      "Vehicle"
+     ],
+     "description": "One drop of study drug was instilled in each eye 4 times daily for 84 days"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Change From Baseline to Day 29 in Corneal Fluorescein Staining Score in the Study Eye",
+     "time_frame": "29 days"
+    }
+   ],
+   "summary": "The purpose of this study is to evaluate the efficacy and safety of SI-614 ophthalmic solution compared with placebo in patients with dry eye",
+   "eligibility": "Inclusion Criteria:\n* Have history of dry eye in both eyes for at least 6 months prior to Visit 1.\n* Have used and/or desired to use an artificial tear substitute for dry eye symptoms within 6 months prior to Visit 1.\n* If a female of childbearing potential, have a negative urine pregnancy test at Visit 1 and will be using an adequate method of birth control throughout the study period.\nExclusion Criteria:\n* Have any clinically significant slit lamp findings at Visit 1 or Visit 2, including active blepharitis, meibomian gland dysfunction, lid margin inflammation or ocular allergies that requires therapeutic treatment and/or, in the opinion of the investigator, may interfere with the study parameters.\n* Be diagnosed with an ongoing ocular infection (bacterial, viral or fungal), or active ocular inflammation (eg, follicular conjunctivitis) at Visit 1 or Visit 2.\n* Have had any ocular surgical procedure within 12 months prior to Visit 1, or have any scheduled ocular surgical procedure during the study period.\n* Be a female who is pregnant, nursing an infant, or planning a pregnancy.\n* Have a known allergy and/or sensitivity to the study drug or its components.\n* Have a condition or is in a situation that, in the opinion of the investigator, may put the patient at significant risk, may confound the study results, or may interfere significantly with the patients' participation in the study."
+  },
+  "dossier_cutoff": "2023-03-01",
+  "outcome_public_by": "2026-01-16",
+  "answer": "failed",
+  "what_happened": "Primary endpoint not met (registry results): Change From Baseline to Day 29 in Corneal Fluorescein Staining Score in the Study Eye (p = 0.315)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05411367",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05128942",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Tildacerfont",
+  "sponsor": "Spruce Biosciences",
+  "indication": "Congenital Adrenal Hyperplasia",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2 Study to Evaluate the Safety, Efficacy and Pharmacokinetics of SPR001 (Tildacerfont) in Children Aged 2 to 17 Years With Congenital Adrenal Hyperplasia (CAH)",
+   "acronym": "",
+   "start_date": "2021-12-10",
+   "design": {
+    "allocation": "NON_RANDOMIZED",
+    "model": "SEQUENTIAL",
+    "masking": "NONE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Congenital Adrenal Hyperplasia",
+    "21-OHD"
+   ],
+   "arms": [
+    {
+     "label": "Cohort 1: Age 11-17 Treatment with Tildacerfont",
+     "type": "EXPERIMENTAL",
+     "description": "50 mg daily for 12 consecutive weeks."
+    },
+    {
+     "label": "Cohort 2: Age 11-17 Treatment with Tildacerfont",
+     "type": "EXPERIMENTAL",
+     "description": "200 mg daily for 12 consecutive weeks."
+    },
+    {
+     "label": "Cohort 3: Age 2-10 Treatment with Tildacerfont",
+     "type": "EXPERIMENTAL",
+     "description": "50, 100, or 200 mg daily for 12 consecutive weeks."
+    },
+    {
+     "label": "Cohort 4: Age >/= 18 Treatment with Tildacerfont",
+     "type": "EXPERIMENTAL",
+     "description": "200 mg twice daily for 4 consecutive weeks."
+    },
+    {
+     "label": "Cohort 5: Age >/= 18 Treatment with Tildacerfont",
+     "type": "EXPERIMENTAL",
+     "description": "300 or 400 mg twice daily for 4 consecutive weeks."
+    },
+    {
+     "label": "Cohort 6: Age 11-17 Treatment with Tildacerfont",
+     "type": "EXPERIMENTAL",
+     "description": "200 mg twice daily for 4 consecutive weeks."
+    },
+    {
+     "label": "Cohort 7: Age 2-10 Treatment with Tildacerfont",
+     "type": "EXPERIMENTAL",
+     "description": "200 mg twice daily for 4 consecutive weeks."
+    },
+    {
+     "label": "Cohort 8: Age 11-17 Treatment with Tildacerfont",
+     "type": "EXPERIMENTAL",
+     "description": "300 or 400 mg twice daily for 4 consecutive weeks."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Tildacerfont",
+     "other_names": [
+      "SPR001"
+     ],
+     "description": "Oral tablet formulation taken once daily in combination with glucocorticoid therapy."
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Number of Participants With Treatment-emergent Adverse Event (TEAE) as Assessed by Common Terminology Criteria for Adverse Events (CTCAE) Version 5.0",
+     "time_frame": "12 weeks"
+    }
+   ],
+   "summary": "An investigation of the safety and efficacy of tildacerfont in participants with CAH.",
+   "eligibility": "Inclusion Criteria:\n* Male and female subjects aged 2+\n* Diagnosis of CAH due to 21-hydroxylase deficiency (OHD) and/or elevated 17- hydroxyprogesterone (OHP) requiring ongoing GC replacement since diagnosis\n* Stable dose of GC replacement for at least 1 month prior to screening\nExclusion Criteria:\n* History of bilateral adrenalectomy or hypopituitarism\n* Clinically significant unstable medical conditions, illness, or chronic diseases\n* History of active bleeding disorders"
+  },
+  "dossier_cutoff": "2024-08-01",
+  "outcome_public_by": "2025-12-24",
+  "answer": "failed",
+  "what_happened": "Trial terminated. Reason given in the registry: \"The SPR001-203 clinical trial did not achieve the primary efficacy endpoint of the absolute change in daily GC dose from baseline at week 24. It was decided to terminate the SPR001-205 in response to the SPR001-203 efficacy data.\"",
+  "source_url": "https://clinicaltrials.gov/study/NCT05128942",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04090411",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Induction- PF-06480605 SC + Chronic- PF-06480605 SC",
+  "sponsor": "Hoffmann-La Roche",
+  "indication": "Moderate to Severe Ulcerative Colitis",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2B, Multicenter, Randomized, Double-Blind, Placebo-Controlled Dose-Ranging Study to Evaluate The Efficacy, Safety, and Pharmacokinetics of PF-06480605 in Adult Participants With Moderate To Severe Ulcerative Colitis",
+   "acronym": "",
+   "start_date": "2019-12-19",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Moderate to Severe Ulcerative Colitis"
+   ],
+   "arms": [
+    {
+     "label": "Cohort 1",
+     "type": "EXPERIMENTAL",
+     "description": "Induction - Placebo SC Q4W, (sub-cutaneous every 4 weeks) Chronic- PF-06480605 50 mg SC Q4W"
+    },
+    {
+     "label": "Cohort 2",
+     "type": "EXPERIMENTAL",
+     "description": "Induction - Placebo SC Q4W, Chronic- PF-06480605 150 mg SC Q4W"
+    },
+    {
+     "label": "Cohort 3",
+     "type": "EXPERIMENTAL",
+     "description": "Induction - Placebo SC Q4W, Chronic- PF-06480605 450 mg SC Q4W"
+    },
+    {
+     "label": "Cohort 4",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Induction- PF-06480605 50 mg SC Q4W, Chronic- PF-06480605 50 mg SC Q4W"
+    },
+    {
+     "label": "Cohort 5",
+     "type": "EXPERIMENTAL",
+     "description": "Induction- PF-06480605 150 mg SC Q4W, Chronic- PF-06480605 50 mg SC Q4W"
+    },
+    {
+     "label": "Cohort 6",
+     "type": "EXPERIMENTAL",
+     "description": "Induction- PF-06480605 150 mg SC Q4W, Chronic- PF-06480605 150 mg SC Q4W"
+    },
+    {
+     "label": "Cohort 7",
+     "type": "EXPERIMENTAL",
+     "description": "Induction- PF-06480605 450 mg SC Q4W, Chronic- PF-06480605 50 mg SC Q4W"
+    },
+    {
+     "label": "Cohort 8",
+     "type": "EXPERIMENTAL",
+     "description": "Induction- PF-06480605 450 mg SC Q4W, Chronic- PF-06480605 150 mg SC Q4W"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Induction- PF-06480605 50 mg SC Q4W",
+     "other_names": [],
+     "description": "PF-06480605"
+    },
+    {
+     "type": "DRUG",
+     "name": "Induction- PF-06480605 150 mg SC Q4W",
+     "other_names": [],
+     "description": "PF-06480605"
+    },
+    {
+     "type": "DRUG",
+     "name": "Induction- PF-06480605 450 mg SC Q4W",
+     "other_names": [],
+     "description": "PF-06480605"
+    },
+    {
+     "type": "OTHER",
+     "name": "Induction- Placebo SC Q4W",
+     "other_names": [],
+     "description": "0 mg Placebo"
+    },
+    {
+     "type": "DRUG",
+     "name": "Chronic- PF-06480605 50 mg SC Q4W",
+     "other_names": [],
+     "description": "PF-06480605"
+    },
+    {
+     "type": "DRUG",
+     "name": "Chronic- PF-06480605 150 mg SC Q4W",
+     "other_names": [],
+     "description": "PF-06480605"
+    },
+    {
+     "type": "DRUG",
+     "name": "Chronic- PF-06480605 450 mg SC Q4W",
+     "other_names": [],
+     "description": "PF-06480605"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Induction Period: Percentage of Participants Who Achieved Clinical Remission at Week 14",
+     "time_frame": "At Week 14"
+    },
+    {
+     "measure": "Induction Period: Number of Participants With Treatment-Emergent Adverse Events (TEAEs)",
+     "time_frame": "From initiation of study treatment to either first dose in the chronic period or end of safety follow-up, whichever …"
+    },
+    {
+     "measure": "Induction Period: Number of Participants With Serious Adverse Events (SAEs)",
+     "time_frame": "From initiation of study treatment to either first dose in the chronic period or end of safety follow-up, whichever …"
+    },
+    {
+     "measure": "",
+     "time_frame": "From initiation of study treatment to either first dose in the chronic period or end of safety follow-up, whichever …"
+    }
+   ],
+   "summary": "This phase 2b study is designed to have all subjects go into a 12 week induction period to compare different doses of study drug against placebo. After induction is complete all subjects will receive active therapy for 40 weeks, followed by a 12 week follow up period.",
+   "eligibility": ""
+  },
+  "dossier_cutoff": "2022-10-24",
+  "outcome_public_by": "2025-12-16",
+  "answer": "failed",
+  "what_happened": "Primary endpoint not met (registry results): Induction Period: Percentage of Participants Who Achieved Clinical Remission at Week 14 (p = 0.0545); Induction Period: Percentage of Participants Who Achieved Clinical Remission at Week 14 (p = 0.0823); Induction Period: Percentage of Participants Who Achieved Clinical Remission at Week 14 (p = 0.0642)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04090411",
+  "redacted_fields": [
+   "primary outcome",
+   "eligibility"
+  ]
+ },
+ {
+  "task_id": "TB-NCT06153420",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "CIN-103",
+  "sponsor": "CinPhloro Pharma, LLC",
+  "indication": "Irritable Bowel Syndrome With Diarrhea",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled, Multicenter, Parallel-Group Study to Evaluate the Efficacy, Safety, and Tolerability of CIN-103 in Adults With Irritable Bowel Syndrome With Predominant Diarrhea (IBS-D)",
+   "acronym": "",
+   "start_date": "2023-12-28",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Irritable Bowel Syndrome With Diarrhea"
+   ],
+   "arms": [
+    {
+     "label": "CIN-103 BID Dose 1",
+     "type": "EXPERIMENTAL",
+     "description": "CIN-103 Dose 1, administered as 2 x CIN-103 capsules and 2 x matching placebo per dose. Two doses per day."
+    },
+    {
+     "label": "CIN-103 BID Dose 2",
+     "type": "EXPERIMENTAL",
+     "description": "CIN-103 Dose 2, administered as 4 x CIN-103 capsules per dose. Two doses per day."
+    },
+    {
+     "label": "Placebo for CIN-103 BID",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Placebo for CIN-103, administered as 4 x matching placebo capsules per dose. Two doses per day."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "CIN-103",
+     "other_names": [],
+     "description": "CIN-103 BID"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Placebo for CIN-103 BID"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Occurrence of meeting Study Composite Responder status for an adult subject with IBS-D.",
+     "time_frame": "12 weeks of Double Blind Treatment Period"
+    }
+   ],
+   "summary": "The goal of this clinical trial is to evaluate if the study drug, CIN-103, can help reduce the symptoms associated with irritable bowel syndrome with predominant diarrhea (IBS-D) in adult patients. The main questions it aims to answer are:\n* To evaluate the efficacy of CIN-103 on symptoms of IBS-D when given to patients with IBS-D compared to a placebo.\n* To evaluate the safety and tolerability of CIN-103 when given to patients with IBS-D compared to a placebo\nParticipants will attend the following visits:\n* Screening Period (1 Visit)\n* Baseline Period (1 Visit)\n * Will complete daily diary and other Patient Reported Outcomes (PROs) as described in the protocol to assess eligibility for continued participation.\n* 12-Week Treatment Period (5 Visits)\n * Study drug taken twice daily by mouth.\n * Will complete daily diaries and other PROs as described in the protocol.\n* Follow- Up Period (1 Visit)\nResearchers will compare CIN-103 Dose 1, CIN-103 Dose 2, and placebo, to evaluate the clinical response to multiple dose strengths of CIN-103 relative to placebo on abdominal pain and stool consistency along with safety and tolerability.",
+   "eligibility": "* Inclusion Criteria:\n 1. Are adult male and female subjects ≥ 18 years of age;\n 2. Have a body mass index between 18 and 45 kg/m2, inclusive at Screening;\n 3. Meet Rome IV Criteria for IBS-D by subject self-report of recurrent abdominal pain that is associated with ≥ 2 of the following over the last ≥ 6 months, with frequency of at least 1 day per week over the last 3 months (on average) before enrollment:\n 1. Related to defecation;\n 2. Associated with a change in frequency of stool; and/or\n 3. Associated with a change in form (appearance of stool).\n 4. Based on Investigator interview of subject's symptoms over the last 3 months, have ≥ 25% of bowel movements (BMs) with Bristol Stool Scale (BSS) Type 6 or 7 (loose or watery stools) and < 25% of BMs with BSS Type 1 or 2 (lumpy or hard stools) per the Rome IV Criteria for IBS-D;\n 5. In the opinion of the Investigator, are on a stable diet for ≥ 4 weeks prior to Screening and are not planning to change lifestyle, exercise, and/or diet that may impact symptoms of IBS-D during study participation;\n 6. Have a fecal calprotectin ≤ 100 mcg/g at the Screening Visit or Visit 2; Note: A single normal test result is adequate for study eligibility. If subjects are rescreened within 12 months, there is no need for repeat fecal calprotectin sample collection and testing. However, subjects who fail screening due to a fecal calprotectin level > 100 mcg/g are not eligible for re-screening. Note: Repeat Fecal calprotectin may be considered …"
+  },
+  "dossier_cutoff": "2025-01-26",
+  "outcome_public_by": "2025-12-15",
+  "answer": "failed",
+  "what_happened": "Trial terminated. Reason given in the registry: \"The study was terminated due to lack of efficacy compared to placebo.\"",
+  "source_url": "https://clinicaltrials.gov/study/NCT06153420",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05872620",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Orforglipron",
+  "sponsor": "Eli Lilly and Company",
+  "indication": "Obesity",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Phase 3, Randomized, Double-Blind Study to Investigate the Efficacy and Safety of Once-Daily Oral LY3502970 Compared With Placebo in Adult Participants With Obesity or Overweight and Type 2 Diabetes (ATTAIN-2)",
+   "acronym": "ATTAIN-2",
+   "start_date": "2023-06-05",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Obesity",
+    "Overweight",
+    "Type 2 Diabetes"
+   ],
+   "arms": [
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Participants received matching placebo capsule orally once daily (QD). Treatment was initiated with placebo corresponding to 1 milligram (mg) equivalent to Orforglipron, with dose escalation every 4 weeks to maintain blinding, and was continued through Week 72, unless dose modification was required."
+    },
+    {
+     "label": "6 mg Orforglipron QD",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received oral orforglipron capsule once daily. Treatment was initiated at 1 mg once daily, with dose escalation every 4 weeks to a target dose of 6 mg, which was maintained through Week 72, unless dose modification was required."
+    },
+    {
+     "label": "12 mg Orforglipron QD",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received oral orforglipron capsule once daily. Treatment was initiated at 1 mg once daily, with dose escalation every 4 weeks to a target dose of 12 mg, which was maintained through Week 72, unless dose modification was required."
+    },
+    {
+     "label": "36 mg Orforglipron QD",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received oral orforglipron capsule once daily. Treatment was initiated at 1 mg once daily, with dose escalation every 4 weeks to a target dose of 36 mg, which was maintained through Week 72, unless dose modification was required."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Orforglipron",
+     "other_names": [
+      "LY3502970"
+     ],
+     "description": "Administered orally"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Administered orally"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Percent Change From Baseline in Body Weight",
+     "time_frame": "Baseline, Week 72"
+    }
+   ],
+   "summary": "This study will investigate the safety and efficacy of once daily oral treatment with orforglipron compared with placebo on body weight in adult participants with obesity or overweight and type 2 diabetes. The study will last about 77 weeks and may include up to 22 visits.",
+   "eligibility": "Inclusion Criteria:\n* Have a body mass index (BMI) ≥27.0 kilogram/square meter (kg/m²).\n* Have a history of at least 1 self-reported unsuccessful dietary effort to lose body weight.\n* Have a diagnosis of Type 2 Diabetes (T2D), with HbA1c ≥7% (≥53 mmol/mol) to ≤10% (86 mmol/mol) and are on stable treatment for T2D for at least 90 days prior to screening, consisting of:\n * either diet/exercise alone or\n * up to 3 oral antihyperglycemic medications (excluding dipeptidyl peptidase IV inhibitors (DPP-4i) or glucagon-like peptide-1 (GLP-1) receptor agonists (RA).\nExclusion Criteria:\n* Have Type 1 Diabetes (T1D), history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.\n* Have a self-reported change in body weight >5 kg (11 pounds) within 90 days prior to screening.\n* Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema (for example, laser photocoagulation or intravitreal injections of anti-vascular endothelial growth factor inhibitors).\n* Have family (first-degree relative) or personal history of medullary thyroid cancer (MTC) or multiple endocrine neoplasia 2 (MEN2) syndrome.\n* Have had a history of chronic or acute pancreatitis."
+  },
+  "dossier_cutoff": "2025-08-07",
+  "outcome_public_by": "2025-11-20",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Percent Change From Baseline in Body Weight (p = <.001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05872620",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05727878",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "KPI-012",
+  "sponsor": "Combangio, Inc",
+  "indication": "Persistent Corneal Epithelial Defect",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Study to Evaluate Safety and Efficacy of KPI-012 Ophthalmic Solution in Participants With Persistent Corneal Epithelial Defect (PCED)",
+   "acronym": "CHASE",
+   "start_date": "2023-02-07",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Persistent Corneal Epithelial Defect"
+   ],
+   "arms": [
+    {
+     "label": "Cohort 1, Arm 1",
+     "type": "EXPERIMENTAL",
+     "description": "KPI-012 High Dose KPI-012 Ophthalmic Solution 3 U/mL 1 drop 4 times/day for 56 days"
+    },
+    {
+     "label": "Cohort 2, Arm 1",
+     "type": "EXPERIMENTAL",
+     "description": "KPI-012 Low Dose KPI-012 Ophthalmic Solution 1 U/mL 1 drop 4 times/day for 56 days"
+    },
+    {
+     "label": "Cohort 2, Arm 2",
+     "type": "EXPERIMENTAL",
+     "description": "KPI-012 High Dose KPI-012 Ophthalmic Solution 3 U/mL 1 drop 4 times/day for 56 days"
+    },
+    {
+     "label": "Cohort 2, Arm 3",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "KPI-012 Vehicle KPI-012 Ophthalmic Solution 0 U/mL 1 drop 4 times/day for 56 days"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "KPI-012",
+     "other_names": [],
+     "description": "KPI-012 is a secretome product composed of biologically active components secreted from human bone marrow-derived mesenchymal stem cells"
+    },
+    {
+     "type": "DRUG",
+     "name": "KPI-012 Vehicle",
+     "other_names": [],
+     "description": "KPI-012 formulation with no active drug"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Response status",
+     "time_frame": "Day 56"
+    }
+   ],
+   "summary": "The primary objective of the study is to investigate the safety and efficacy of KPI-012 compared to vehicle in participants who have a documented clinical diagnosis of PCED.",
+   "eligibility": "Inclusion Criteria:\n1. Have PCED for at least 7 days prior due to an underlying condition such as diabetic keratopathy, herpetic eye disease, severe dry eye disease, limbal stem cell deficiency, infectious keratitis, neurotrophic keratitis, post ocular surgery, medical trauma, chemical burn, etc.\n2. PCED measurements meet study criteria.\nExclusion Criteria:\n1. Any active ocular infection or any active infectious disease that could impact the PCED.\n2. Severe corneal burns in the Study Eye.\n3. Severe limbal stem cell deficiency in either eye.\n4. The circumference affected by limbal blood vessel ischemia greater than 75% of the circumference in the Study Eye.\n5. Severe blepharitis or severe meibomian gland disease.\n6. Severe eyelid abnormalities in the Study Eye, contributory to the persistence of the PCED.\n7. Evidence of corneal ulceration.\n8. Anticipated need for punctal occlusion.\n9. Use of Oxervate in the Study Eye within past 30 days.\n10. History of any surgical procedure for treatment of the study PCED.\n11. History of any other ocular surgery in the Study Eye within 90 days prior to screening.\n12. Not willing to suspend use of contact lens in the Study Eye.\n13. Any use of Botox injections to induce pharmacologic blepharoptosis in the 90 days.\n14. Expected use of systemic doxycycline.\n15. Any use of chemotherapeutic agents within 7 days prior to Study, or anticipated use during the study.\n16. History of current drug or alcohol abuse or addiction.\n17. Use of another …"
+  },
+  "dossier_cutoff": "2025-03-30",
+  "outcome_public_by": "2025-10-22",
+  "answer": "failed",
+  "what_happened": "Trial terminated. Reason given in the registry: \"Lack of efficacy\"",
+  "source_url": "https://clinicaltrials.gov/study/NCT05727878",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05963022",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Tirzepatide",
+  "sponsor": "Eli Lilly and Company",
+  "indication": "Type 2 Diabetes",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Randomized, Double-blind, Placebo-controlled Study to Investigate the Efficacy and Safety of Tirzepatide Monotherapy Compared With Placebo in Chinese Participants With Type 2 Diabetes",
+   "acronym": "",
+   "start_date": "2023-08-21",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Type 2 Diabetes"
+   ],
+   "arms": [
+    {
+     "label": "5 Milligram (mg) Tirzepatide",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received 5 mg of tirzepatide administered as subcutaneous (SC) injection via a single-dose pen (SDP) once weekly (QW) for 40 weeks.\nThe starting dose of tirzepatide was 2.5 mg QW, which increased by 2.5 mg every 4 weeks until the maintenance dose of 5 mg was reached."
+    },
+    {
+     "label": "10 mg Tirzepatide",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received 10 mg of tirzepatide administered as SC injection via a SDP QW for 40 weeks.\nThe starting dose of tirzepatide was 2.5 mg QW, which increased by 2.5 mg every 4 weeks (2.5 mg to 5 mg to 7.5 mg to 10 mg) until the maintenance dose of 10 mg was reached."
+    },
+    {
+     "label": "15 mg Tirzepatide",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received 15 mg of tirzepatide administered as SC injection via a SDP QW for 40 weeks.\nThe starting dose of tirzepatide was 2.5 mg QW, which increased by 2.5 mg every 4 weeks (2.5 mg to 5 mg to 7.5 mg to 10 mg to 12.5 mg to 15 mg) until the maintenance dose of 15 mg was reached."
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Participants received tirzepatide matched placebo administered as SC injection via a SDP QW for 40 weeks."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Tirzepatide",
+     "other_names": [
+      "LY3298176"
+     ],
+     "description": "Administered SC"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Administered SC"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Change From Baseline in Hemoglobin A1c (HbA1c)",
+     "time_frame": "Baseline, Week 40"
+    }
+   ],
+   "summary": "The main purpose of this study is to investigate the efficacy and safety of Tirzepatide monotherapy in Chinese participants with Type 2 Diabetes.",
+   "eligibility": "Inclusion Criteria:\n* Have Type 2 Diabetes\n* Have HbA1c ≥7.0% (≥53 mmol/mol) to ≤9.5% (≤80 mmol/mol) despite diet and exercise treatment\n* Are of stable weight 5%) during the 90 days preceding screening and agree not to initiate a diet and/or exercise program during the study with the intent of reducing body weight other than the lifestyle and dietary measures for diabetes treatment\n* Have Body Mass Index (BMI) ≥23.0 kilogram per square meter (kg/m²)\nExclusion Criteria:\n* Have Type 1 Diabetes\n* Have a history of chronic or acute pancreatitis any time prior to study entry\n* Are currently receiving treatment for diabetic retinopathy and/or macular edema\n* Have a history of ketoacidosis or hyperosmolar state/coma\n* Have a history of New York Heart Association Functional Classification IV congestive heart failure (CHF)\n* Have acute or chronic hepatitis including a history of autoimmune hepatitis\n* Use of insulin 1-year preceding screening and between screening and baseline; use of any antihyperglycemic medication 90 days preceding screening and between screening and baseline."
+  },
+  "dossier_cutoff": "2024-10-08",
+  "outcome_public_by": "2025-10-21",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Change From Baseline in Hemoglobin A1c (HbA1c) (p = <0.001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05963022",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04318080",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Tislelizumab",
+  "sponsor": "BeiGene",
+  "indication": "Classical Hodgkin Lymphoma",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2, Multicenter, Open-Label Study of Tislelizumab (BGB-A317) in Patients With Relapsed or Refractory Classical Hodgkin Lymphoma",
+   "acronym": "TIRHOL",
+   "start_date": "2020-08-20",
+   "design": {
+    "allocation": "NON_RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "NONE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Classical Hodgkin Lymphoma"
+   ],
+   "arms": [
+    {
+     "label": "Cohort 1",
+     "type": "EXPERIMENTAL",
+     "description": "Participants who had relapsed or refractory classical Hodgkin lymphoma and had either not achieved a response or had disease progression following autologous hematopoietic stem cell transplantation received tislelizumab 200 milligrams (mg) intravenously every 3 weeks."
+    },
+    {
+     "label": "Cohort 2",
+     "type": "EXPERIMENTAL",
+     "description": "Participants who had relapsed or refractory classical Hodgkin lymphoma and had either not achieved a response or had disease progression after at least one prior systemic therapy and were not candidates for autologous or allogeneic hematopoietic stem cell transplantation received tislelizumab 200 mg intravenously every 3 weeks."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Tislelizumab",
+     "other_names": [
+      "BGB-A317"
+     ],
+     "description": "200 milligrams (mg) intravenously every 3 weeks (Q3W)"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Overall Response Rate (ORR)",
+     "time_frame": "From first dose to primary analysis data cutoff (12 Dec 2022) or new anti-lymphoma therapy start, whichever came first. …"
+    }
+   ],
+   "summary": "This was a Phase 2 trial evaluating the effectiveness and safety of tislelizumab in participants with relapsed or hard-to-treat classical Hodgkin lymphoma (cHL). Participants were grouped by prior treatments. The main outcome was to assess overall response rate (ORR) across both cohorts. Participants continued receiving the study treatment until their disease got worse, side effects became too severe, or they chose to stop for other reasons.",
+   "eligibility": "Key Inclusion Criteria:\n1. Participants had a histologically confirmed diagnosis of relapsed or refractory classical Hodgkin lymphoma (cHL).\n2. Participants had either:\n * Relapsed cHL, defined as disease progression after a partial response (PR) or complete response (CR) to their most recent therapy; or\n * Refractory cHL, defined as failure to achieve PR or CR to their most recent therapy.\n Participants were assigned to one of two cohorts based on the following:\n Cohort 1: Participants who were relapsed or refractory after prior autologous hematopoietic stem cell transplantation (HSCT):\n 1. Had failed to achieve a response or had experienced disease progression following autologous HSCT (a transplant using the participant's own stem cells).\n 2. Were not considered candidates for additional autologous or allogeneic HSCT (a transplant using donor stem cells).\n Cohort 2: Participants who were relapsed or refractory to salvage chemotherapy and had not received prior HSCT:\n 1. Were not considered candidates for autologous or allogeneic HSCT.\n 2. Had received at least one prior systemic therapy regimen for cHL.\n3. Participants had measurable disease, defined as at least one positron emission tomography (PET)-positive, 2-\\\\[18F] fluoro-2-deoxy-D-glucose (FDG)-avid nodal lesion greater than 1.5 centimeters (cm) in longest diameter, or at least one FDG-avid extranodal lesion (hepatic nodule) greater than 1.0 cm in longest diameter.\n4. Participants had an Eastern Cooperative Oncology …"
+  },
+  "dossier_cutoff": "2022-12-11",
+  "outcome_public_by": "2025-09-24",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Overall Response Rate (ORR) (p = 0.0044)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04318080",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04303195",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "NG101",
+  "sponsor": "Neurogastrx, Inc.",
+  "indication": "Diabetic Gastroparesis",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2 Randomized, Double-blind, Placebo-Controlled, Parallel-Group Study, of the Safety and Efficacy of NG101 Administered Orally to Patients With Gastroparesis",
+   "acronym": "",
+   "start_date": "2020-08-01",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "OTHER"
+   },
+   "conditions": [
+    "Diabetic Gastroparesis",
+    "Idiopathic Gastroparesis"
+   ],
+   "arms": [
+    {
+     "label": "NG101 - 5 mg",
+     "type": "EXPERIMENTAL",
+     "description": "NG101 5 mg, capsules, orally, QID (4 times a day) for up to 12 weeks"
+    },
+    {
+     "label": "NG101 - 10 mg",
+     "type": "EXPERIMENTAL",
+     "description": "NG101 10 mg, capsules, orally, QID (4 times a day) for up to 12 weeks"
+    },
+    {
+     "label": "NG101 - 20 mg",
+     "type": "EXPERIMENTAL",
+     "description": "NG101 20 mg, capsules, orally, QID (4 times a day) for up to 12 weeks"
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Placebo-matching, capsules, orally, QID (4 times a day) for up to 12 weeks"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "NG101",
+     "other_names": [
+      "metopimazine mesylate"
+     ],
+     "description": "Capsules"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Capsules"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Change From Baseline of Nausea Severity Score",
+     "time_frame": "Baseline to Week 12"
+    }
+   ],
+   "summary": "The purpose of this study is to assess the safety and efficacy of various dose levels of NG101 compared with placebo in adult participants with gastroparesis during 12 weeks of treatment.",
+   "eligibility": "Inclusion Criteria:\n* Adult patients with diabetic or idiopathic gastroparesis\n* Symptoms consistent with gastroparesis (nausea, vomiting, early satiety, post-prandial fullness, and abdominal pain)\n* Documented evidence of no mechanical obstruction\n* Delayed gastric emptying as demonstrated by gastric scintigraphy or breath test\nExclusion Criteria:\n* Uncontrolled diabetes (defined as HgbA1c > 10%)\n* Severe postural symptoms or evidence of unexplained recurrent dizziness\n* Participant has received and tolerated domperidone and showed no notable symptomatic improvement in gastroparesis symptoms\n* Participant has had endoscopic pyloric injections of botulinum toxin within the 6 months prior to the Screening Visit.\n* Participant engages in daily recreational use of marijuana\n* Prolactin levels > 2 x ULN"
+  },
+  "dossier_cutoff": "2023-02-24",
+  "outcome_public_by": "2025-08-28",
+  "answer": "failed",
+  "what_happened": "Primary endpoint not met (registry results): Change From Baseline of Nausea Severity Score (p = 0.1350); Change From Baseline of Nausea Severity Score (p = 0.0997); Change From Baseline of Nausea Severity Score (p = 0.2195)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04303195",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05523297",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Octaplex",
+  "sponsor": "Octapharma",
+  "indication": "Bleeding Cardiac Surgery Patients",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "Prospective, Multicenter, Active-control Randomized Trial Comparing 4-factor Prothrombin Complex Concentrate With Frozen Plasma in Bleeding Adult Cardiac Surgical Patients",
+   "acronym": "FARES-2",
+   "start_date": "2022-11-30",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Bleeding Cardiac Surgery Patients"
+   ],
+   "arms": [
+    {
+     "label": "Octaplex",
+     "type": "EXPERIMENTAL",
+     "description": "Participants were administered Octaplex according to a recommended initial dose of 1,500 IU for patients weighing ≤60 kg and 2,000 IU for patients weighing >60 kg. A second dose of IMP could be administered if the patient continued to have at least moderate bleeding and suspected coagulation deficiency (e.g., INR ≥1.5) after completion of the first dose, up to the maximum allowable dose (3,000 IU …"
+    },
+    {
+     "label": "Frozen plasma",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Participants were administered FP according to a recommended initial dose of 3 U for patients weighing ≤60 kg and 4 U for patients weighing >60 kg. A second dose of IMP could be administered if the patient continued to have at least moderate bleeding and suspected coagulation deficiency (e.g., INR ≥1.5) after completion of the first dose, up to the maximum allowable dose (6 U if ≤60 kg or 8 U if …"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Octaplex",
+     "other_names": [],
+     "description": "Prothrombin complex concentrate"
+    },
+    {
+     "type": "DRUG",
+     "name": "Frozen Plasma Product, Human",
+     "other_names": [],
+     "description": "If additional treatment is required after the maximum dose of IMP is administered or the treatment period has elapsed, patients in both groups will receive frozen plasma"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Number of Patients Requiring Additional Hemostatic Intervention",
+     "time_frame": "60 minutes to 24 hours after first dose of IMP"
+    }
+   ],
+   "summary": "This is a multicenter, active-control randomized, prospective, Phase 3 study in adult cardiac surgery patients. 420 patients were randomized at 12 hospitals.",
+   "eligibility": "Inclusion Criteria:\n1. Adult (≥18 years old) patients undergoing any index cardiac surgery employing CPB\n2. Coagulation factor replacement with PCC or FP ordered in the operating room for:\n 1. Management of bleeding, or\n 2. Anticipated bleeding in a patient who has been on-pump for >2 hours or has undergone a complex procedure (e.g., aortocoronary bypass [ACB] plus aortic valve replacement)\n3. Coagulation factor deficiency, either known to exist (e.g., as indicated by elevated EXTEM clotting time [CT] or INR) or suspected based on the clinical situation\n4. Patients who have given written informed consent. In United States patients will provide informed consent prior to surgery. In Canada, informed consent will be obtained after surgery, in accordance with Article 3.7A of the 2018 Tri- Council Policy Statement on the Ethical Conduct for Research Involving Humans.\nExclusion Criteria:\n1. Undergoing heart transplantation, insertion or removal of ventricular assist devices (not including intra-aortic balloon pump [IABP]) or repair of thoracoabdominal aneurysm\n2. Critical state immediately before surgery with high probability of death within 24 hours of surgery (e.g., acute aortic dissection, cardiac arrest within 24 hours before surgery)\n3. Severe right heart failure (clinical diagnosis ± echocardiography)\n4. Known contraindications to heparin\n5. PCC required for reversal of warfarin or direct oral anticoagulant (DOAC; dabigatran, rivaroxaban, apixaban or edoxaban) within 3 days …"
+  },
+  "dossier_cutoff": "2024-06-26",
+  "outcome_public_by": "2025-08-15",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Number of Patients Requiring Additional Hemostatic Intervention (p = <0.0001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05523297",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT06079190",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "GSK4527226",
+  "sponsor": "GlaxoSmithKline",
+  "indication": "Alzheimer's Disease",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2, Parallel Group, Randomized, Double- Blind, Placebo-Controlled, 3-Arm, Multicenter Treatment Study to Evaluate the Efficacy and Safety of GSK4527226 [AL101] Intravenous Infusion Compared With Placebo in Patients With Early Alzheimer's Disease",
+   "acronym": "PROGRESS-AD",
+   "start_date": "2023-10-20",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Alzheimer's Disease"
+   ],
+   "arms": [
+    {
+     "label": "GSK4527226 Dose 1",
+     "type": "EXPERIMENTAL",
+     "description": "Participants will receive GSK4527226 Dose 1"
+    },
+    {
+     "label": "GSK4527226 Dose 2",
+     "type": "EXPERIMENTAL",
+     "description": "Participants will receive GSK4527226 Dose 2"
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Participants will receive placebo."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "GSK4527226",
+     "other_names": [],
+     "description": "GSK4527226 will be administered."
+    },
+    {
+     "type": "OTHER",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Placebo will be administered."
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Change from Baseline in Clinical Dementia Rating - Sum of Boxes (CDR-SB) Score for Dose 1 vs Placebo Across Weeks 52, 64 and 76",
+     "time_frame": "Baseline, Week 52, 64 and 76"
+    }
+   ],
+   "summary": "The aim of this study is to assess the efficacy and safety of GSK4527226 in participants with early Alzheimer's Disease (AD) (including mild cognitive impairment [MCI] and mild dementia due to AD) of 2 dose levels of GSK4527226 compared to placebo.",
+   "eligibility": "Inclusion Criteria:\nParticipant must be in the Alzheimer's continuum as defined by the 2018 National Institute on Aging and Alzheimer's Association (NIAAA) Research Framework corresponding to the clinical categories of MCI due to AD and mild AD dementia.\nParticipant must have evidence of amyloid positivity either by positive positron emission tomography (PET) result (Amyloid PET scans must be read by a central imaging lab) or cerebrospinal fluid (CSF) amyloid beta (Aβ) test result indicative of amyloid positivity\n* Participants must also meet the following criteria for clinical severity:\n 1. MMSE score of between 21 and 29 points\n 2. CDR-global score (GS) of 0.5 to 1.0.\n 3. CDR Memory Box score greater than or equal to (≥) 0.5.\n 4. Participants with objective impairment in episodic memory as indicated by at least 1 standard deviation below age-adjusted mean in the Wechsler Memory Scale-IV Logical Memory II (WMS-IV LMII)\n* If the participant is receiving symptomatic AD medications such as an Acetylcholinesterase inhibitor (AChEI) or memantine, the dosing regimen must have been stable for at least 12 weeks prior to screening and is not expected to change during study participation.\n* If the participant is receiving other medications for AD related symptoms or associated conditions, the dosing regimen must have been stable for at least 4 weeks prior to screening and not expected to change during study participation. Symptoms must be considered adequately and stably controlled …"
+  },
+  "dossier_cutoff": "2025-11-12",
+  "outcome_public_by": "2025-07-25",
+  "answer": "failed",
+  "what_happened": "Trial terminated. Reason given in the registry: \"The study was terminated early due to meeting pre-specified efficacy futility criteria at planned interim analysis.\"",
+  "source_url": "https://clinicaltrials.gov/study/NCT06079190",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05281094",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "HIL-214",
+  "sponsor": "HilleVax",
+  "indication": "Gastroenteritis",
+  "phase": "Phase 2/Phase 3",
+  "dossier": {
+   "title": "A Phase 2b, Double-blind, Randomized, Multi-site, Placebo-controlled Trial to Evaluate the Efficacy, Safety and Immunogenicity of Intramuscular HIL-214 Norovirus Vaccine in Healthy Children 5 Months of Age at Initial Vaccination",
+   "acronym": "",
+   "start_date": "2022-04-28",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "PREVENTION"
+   },
+   "conditions": [
+    "Gastroenteritis"
+   ],
+   "arms": [
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "One dose of placebo on Day 1 and one dose of placebo between Day 28 and Day 56."
+    },
+    {
+     "label": "Experimental",
+     "type": "EXPERIMENTAL",
+     "description": "One dose of HIL-214 on Day 1 and one dose of HIL-214 between Day 28 and Day 56."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "BIOLOGICAL",
+     "name": "HIL-214",
+     "other_names": [],
+     "description": "2 injections - given on Day 1 and the second given between Day 29 - Day 57"
+    },
+    {
+     "type": "BIOLOGICAL",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "2 injections - given on Day 1 and the second given between Day 29 - Day 57"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "To Demonstrate the Efficacy of HIL-214 Vaccine Against Moderate/Severe Acute Gastroenteritis (AGE) Associated Only With GI.1 or GII.4 Norovirus Genotypes.",
+     "time_frame": "The duration of the primary observation period was 6 months starting at 28 days post dose 2."
+    }
+   ],
+   "summary": "This is a randomized, placebo-controlled study that is being done to evaluate the safety and effectiveness of two doses of the HIL-214 vaccine compared to a placebo. The study will enroll 3000 children who will be 5 months of age at the time of the first dose study vaccine. The second dose of study vaccine will be given 28 days after the first dose.",
+   "eligibility": "Inclusion Criteria\n* The subject should be 5 months of age (within plus or minus 14 days) male or female\n* Children who are in good health at the time of entry into the trial as determined by medical history, physical examination (including vital signs) and clinical judgment of the investigator\n* The subject's LAR signs and dates a written, informed consent form (ICF) and any required privacy authorization prior to the initiation of any trial procedures, after the nature of the trial has been explained according to local regulatory requirements\n* Children whose LARs can and are willing to comply with trial procedures and are available for the duration of follow-up\nExclusion Criteria\n* Clinically significant abnormality in growth by height, weight, or head circumference (according to local guidelines)\n* Gastrointestinal abnormalities or any chronic gastrointestinal disease, including any uncorrected congenital malformation of the gastrointestinal tract according to medical history and/or physical examination\n* Known hypersensitivity or allergy to any of the investigational vaccine components (including excipients)\n* Any clinically significant active infection (as assessed by the investigator) or temperature ≥38.0°C (>100.4°F), within 3 days of intended trial vaccination\n* Any serious chronic or progressive disease according to the judgment of the investigator (e.g., cardiac, renal or hepatic disease)\n* Individuals with history of, e.g., convulsions/febrile convulsions, or any …"
+  },
+  "dossier_cutoff": "2023-06-28",
+  "outcome_public_by": "2025-07-10",
+  "answer": "failed",
+  "what_happened": "Trial terminated. Reason given in the registry: \"Lack of efficacy\"",
+  "source_url": "https://clinicaltrials.gov/study/NCT05281094",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05206370",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Cytisinicline",
+  "sponsor": "Achieve Life Sciences",
+  "indication": "Smoking Cessation",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Second Multicenter, Double-blind, Randomized, Placebo-controlled Phase 3 Trial Evaluating the Efficacy and Safety of Cytisinicline in Adult Smokers",
+   "acronym": "ORCA-3",
+   "start_date": "2022-01-20",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Smoking Cessation"
+   ],
+   "arms": [
+    {
+     "label": "Placebo + Behavioral Support",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "One placebo tablet orally (PO) three times daily (TID) for 12 weeks plus behavioral support"
+    },
+    {
+     "label": "6-Week Cytisinicline + 6-Week Placebo + Behavioral Support",
+     "type": "EXPERIMENTAL",
+     "description": "One cytisinicline tablet PO TID for 6 weeks followed by one placebo tablet PO TID for 6 weeks plus behavioral support"
+    },
+    {
+     "label": "12-Week Cytisinicline + Behavioral Support",
+     "type": "EXPERIMENTAL",
+     "description": "One cytisinicline tablet PO TID for 12 weeks plus behavioral support"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Cytisinicline",
+     "other_names": [
+      "Cytisine"
+     ],
+     "description": "film-coated oral tablets containing 3 mg cytisinicline"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "film-coated oral tablets containing matched placebo"
+    },
+    {
+     "type": "BEHAVIORAL",
+     "name": "Behavioral support",
+     "other_names": [],
+     "description": "Behavioral support sessions by a qualified study site staff member will be participant-driven and will include direct engagement with the subject about their attempt to quit smoking. Each session will last approximately 10 minutes."
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Percentage of Participants With Smoking Abstinence From Weeks 3 to Week 6",
+     "time_frame": "Weeks 3 to 6"
+    },
+    {
+     "measure": "Percentage of Participants With Smoking Abstinence From Weeks 9 to Week 12",
+     "time_frame": "Weeks 9 to 12"
+    }
+   ],
+   "summary": "This placebo-controlled Phase 3 study is being conducted at sites within the United States to evaluate 3 mg cytisinicline TID for treatment duration of 42 days/6 weeks and evaluate 3 mg cytisinicline TID for treatment duration of 84 days/12 weeks.",
+   "eligibility": "Inclusion Criteria:\n1. Male or female subjects, age ≥ 18 years.\n2. Current daily cigarette smokers (averaging at least 10 cigarettes per day upon completing a 7-day screening smoking diary) and who intend to quit smoking.\n3. Expired air carbon monoxide (CO) ≥ 10 ppm.\n4. Failed at least one previous attempt to stop smoking with or without therapeutic support.\n5. Willing to initiate study treatment on the day after randomization and set a quit date within 5-7 days of starting treatment.\n6. Willing to actively participate in the study's smoking cessation behavioral support provided throughout the study.\n7. Able to fully understand all study requirements, willing to participate, and comply with dosing schedule.\n8. Sign the Informed Consent Form.\nExclusion Criteria:\n1. More than 1 study participant in same household during the 12-week treatment period.\n2. Previous cytisinicline treatment in a prior clinical study or any other cytisine usage.\n3. Known hypersensitivity to cytisinicline or any of the excipients.\n4. Positive urinary drugs of abuse screen, determined within 28 days before the first dose of cytisinicline.\n5. Clinically significant abnormal serum chemistry or hematology values within 28 days of randomization (ie, requiring treatment or monitoring).\n6. Clinically significant abnormalities in 12-lead ECG determined after minimum of 5 minutes in supine position within 28 days of randomization (ie, requiring treatment or further assessment).\n7. Recent history (within 3 …"
+  },
+  "dossier_cutoff": "2023-03-20",
+  "outcome_public_by": "2025-06-01",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Percentage of Participants With Smoking Abstinence From Weeks 3 to Week 6 (p = 0.0008); Percentage of Participants With Smoking Abstinence From Weeks 3 to Week 6 (p = 0.0010); Percentage of Participants With Smoking Abstinence From Weeks 3 to Week 6 (p = 0.0006)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05206370",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04543591",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Ravulizumab",
+  "sponsor": "Alexion Pharmaceuticals, Inc.",
+  "indication": "Thrombotic Microangiopathy",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Phase 3, Randomized, Double-Blind, Placebo-Controlled, Multicenter Study of Ravulizumab in Adult and Adolescent Participants Who Have Thrombotic Microangiopathy (TMA) After Hematopoietic Stem Cell Transplant (HSCT)",
+   "acronym": "",
+   "start_date": "2020-12-10",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Thrombotic Microangiopathy"
+   ],
+   "arms": [
+    {
+     "label": "Ravulizumab",
+     "type": "EXPERIMENTAL",
+     "description": "In Stage 1, all participants will receive open-label ravulizumab plus Best Supportive Care (BSC).\nIn Stage 2, participants will receive blinded ravulizumab plus Best Supportive Care (BSC)."
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "In Stage 2, participants randomized to the placebo arm will receive matching placebo plus BSC."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "BIOLOGICAL",
+     "name": "Ravulizumab",
+     "other_names": [
+      "Ultomiris, ALXN1210"
+     ],
+     "description": "Weight-based doses of ravulizumab will be administered intravenously as loading dose regimen followed by maintenance dosing every 8 weeks."
+    },
+    {
+     "type": "OTHER",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Matching placebo"
+    },
+    {
+     "type": "OTHER",
+     "name": "Best supportive care",
+     "other_names": [],
+     "description": "Participants will receive medications, therapies, and interventions per standard hospital treatment protocols (unless specifically prohibited by the protocol)."
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Stage 2: Proportion of Participants With Event-free Survival During the 26-week Treatment Period",
+     "time_frame": "Up to Week 26"
+    }
+   ],
+   "summary": "This study will evaluate the efficacy, safety, pharmacokinetics, and pharmacodynamics of ravulizumab in adult and adolescent participants with hematopoietic stem cell transplant-associated thrombotic microangiopathy (HSCT-TMA). In Stage 1, an open-label, single-arm period, the dosing regimen will be confirmed. In Stage 2, participants will be randomized to receive either blinded ravulizumab plus best supportive care or matching placebo plus best supportive care. The treatment period is 26 weeks (open-label for Stage 1, and randomized, double-blind, and placebo-controlled for Stage 2) followed by a 26-week follow-up period.",
+   "eligibility": "Inclusion Criteria:\n1. 12 years of age or older at time of consent/assent.\n2. Received HSCT within the past 12 months.\n3. Diagnosis of TMA that persists for at least 72 hours after initial management of any triggering agent/condition.\n4. A TMA diagnosis based on meeting the laboratory-based criteria during the Screening Period and/or ≤14 days prior to the Screening Period.\n5. Body weight ≥ 30 kilograms at Screening or ≤7 days prior to the start of the Screening Period (date of consent).\n6. Female participants of childbearing potential and male participants with female partners of childbearing potential must use highly effective contraception.\n7. Participants must be vaccinated against meningococcal infections if clinically feasible. Participants who cannot receive meningococcal vaccine should receive antibiotic prophylaxis. Participants <18 years of age must be re-vaccinated against Haemophilus influenzae type b (Hib) and Streptococcus pneumoniae if clinically feasible.\n8. Participants or their legally authorized representative must be capable of giving signed informed consent or assent.\nExclusion Criteria:\n1. Thrombotic thrombocytopenic purpura (TTP) evidenced by ADAMTS13 deficiency\n2. Known Shiga toxin-related hemolytic uremic syndrome as demonstrated by positive test.\n3. Positive direct Coombs test indicative of a clinically significant immune-mediated hemolysis not due to TMA.\n4. Clinical diagnosis of disseminated intravascular coagulation (DIC).\n5. Known bone …"
+  },
+  "dossier_cutoff": "2025-09-18",
+  "outcome_public_by": "2025-05-30",
+  "answer": "failed",
+  "what_happened": "Primary endpoint not met (registry results): Stage 2: Proportion of Participants With Event-free Survival During the 26-week Treatment Period (p = 0.6386)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04543591",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05113771",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Liafensine",
+  "sponsor": "Denovo Biopharma LLC",
+  "indication": "Treatment Resistant Depression",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Biomarker-Guided, Randomized, Double-Blind, Placebo-Controlled Efficacy and Safety Study of Liafensine in Patients With Treatment-Resistant Depression",
+   "acronym": "ENLIGHTEN",
+   "start_date": "2022-06-29",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Treatment Resistant Depression"
+   ],
+   "arms": [
+    {
+     "label": "Liafensine 1mg",
+     "type": "EXPERIMENTAL",
+     "description": "Patients with TRD were treated with liafensine 1 mg QD for 6 weeks."
+    },
+    {
+     "label": "Liafensine 2mg",
+     "type": "EXPERIMENTAL",
+     "description": "Patients with TRD were treated with liafensine 2 mg QD for 6 weeks."
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Patients with TRD were treated with placebo 1 mg QD for 6 weeks."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Liafensine",
+     "other_names": [
+      "DB104"
+     ],
+     "description": "Liafensine"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Placebo"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Change in Montgomery Åsberg Depression Rating Scale (MADRS) Total Score From Baseline to Day 42, in DGM4-positive Patients",
+     "time_frame": "Baseline to Day 42"
+    }
+   ],
+   "summary": "This study was conducted as a randomized, double-blind, placebo-controlled, multi-center Phase 2b study. Approximately 180 subjects with treatment resistant depression who meet all eligibility criteria will be enrolled. The primary endpoint is to demonstrate liafensine is superior to placebo in DGM4 positive patients with TRD.",
+   "eligibility": "Inclusion Criteria:\n1. Provide signed informed consent which includes pharmacogenomic (PGx) testing.\n2. Have a diagnosis of MDD without psychotic features, according to the Diagnostic and Statistical Manual of Mental Disorders, 5th Edition (DSM-5) criteria, based on clinical assessment and confirmed by the Mini International Neuropsychiatric Interview (MINI).\n3. Have a history of TRD within the past 5 years as documented by the Massachusetts General Hospital (MGH) Antidepressant Treatment Response Questionnaire (ATRQ) (5-year version). That is, within the past 5 years study participants must have had a clinically meaningful inadequate response (estimated < 50% improvement per Investigator/patient consensus and documented by the Investigator) to at least two treatment courses with antidepressant regimens. These must involve at least two different pharmacologic treatment classes* and have been given at accepted therapeutic doses for an adequate duration (at least 6 weeks). One of these treatment failures must have occurred within the current episode.\n *Note: Non-pharmacological treatment (eg, cognitive behavioral therapy, electroconvulsive therapy, repetitive transcranial magnetic stimulation, vagus nerve stimulation, acupuncture) are not counted as treatment regimen.\n4. To be eligible, patients must have DGM4 genotype results obtained from the designated Clinical Laboratory Improvement Amendments (CLIA) lab, and all eligible DGM4-positive patients and about 20% DGM4-negative …"
+  },
+  "dossier_cutoff": "2024-02-05",
+  "outcome_public_by": "2025-05-15",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Change in Montgomery Åsberg Depression Rating Scale (MADRS) Total Score From Baseline to Day 42, in DGM4-positive Patients (p = 0.0056)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05113771",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04906421",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "TVB-2640",
+  "sponsor": "Sagimet Biosciences Inc.",
+  "indication": "Metabolic Dysfunction-assocated Steatohepatitis/ Nonalcoholic Fatty Liver Disease",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2B, Multi-Center, Double-Blind, Randomized, Placebo-Controlled Study of the Safety and Efficacy of TVB-2640 in Subjects With Nonalcoholic Steatohepatitis (FASCINATE-2)",
+   "acronym": "",
+   "start_date": "2021-08-12",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Metabolic Dysfunction-assocated Steatohepatitis/ Nonalcoholic Fatty Liver Disease"
+   ],
+   "arms": [
+    {
+     "label": "TVB-2640 50 mg",
+     "type": "EXPERIMENTAL",
+     "description": "Subjects will receive TVB-2640 PO QD for 52 weeks, with the first dose administered on Day 1."
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Subjects will receive matching placebo PO QD for 52 weeks, with the first dose administered on Day 1."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "TVB-2640",
+     "other_names": [],
+     "description": "Oral dose, tablet"
+    },
+    {
+     "type": "OTHER",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Oral dose, tablet"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Histological Improvement in Nonalcoholic Fatty Liver Disease (NAFLD) Activity Score (NAS) Without Worsening of Fibrosis (by NASH Clinical Research Network [CRN] Fibrosis Score).",
+     "time_frame": "52 Weeks"
+    },
+    {
+     "measure": "Subjects With Resolution of Steatohepatitis and No Worsening of Liver Fibrosis by NASH CRN Fibrosis Score and Histological Improvement in NAS.",
+     "time_frame": "52 Weeks"
+    }
+   ],
+   "summary": "This is a Phase 2, multi-center, double-blind, randomized, placebo-controlled study to evaluate the safety and efficacy on TVB-2640 in subjects with non-alcoholic steatohepatitis (NASH). Subjects will be randomly assigned toTVB-2640 or matching placebo PO QD for 52 weeks, with the first dose administered on Day 1.",
+   "eligibility": "Inclusion Criteria:\n* Must be willing and able to participate in the study and provide written informed consent.\n* Male and female adults ≥18 years of age on the date that written informed consent to take part in the study is provided.\n* Body mass index (BMI) ≥23 kg/m2 for Asians and ≥25 kg/m2 for other races.\n* Female subjects must be either:\n * Not of childbearing potential OR\n * Women of childbearing potential (WOCBP) must have a negative serum pregnancy (beta-human chorionic gonadotropin [β-HCG]) test during Screening, a negative urine pregnancy test within 24 hours before the first dose of study drug on Day 1, and must agree to perform urine home pregnancy tests monthly between study visits. WOCBP must not be breastfeeding, not plan to become pregnant during the study, and must use birth control.\n* Must have liver stiffness measurement ≥8.5 kPa measured by FibroScan and CAP score measured by FibroScan ≥280 dB/m during the Screening period.\n* Histologic confirmation of NASH: must have had prior liver biopsy within 180 days before randomization (randomization is within 24 hours of Baseline [Day1]) with fibrosis stage F2-F3 and a NAS of ≥4 with at least a score of 1 in each of the following NAS components: steatosis, ballooning degeneration, and lobular inflammation.\nExclusion Criteria:\n* History of harmful alcohol intake for a period of more than 3 consecutive months within 1 year prior to Screening in the judgement of the Investigator.\n* Active substance abuse.\n* Gain or …"
+  },
+  "dossier_cutoff": "2023-10-01",
+  "outcome_public_by": "2025-05-09",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Histological Improvement in Nonalcoholic Fatty Liver Disease (NAFLD) Activity Score (NAS) Without Worsening of Fibrosis (by NASH Clinical Research Network [CRN] Fibrosis Score). (p = 0.0018); Histological Improvement in Nonalcoholic Fatty Liver Disease (NAFLD) Activity Score (NAS) Without Worsening of Fibrosis (by NASH Clinical Research Network [CRN] Fibrosis Score). (p = 0.0035); Histological Improvement in Nonalcoholic Fatty Liver Disease (NAFLD) Activity Score (NAS) Without Worsening of Fibrosis (by NASH Clinical Research Network [CRN] Fibrosis Score). (p = 0.0001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04906421",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05358821",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "SAGE-718",
+  "sponsor": "Supernus Pharmaceuticals, Inc.",
+  "indication": "Huntington Disease",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A 28-Day Randomized, Placebo-Controlled, Double-Blind, Parallel Groups and Normative Comparison Study to Evaluate the Effect of SAGE-718 on Functioning Capacity in Participants With Huntington's Disease",
+   "acronym": "",
+   "start_date": "2022-05-26",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Huntington Disease"
+   ],
+   "arms": [
+    {
+     "label": "SAGE-718",
+     "type": "EXPERIMENTAL",
+     "description": "Participants with HD will receive SAGE-718 1.2 milligrams (mg), orally, once daily for up to 28 days."
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Participants with HD will receive SAGE-718-matching placebo, orally, once daily for up to 28 days."
+    },
+    {
+     "label": "Healthy Participants",
+     "type": "NO_INTERVENTION",
+     "description": "HP enrolled in this study will not receive any investigational product (IP) (SAGE-718 or placebo)."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "SAGE-718",
+     "other_names": [],
+     "description": "SAGE-718 oral softgel lipid capsules"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "SAGE-718-matching oral capsules"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Difference in Huntington's Disease Cognitive Assessment Battery (HD-CAB) Composite Score Between Participants With HD vs HP at Baseline",
+     "time_frame": "Baseline"
+    }
+   ],
+   "summary": "The primary purpose of this study is to assess the magnitude of the baseline difference between participants with early Huntington's Disease (HD) and healthy participants (HP) with respect to measures of cognitive performance.",
+   "eligibility": "Inclusion Criteria:\nFor all\n1. Agree to refrain from drugs of abuse for the duration of the study and from alcohol during the 48 hours preceding each study visit.\n Additional criteria for participants with HD only:\n2. Be ambulatory, able to travel to the study center, and, judged by the investigator, is likely to be able to continue to travel to the study center to complete study visits for the duration of the study.\n3. Have:\n 1. Genetically confirmed disease with cytosine, adenine, and guanine (CAG) expansion ≥36.\n 2. At screening, Unified Huntington's Disease Rating Scale (UHDRS) Total Functional Capacity (TFC) >6 and <13, suggesting no more than a moderate level of functional impairment.\n 3. No features of juvenile HD.\n4. CAG-Age-Product (CAP) score >70, as calculated using the CAP formula: Age × (CAG - 30) / 6.49.\n5. Score of 15 to 25 (inclusive) on the Montreal Cognitive Assessment (MoCA) at screening, indicating the presence of cognitive impairment.\nAdditional criteria for HP only:\n1. Score ≥26 on the MoCA at screening.\n2. Have no known family history of HD; or, have known family history of HD but have genetic test results available that show a normal CAG repeat length for both Huntingtin (HTT) alleles (<36).\nExclusion Criteria:\nFor All\n1. Receive any prohibited medications within 30 days of Screening and during participation in the study\n2. Have participated in a previous clinical study of SAGE-718, have previous exposure to gene therapy; or have participated in any …"
+  },
+  "dossier_cutoff": "2024-02-28",
+  "outcome_public_by": "2025-05-06",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Difference in Huntington's Disease Cognitive Assessment Battery (HD-CAB) Composite Score Between Participants With HD vs HP at Baseline (p = <0.0001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05358821",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05059236",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Darolutamide (BAY1841788",
+  "sponsor": "Bayer",
+  "indication": "Metastatic Hormone-sensitive Prostate Cancer",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "Open-label Study of Androgen Receptor Inhibition With dArolutamide Plus Androgen Deprivation Therapy (ADT) Versus ADT in Men With Metastatic Hormone-Sensitive Prostate Cancer Using an External Control Arm",
+   "acronym": "ARASEC",
+   "start_date": "2021-11-04",
+   "design": {
+    "allocation": "NA",
+    "model": "SINGLE_GROUP",
+    "masking": "NONE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Metastatic Hormone-sensitive Prostate Cancer"
+   ],
+   "arms": [
+    {
+     "label": "Darolutamide+ADT",
+     "type": "EXPERIMENTAL",
+     "description": "Participants will receive darolutamide plus ADT in the ARASEC treatment arm. The control arm for the study will be derived from the participants treated with ADT alone in the CHAARTED trial using a matching approach"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Darolutamide (BAY1841788, Nubeqa)",
+     "other_names": [],
+     "description": "300 mg per tablet, oral administration with food"
+    },
+    {
+     "type": "OTHER",
+     "name": "ADT",
+     "other_names": [],
+     "description": "LHRH agonist/antagonist or orchiectomy"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Progression Free Survival (PFS)",
+     "time_frame": "From start of treatment to the date when approximately 161 PFS events were observed across the ARASEC cohort and the …"
+    }
+   ],
+   "summary": "The purpose of the study is to assess if the addition of darolutamide to ADT compared with ADT alone would result in superior clinical efficacy in participants with metastatic hormone-sensitive prostate cancer (mHSPC) by progression-free survival.\nThe researchers want to learn how long it takes for the cancer to get worse (also known as \"progression-free survival\") by either increasing symptoms, new metastases, PSA rise or death. All participants will be on treatment and take darolutamide with ADT until their cancer spreads, they have a medical problem, or they leave the study. The results will then be compared with patients' results from another study who received ADT alone (CHAARTED).\nThis study will also assess safety by gathering adverse event information throughout the duration of the study. An adverse event is any medical problem, related or not to study treatment that a participant has during a study.\nThe study drug, is already available for doctors to prescribe to patients with prostate cancer, including those with metastatic disease as well as those whose cancer has not yet spread to other parts of the body.\nThe study drug, darolutamide, works by blocking a protein called …",
+   "eligibility": ""
+  },
+  "dossier_cutoff": "2025-05-29",
+  "outcome_public_by": "2025-04-01",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Progression Free Survival (PFS) (p = <0.001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05059236",
+  "redacted_fields": [
+   "eligibility"
+  ]
+ },
+ {
+  "task_id": "TB-NCT05558410",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Suzetrigine",
+  "sponsor": "Vertex Pharmaceuticals Incorporated",
+  "indication": "Acute Pain",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Phase 3, Randomized, Double-blind, Placebo-controlled Study Evaluating the Efficacy and Safety of Suzetrigine for Acute Pain After an Abdominoplasty",
+   "acronym": "",
+   "start_date": "2022-10-10",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Acute Pain"
+   ],
+   "arms": [
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Participants received placebo matched to Suzetrigine (SUZ) and Hydrocodone bitartrate/acetaminophen (HB/APAP) for 48 hours."
+    },
+    {
+     "label": "Hydrocodone bitartrate/acetaminophen (HB/APAP)",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Participants received HB 5 milligrams (mg)/ APAP 325 mg every 6 hours (q6h) for 48 hours."
+    },
+    {
+     "label": "Suzetrigine (SUZ)",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received SUZ [100 mg as first dose, followed by 50 mg every 12 hours (q12h)] for 48 hours."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Suzetrigine (SUZ)",
+     "other_names": [
+      "VX-548"
+     ],
+     "description": "Tablets for oral administration."
+    },
+    {
+     "type": "DRUG",
+     "name": "HB/APAP",
+     "other_names": [],
+     "description": "Capsules for oral administration."
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo (matched to SUZ)",
+     "other_names": [],
+     "description": "Placebo matched to SUZ for oral administration."
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo (matched to HB/APAP)",
+     "other_names": [],
+     "description": "Placebo matched to HB/APAP for oral administration."
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Time-weighted Sum of the Pain Intensity Difference (SPID) as Recorded on a Numeric Pain Rating Scale (NPRS) From 0 to 48 Hours (SPID48) SUZ Compared to Placebo",
+     "time_frame": "0 to 48 hours After First Dose of Study Drug"
+    }
+   ],
+   "summary": "The purpose of this study was to evaluate the efficacy and safety of Suzetrigine (SUZ) in treating acute pain after an abdominoplasty.",
+   "eligibility": "Key Inclusion Criteria:\n* Before Surgery\n * Participant scheduled to undergo a standard (\"full\") abdominoplasty procedure\n* After Surgery\n * Participant is lucid and able to follow commands and able to swallow oral medications\n * All analgesic guidelines were followed during and after the abdominoplasty\n * Abdominoplasty procedure duration less than or equal to (≤3) hours\nKey Exclusion Criteria:\n* Before Surgery\n * Prior history of abdominoplasty\n * History of Intra-abdominal and/or pelvic surgery that resulted into complications\n * History of cardiac dysrhythmias within the last 2 years requiring anti-arrhythmia treatment(s)\n * Any prior surgery within 1 month before the first study drug dose\n* After Surgery\n * Participant had a non standard abdominoplasty, collateral procedures during the abdominoplasty or any surgical complications during the abdominoplasty\n * Participant had a medical complication during the abdominoplasty that, in the opinion of the investigator, should preclude randomization\nOther protocol defined Inclusion/Exclusion criteria may apply."
+  },
+  "dossier_cutoff": "2023-08-24",
+  "outcome_public_by": "2025-03-21",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Time-weighted Sum of the Pain Intensity Difference (SPID) as Recorded on a Numeric Pain Rating Scale (NPRS) From 0 to 48 Hours (SPID48) SUZ Compared to Placebo (p = <0.0001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05558410",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04734197",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Mycophenolic Acid 0.1% + Betamethasone Sodium Phosphate 0.01%",
+  "sponsor": "Surface Ophthalmics, Inc.",
+  "indication": "Dry Eye Disease",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Multicenter, Randomized, Double-Masked Study To Evaluate The Safety, Tolerability, And Efficacy Of SURF-100 Ophthalmic Solution (A Mycophenolic Acid/Betamethasone Sodium Phosphate Combination) In Subjects With Dry Eye Disease",
+   "acronym": "",
+   "start_date": "2021-01-11",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Dry Eye Disease"
+   ],
+   "arms": [
+    {
+     "label": "SURF-100 (a combination of 0.3% Mycophenolic Acid and 0.01% Betamethasone Sodium Phosphate)",
+     "type": "EXPERIMENTAL",
+     "description": "One drop in the study eye (and fellow eye, if applicable) twice daily for 84 days"
+    },
+    {
+     "label": "Mycophenolic Acid 0.1%",
+     "type": "EXPERIMENTAL",
+     "description": "One drop in the study eye (and fellow eye, if applicable) twice daily for 84 days."
+    },
+    {
+     "label": "Mycophenolic Acid 0.3%",
+     "type": "EXPERIMENTAL",
+     "description": "One drop in the study eye (and fellow eye, if applicable) twice daily for 84 days."
+    },
+    {
+     "label": "Betamethasone Sodium Phosphate 0.01%",
+     "type": "EXPERIMENTAL",
+     "description": "One drop in the study eye (and fellow eye, if applicable) twice daily for 84 days."
+    },
+    {
+     "label": "Vehicle",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "One drop in the study eye (and fellow eye, if applicable) twice daily for 84 days."
+    },
+    {
+     "label": "Cyclosporine 0.05% Ophthalmic Emulsion",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "One drop in the study eye (and fellow eye, if applicable) twice daily for 84 days"
+    },
+    {
+     "label": "Lifitegrast 5% Ophthalmic Solution",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "One drop in the study eye (and fellow eye, if applicable) twice daily for 84 days"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "SURF-100 (Combination of 0.3% Mycophenolic Acid and 0.01% Betamethasone Sodium Phosphate)",
+     "other_names": [],
+     "description": "combination of a topical immunosuppressant and a topical corticosteroid solution"
+    },
+    {
+     "type": "DRUG",
+     "name": "Mycophenolic Acid 0.1%",
+     "other_names": [],
+     "description": "topical immunosuppressant"
+    },
+    {
+     "type": "DRUG",
+     "name": "Mycophenolic Acid 0.3%",
+     "other_names": [],
+     "description": "topical immunosuppressant"
+    },
+    {
+     "type": "DRUG",
+     "name": "Betamethasone Sodium Phosphate 0.01%",
+     "other_names": [],
+     "description": "topical corticosteroid solution"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo Comparator: Vehicle",
+     "other_names": [],
+     "description": "topical vehicle solution"
+    },
+    {
+     "type": "DRUG",
+     "name": "Cyclosporine 0.05% Ophthalmic Emulsion",
+     "other_names": [
+      "Restasis 0.05% ophthalmic emulsion"
+     ],
+     "description": "topical ophthalmic emulsion"
+    },
+    {
+     "type": "DRUG",
+     "name": "Lifitegrast 5% Ophthalmic Solution",
+     "other_names": [
+      "Xiidra 5% Ophthalmic Solution"
+     ],
+     "description": "topical ophthalmic solution"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "University of North Carolina Dry Eye Management Scale (UNC DEMS) Responder Analysis",
+     "time_frame": "Baseline and Day 84"
+    }
+   ],
+   "summary": "SURF-100 is being studied for the treatment of dry eye disease. SURF-100 is an investigational drug (which means the study drug is currently being tested) in the form of a sterile eye drop.\nThe purpose of this research study is to see how well SURF-100 works to treat dry eye and what potential side effects there are, and to compare it with Vehicle (placebo), 0.1% mycophenolic acid (MPA) in Vehicle, 0.3% MPA in Vehicle, 0.01% betamethasone phosphate (BSP) in Vehicle, Restasis and Xiidra. This study will involve about 280-350 study participants age 18 and older at about 40 different research sites in the United States.",
+   "eligibility": "Inclusion Criteria:\n1. Adults at least 18 years of age at the time of the Screening visit.\n2. Willing and able to read, sign, and date the informed consent form (ICF) after the nature of the study has been explained and any questions have been answered, and prior to initiation of any study procedures or exams.\n3. Willing and able to comply with all study procedures and attend all study visits.\n4. Willing to suspend use of tear substitutes at least 72 hours prior to Visit 2 (Day 0) through Visit 7 (Day 98).\n5. Best corrected visual acuity (BCVA) of 0.7 log of the minimum angle of resolution (logMAR) or better (Snellen equivalent score of 20/100 or better) in each eye at Visit 1 (Day -14 to Day 0).\n6. Subject-reported history of dry eye in both eyes.\n7. Meeting ALL of the following criteria in the same eye at Visit 1 (Day -14 to Day 0) and meeting ALL of the following criteria in the same eye at Visit 2 (Day 0) if Visit 2 is performed >5 days after Visit 1:\n 1. Minimum score of greater than or equal to 5 but less than or equal to 9 on UNC DEMS questionnaire.\n 2. Schirmer Tear Test (with anesthesia) equal to or less than 10 mm, but more than 1 mm.\n 3. TBUT: Equal to or less than 5 seconds\n8. A negative urine pregnancy test if female and of childbearing potential (those who are not surgically sterilized [bilateral tubal ligation, hysterectomy, or bilateral oophorectomy] or post-menopausal [12 months after last menses] or premenarchal) and must have used adequate birth control …"
+  },
+  "dossier_cutoff": "2022-03-24",
+  "outcome_public_by": "2025-03-18",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): University of North Carolina Dry Eye Management Scale (UNC DEMS) Responder Analysis (p = 0.0040)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04734197",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05256654",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "LY3561774",
+  "sponsor": "Eli Lilly and Company",
+  "indication": "Dyslipidemias",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled Study to Investigate the Efficacy and Safety of LY3561774 in Adults With Mixed Dyslipidemia",
+   "acronym": "PROLONG-ANG3",
+   "start_date": "2022-07-20",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Dyslipidemias",
+    "Lipid Metabolism Disorders",
+    "Metabolic Diseases",
+    "Hyperlipoproteinemia"
+   ],
+   "arms": [
+    {
+     "label": "LY3561774 100 mg",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received 100 milligram (mg) LY3561774 subcutaneously (SC) on Day 0 and Day 90 (-5 to +10 days). Follow up was continued until Day 360."
+    },
+    {
+     "label": "LY3561774 400 mg",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received 400 mg LY3561774 SC on Day 0 and Day 90 (-5 to +10 days). Follow up was continued until Day 360."
+    },
+    {
+     "label": "LY3561774 800 mg",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received 800 mg LY3561774 SC on Day 0 and Day 90 (-5 to +10 days). Follow up was continued until Day 360."
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Participants received placebo SC on Day 0 and Day 90 (-5 to +10 days). Follow up was continued until Day 360."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "LY3561774",
+     "other_names": [
+      "Solbinsiran"
+     ],
+     "description": "Administered SC"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Administered SC"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Percent Change From Baseline for Apolipoprotein B (ApoB) at Day 180",
+     "time_frame": "Baseline, Day 180"
+    }
+   ],
+   "summary": "This a multicenter, Phase 2b, double-blind, placebo-controlled, parallel group study to provide data on efficacy and safety of LY3561774 administered subcutaneously at various doses in participants with mixed dyslipidemia and on a stable dose of a statin.",
+   "eligibility": "Inclusion Criteria:\n* Have fasting triglycerides (TGs) within the range of 150 (1.69 millimole/liter (mmoL) to 499 milligram/deciliter (mg/dL) 2.26 to 5.64 millimole/liter (mmol/L) at screening.\n* Have fasting LDL-C ≥70 mg/dL (1.81 mmol/L) at screening.\n* Have non-HDL-C ≥ 130 mg/dL (3.36 mmol/L) at screening.\n* Must be on a stable moderate or high-intensity dose of a statin for at least 2 months before screening and remain on the same medication and dose for the duration of the study.\n* Have a body mass index within the range of 18.5 to 40.0 kilogram/square meter (kg/m²), inclusive\nExclusion Criteria:\n* Have in the 6 months prior to screening, uncontrolled Type 1 or Type 2 diabetes, defined as an episode of ketoacidosis or hyperosmolar state requiring hospitalization, or have an hemoglobin A1c (HbA1c) ≥8% at screening.\n* Have a history of nephrotic syndrome.\n* Have a history of acute or chronic pancreatitis.\n* Have had within the past 3 months prior to screening\n * Myocardial infarction\n * Unstable angina\n * Coronary artery bypass graft\n * Percutaneous coronary intervention - diagnostic angiograms are permitted\n * Peripheral artery disease\n * Transient ischemic attack, or\n * Cerebrovascular accident\n* Have New York Heart Association Class III or IV heart failure or last known left ventricular ejection fraction <30%.\n* Have undergone LDL apheresis within 12 months prior to screening.\n* Have clinically relevant anemia, as defined by the investigator.\n* Have, within 1 year …"
+  },
+  "dossier_cutoff": "2024-03-03",
+  "outcome_public_by": "2025-03-17",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Percent Change From Baseline for Apolipoprotein B (ApoB) at Day 180 (p = 0.691); Percent Change From Baseline for Apolipoprotein B (ApoB) at Day 180 (p = 0.008); Percent Change From Baseline for Apolipoprotein B (ApoB) at Day 180 (p = 0.140)",
+  "source_url": "https://clinicaltrials.gov/study/NCT05256654",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04714320",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "IONIS-AGT-LRx",
+  "sponsor": "Ionis Pharmaceuticals, Inc.",
+  "indication": "Hypertension",
+  "phase": "Phase 2",
+  "dossier": {
+   "title": "A Double-Blind, Placebo-Controlled, Phase 2 Study to Assess the Safety, Tolerability and Efficacy of IONIS-AGT-LRx, an Antisense Inhibitor of Angiotensinogen Production Administered Subcutaneously for 12 Weeks to Hypertensive Patients With Uncontrolled Blood Pressure",
+   "acronym": "ASTRAAS",
+   "start_date": "2021-04-28",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "NONE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Hypertension"
+   ],
+   "arms": [
+    {
+     "label": "Pooled Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Participants received ISIS 757456 matching placebo subcutaneously once weekly for 12 weeks."
+    },
+    {
+     "label": "IONIS-AGT-LRx 80 mg",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received ISIS 757456 80 milligrams (mg), subcutaneous (SC) injection, once weekly for 12 weeks."
+    },
+    {
+     "label": "IONIS-AGT-LRx 120 mg",
+     "type": "EXPERIMENTAL",
+     "description": "Participants received ISIS 757456 120 mg, SC injection, once weekly for 12 weeks."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "ISIS 757456 matching placebo administered by SC injection."
+    },
+    {
+     "type": "DRUG",
+     "name": "IONIS-AGT-LRx",
+     "other_names": [
+      "ISIS 757456"
+     ],
+     "description": "IONIS-AGT-LRx administered by SC injection."
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Change From Baseline in Seated Automated Office SBP to Day 85",
+     "time_frame": "Baseline to Day 85"
+    }
+   ],
+   "summary": "The purpose of this study was to evaluate the effect of IONIS-AGT-LRx compared to placebo on seated automated office systolic blood pressure (SBP) from baseline to Study Day 85 in uncontrolled hypertensive participants on ≥ 3 antihypertensive medications and to evaluate the effect of IONIS-AGT-LRx on ambulatory blood pressure, seated automated office SBP, seated automated office diastolic blood pressure (DBP), and plasma angiotensinogen (AGT) at each scheduled visit in uncontrolled hypertensive participants on ≥ 3 antihypertensive medications.",
+   "eligibility": "Inclusion Criteria:\n* Males or females aged 18-80 inclusive and weighing ≥ 50 kilograms (kg) at the time of informed consent\n* Females: must be non-pregnant and non-lactating, and either surgically sterile or post-menopausal\n* Males must be abstinent, surgically sterile or if engaged in sexual relations with a woman of childbearing potential (WOCBP), a highly effective contraceptive method must be used\n* Body mass index (BMI) ≤ 45.0 kilograms per square meter (kg/m\\^2)\n* At screening, the participant must have been on a stable, maximally tolerated regimen (per Investigator judgement) of 3 or more antihypertensive medications for at least 1 month prior to screening and will be required to maintain this regimen throughout the study. The combination of antihypertensive medications must be in the following categories: a) angiotensin-converting enzyme inhibitor (ACEi) or angiotensin II receptor blocker (ARB), b) beta blocker: c) calcium channel blocker d) diuretic, e) alpha-1 blocker f) centrally acting sympatholytic agent or g) direct acting vasodilators (e.g. hydralazine)\nExclusion Criteria:\n* Clinically significant abnormalities in screening laboratory results, medical history according to Investigator judgment\n* History of secondary hypertension (HTN) including, but not limited to any of the following: renovascular HTN (unilateral or bilateral renal artery stenosis), coarctation of the aorta, primary hyperaldosteronism, Cushing's disease, pheochromocytoma, polycystic kidney …"
+  },
+  "dossier_cutoff": "2022-06-28",
+  "outcome_public_by": "2025-02-18",
+  "answer": "failed",
+  "what_happened": "Primary endpoint not met (registry results): Change From Baseline in Seated Automated Office SBP to Day 85 (p = =0.135); Change From Baseline in Seated Automated Office SBP to Day 85 (p = =0.867)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04714320",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04285515",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Lumateperone",
+  "sponsor": "Intra-Cellular Therapies, Inc.",
+  "indication": "Bipolar Depression",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Phase 3, Randomized, Double-Blind, Placebo-Controlled, Multi-Center Study to Assess the Efficacy and Safety of Lumateperone Monotherapy in the Treatment of Patients With Major Depressive Episodes Associated With Bipolar I or Bipolar II Disorder (Bipolar Depression) or Major Depressive Disorder",
+   "acronym": "",
+   "start_date": "2020-02-27",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Bipolar Depression",
+    "Major Depressive Disorder"
+   ],
+   "arms": [
+    {
+     "label": "Lumateperone 42mg",
+     "type": "EXPERIMENTAL",
+     "description": "Lumateperone 42mg administered once daily in the evening"
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Matching placebo administered once daily in the evening"
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Lumateperone",
+     "other_names": [],
+     "description": "Lumateperone 42mg oral capsule"
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebos",
+     "other_names": [],
+     "description": "Placebo oral capsule"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Change From Baseline in Montgomery-Åsberg Depression Rating Scale (MADRS) Total Score",
+     "time_frame": "Day 43"
+    }
+   ],
+   "summary": "This is a randomized, double-blind, placebo-controlled, multicenter study to evaluate the efficacy and safety of lumateperone monotherapy in the treatment of patients with major depressive episodes associated with Bipolar I or Bipolar II Disorder (Bipolar Depression) or major depressive disorder (MDD) who also meet the Diagnostic and Statistical Manual of Mental Disorder, 5th Edition (DSM-5) criteria for mixed-features. The study consists of a Screening Period, a Double-blind Treatment Period, and a Safety Follow-up Period.",
+   "eligibility": "Major Inclusion Criteria:\n* Male or female subjects of any race, ages 18-75 inclusive\n* Meets the Diagnostic and Statistical Manual of Mental Disorder, 5th Edition (DSM 5) criteria for Bipolar I or Bipolar II Disorder or MDD\n* The start of the current major depressive episode is at least 2 weeks but no more than 6 months prior to the Screening (Visit 1)\n* Has at least moderate severity of illness, as measured by a rater-administered MADRS total score ≥ 24 and corresponding to a CGI S score of ≥ 4 at Screening (Visit 1) and Baseline (Visit 2)\n* The patient meets the DSM-5 criteria for mixed-features specific to the Bipolar I or II diagnosis or MDD diagnosis\n* Current major depressive episode is causing clinically significant distress or impairment in social, occupational, or other important areas of functioning\n* Able to provide written informed consent\nMajor Exclusion Criteria:\n* Any female subject who is pregnant or breast-feeding\n* Any subject judged to be medically inappropriate for study participation\n* The patient has a significant risk for suicidal behavior\n* The patient presents with a lifetime history of epilepsy, seizure or convulsion, or electroencephalogram with clinically significant abnormalities, delirium, dementia, amnestic, or other cognitive disorder or significant brain trauma"
+  },
+  "dossier_cutoff": "2022-11-29",
+  "outcome_public_by": "2025-02-14",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Change From Baseline in Montgomery-Åsberg Depression Rating Scale (MADRS) Total Score (p = <0.0001)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04285515",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT04527991",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Sacituzumab Govitecan-hziy",
+  "sponsor": "Gilead Sciences",
+  "indication": "Locally Advanced or Metastatic Unresectable Urothelial Cancer",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Randomized Open-Label Phase III Study of Sacituzumab Govitecan Versus Treatment of Physician's Choice in Subjects With Metastatic or Locally Advanced Unresectable Urothelial Cancer",
+   "acronym": "TROPiCS-04",
+   "start_date": "2021-01-13",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "NONE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Locally Advanced or Metastatic Unresectable Urothelial Cancer"
+   ],
+   "arms": [
+    {
+     "label": "Sacituzumab Govitecan-hziy (SG)",
+     "type": "EXPERIMENTAL",
+     "description": ""
+    },
+    {
+     "label": "Treatment of Physician's Choice",
+     "type": "ACTIVE_COMPARATOR",
+     "description": ""
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Sacituzumab Govitecan-hziy",
+     "other_names": [
+      "IMMU-132",
+      "Trodelvy™",
+      "GS-0132"
+     ],
+     "description": "Administered intravenously"
+    },
+    {
+     "type": "DRUG",
+     "name": "Paclitaxel",
+     "other_names": [
+      "Taxol®"
+     ],
+     "description": "Administered intravenously"
+    },
+    {
+     "type": "DRUG",
+     "name": "Docetaxel",
+     "other_names": [
+      "Taxotere®"
+     ],
+     "description": "Administered intravenously"
+    },
+    {
+     "type": "DRUG",
+     "name": "Vinflunine",
+     "other_names": [
+      "Javlor ®"
+     ],
+     "description": "Administered intravenously"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Overall Survival (OS)",
+     "time_frame": "Up to 42 months"
+    }
+   ],
+   "summary": "The primary objective of this study is to assess overall survival (OS) with sacituzumab govitecan-hziy in comparison with treatment of physician's choice (TPC) in participants with metastatic or locally advanced unresectable urothelial cancer (UC).",
+   "eligibility": "Key Inclusion Criteria:\n* Individuals with histologically documented metastatic or locally advanced unresectable UC defined as\n * Tumor (T) 4b, any node (N) or\n * Any T, N 2-3 Tumors of upper and lower urinary tract are permitted. Mixed histologic types are allowed if urothelial is the predominant histology.\n* Eastern Cooperative Oncology Group (ECOG) performance status (PS) score of 0 or 1.\n* Individuals with progression or recurrence following receipt of platinum-containing regimen and anti programmed cell death protein 1/programmed death-ligand 1 (PD-1/PD-L1) therapy for metastatic or locally advanced unresectable disease will be enrolled.\n * Individuals with recurrence or progression ≤12 months following completion of cisplatin-containing chemotherapy given in the neo-adjuvant/adjuvant setting may utilize that line of therapy to be eligible for the study. The 12-month period is counted from completion of surgical intervention or platinum therapy, respectively. These individuals must receive anti PD-1/PD-L1 therapy in the metastatic or locally advanced unresectable setting to be eligible.\n * Individuals who received either carboplatin or anti PD-1/PD-L1 therapy in the neo- adjuvant/adjuvant setting will not be able to count that line of therapy towards eligibility for the study.\n * Cisplatin ineligible individuals who meet one of the below criteria and who were treated with carboplatin in the metastatic or locally advanced unresectable settings may count that line of …"
+  },
+  "dossier_cutoff": "2025-07-03",
+  "outcome_public_by": "2025-02-11",
+  "answer": "failed",
+  "what_happened": "Primary endpoint not met (registry results): Overall Survival (OS) (p = 0.0870)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04527991",
+  "redacted_fields": [
+   "arm description",
+   "arm description"
+  ]
+ },
+ {
+  "task_id": "TB-NCT04205812",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "Retifanlimab",
+  "sponsor": "Incyte Corporation",
+  "indication": "Metastatic Squamous Non-Small Cell Lung Cancer",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Randomized, Double Blind, Phase 3 Study of Platinum-Based Chemotherapy With or Without INCMGA00012 in First-Line Metastatic Squamous and Nonsquamous Non-Small Cell Lung Cancer (POD1UM-304)",
+   "acronym": "POD1UM-304",
+   "start_date": "2020-09-11",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "DOUBLE",
+    "purpose": "TREATMENT"
+   },
+   "conditions": [
+    "Metastatic Squamous Non-Small Cell Lung Cancer",
+    "Metastatic Nonsquamous Non-Small Cell Lung Cancer"
+   ],
+   "arms": [
+    {
+     "label": "INCMGA00012 + chemotherapy (nonsquamous NSCLC)",
+     "type": "EXPERIMENTAL",
+     "description": "INCMGA00012 with pemetrexed + cisplatin OR carboplatin followed by INCMGA00012 plus pemetrexed until progression."
+    },
+    {
+     "label": "Placebo + chemotherapy (nonsquamous NSCLC)",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Placebo with pemetrexed + cisplatin OR carboplatin followed by placebo plus pemetrexed until progression. Participants assigned to placebo + chemotherapy will have the option of receiving open-label monotherapy INCMGA00012 in a crossover period after documentation of progressive disease."
+    },
+    {
+     "label": "INCMGA00012 + chemotherapy (squamous NSCLC)",
+     "type": "EXPERIMENTAL",
+     "description": "INCMGA00012 with carboplatin + paclitaxel OR nab-paclitaxel followed by INCMGA00012 until progression."
+    },
+    {
+     "label": "Placebo + chemotherapy (squamous NSCLC)",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Placebo with carboplatin + paclitaxel OR nab-paclitaxel followed by placebo until progression. Participants assigned to placebo + chemotherapy will have the option of receiving open-label monotherapy INCMGA00012 in a crossover period after documentation of progressive disease."
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Retifanlimab",
+     "other_names": [
+      "INCMGA00012"
+     ],
+     "description": "INCMGA00012 administered intravenously every 3 weeks on Day 1 of each cycle for up to 35 cycles."
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Placebo administered intravenously every 3 weeks on Day 1 of each cycle for up to 35 cycles."
+    },
+    {
+     "type": "DRUG",
+     "name": "Pemetrexed",
+     "other_names": [],
+     "description": "Pemetrexed administered intravenously every 3 weeks on Day 1 of each cycle."
+    },
+    {
+     "type": "DRUG",
+     "name": "Cisplatin",
+     "other_names": [],
+     "description": "Cisplatin administered intravenously every 3 weeks on Day 1 of each cycle for 4 cycles."
+    },
+    {
+     "type": "DRUG",
+     "name": "Carboplatin",
+     "other_names": [],
+     "description": "Carboplatin administered intravenously every 3 weeks on Day 1 of each cycle for 4 cycles."
+    },
+    {
+     "type": "DRUG",
+     "name": "Paclitaxel",
+     "other_names": [],
+     "description": "Paclitaxel administered intravenously every 3 weeks on Day 1 of each cycle for 4 cycles."
+    },
+    {
+     "type": "DRUG",
+     "name": "nab-Paclitaxel",
+     "other_names": [],
+     "description": "nab-Paclitaxel administered intravenously every 3 weeks on Days 1, 8, and 15 of each cycle for 4 cycles."
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "Overall Survival",
+     "time_frame": "up to 39.1 months"
+    }
+   ],
+   "summary": "The purpose of this study is to assess the efficacy and safety of platinum-based chemotherapy with or without INCMGA00012 in participants with metastatic squamous and nonsquamous non-small cell lung cancer (NSCLC).",
+   "eligibility": "Inclusion Criteria:\n* Histologically or cytologically confirmed NSCLC (either nonsquamous or squamous) that is Stage IV (AJCC v8).\n* No prior systemic treatment for the advanced/metastatic NSCLC\n* Able to provide a formalin-fixed archival tumor tissue sample during screening, or a fresh tumor biopsy\n* Measurable disease per RECIST v1.1.\n* Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1.\n* Life expectancy of at least 3 months.\n* Willingness to avoid pregnancy or fathering children.\n* Adequate organ function as indicated by protocol-specified laboratory values. - Has been fully vaccinated against SARS-CoV-2 or is willing and able to be fully vaccinated against SARS-CoV-2 during the study by starting the vaccination process during screening.\nExclusion Criteria:\n* Clinically significant cardiac disease within 6 months of start of study treatment.\n* Any major surgery within 3 weeks of the first dose of study treatment.\n* Thoracic radiation therapy of > 30 Gy within 6 months of the first dose of study treatment.\n* History of peripheral neuropathy ≥ Grade 2 CTCAE v5 for participants who may receive cisplatin, paclitaxel, or nab-paclitaxel.\n* Untreated central nervous system metastases and/or carcinomatous meningitis.\n* Evidence or history of interstitial lung disease or noninfectious pneumonitis that required systemic steroids.\n* Active infection requiring systemic therapy or active tuberculosis. Note: If required by country or local regulations to be tested …"
+  },
+  "dossier_cutoff": "2023-12-14",
+  "outcome_public_by": "2025-02-06",
+  "answer": "succeeded",
+  "what_happened": "Primary endpoint met (registry results): Overall Survival (p = 0.0042)",
+  "source_url": "https://clinicaltrials.gov/study/NCT04205812",
+  "redacted_fields": []
+ },
+ {
+  "task_id": "TB-NCT05181540",
+  "question": "Did this trial fail (primary endpoint not met, or stopped early for futility, safety or benefit-risk) or succeed (a primary endpoint met)?",
+  "drug": "AB-205",
+  "sponsor": "Angiocrine Bioscience",
+  "indication": "Hodgkin Lymphoma",
+  "phase": "Phase 3",
+  "dossier": {
+   "title": "A Phase 3 Double-Blind, Randomized, Placebo Controlled Study to Evaluate the Efficacy and Safety of AB-205 Plus Standard of Care Versus Placebo Plus Standard of Care in Adults With Lymphoma Undergoing High-Dose Therapy and Autologous Hematopoietic Cell Transplantation (HDT-AHCT) (E-CELERATE)",
+   "acronym": "E-CELERATE",
+   "start_date": "2022-02-21",
+   "design": {
+    "allocation": "RANDOMIZED",
+    "model": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "purpose": "SUPPORTIVE_CARE"
+   },
+   "conditions": [
+    "Hodgkin Lymphoma",
+    "Non Hodgkin Lymphoma"
+   ],
+   "arms": [
+    {
+     "label": "AB-205 plus standard-of-care preventive and supportive therapies.",
+     "type": "EXPERIMENTAL",
+     "description": ""
+    },
+    {
+     "label": "Placebo plus standard-of-care preventive and supportive therapies.",
+     "type": "PLACEBO_COMPARATOR",
+     "description": ""
+    }
+   ],
+   "interventions": [
+    {
+     "type": "BIOLOGICAL",
+     "name": "AB-205",
+     "other_names": [
+      "E-CEL cells"
+     ],
+     "description": "Allogeneic genetically engineered human umbilical vein endothelial cells"
+    },
+    {
+     "type": "OTHER",
+     "name": "Placebo",
+     "other_names": [],
+     "description": "Placebo"
+    }
+   ],
+   "primary_outcomes": [
+    {
+     "measure": "The absence of oral/GI severe regimen related toxicities (oral/GI SRRT).",
+     "time_frame": "21 Days"
+    }
+   ],
+   "summary": "High-dose chemotherapy followed by blood stem cell transplantation is administered to lymphoma patients with an intention to cure. However, high-dose chemotherapy simultaneously causes damage to healthy tissues that frequently result in severe complications that lead to hospitalization and can be life threatening. These severe complications involve the blood, immune, gastro-intestinal systems, and other vital organs.\nThe purpose of this study is to determine if experimental therapy AB-205 (study drug) can prevent or reduce the occurrence and duration of the severe chemotherapy related complications when compared to placebo in patients with lymphoma undergoing treatment with high-dose chemotherapy and blood stem cell transplantation. All patients, whether treated with AB-205 or placebo, will receive standard preventive and supportive care therapies.",
+   "eligibility": "Inclusion Criteria:\n1. Age ≥ 40 years old\n2. Diagnosis of Hodgkin lymphoma (HL) or non-Hodgkin lymphoma (NHL)\n3. Candidates for HDT-AHCT with one of the following conditioning regimens:\n 1. BEAM (carmustine, etoposide, cytarabine, melphalan)\n 2. BeEAM (bendamustine, etoposide, cytarabine, melphalan)\n4. Achieved CR or PR prior to planned HDT\n5. ECOG ≤ 2\n6. Weight ≤ 1.6 × ideal body weight (IBW) per Devine formula\n7. Serum bilirubin ≤ 2 mg/dL, unless benign congenital hyperbilirubinemia\n8. AST, ALT, and alkaline phosphatase < 3 × ULN\n9. Creatinine clearance ≥ 30 ml/min (calculated by Cockcroft Gault)\n10. LVEF ≥ 45% by MUGA or resting echocardiogram\n11. Pulmonary function (FEV1 and corrected DLCO) ≥ 45% predicted\n12. Willingness and ability to comply with scheduled visits, drug administration plan, protocol-specified laboratory tests, other study procedures, and study restrictions\n13. Sexually active females of childbearing potential must have a negative urine pregnancy test and agree to use two accepted methods of contraception during the study and for 3 months after their last dose of study drug.\n14. Male subjects who are sexually active and who are partners of females of childbearing potential: agreement to use two forms of contraception as in criterion 12 above and to not donate sperm during the treatment period and for at least 3 months after the last dose of study drug\n15. Ability to provide written informed consent.\nExclusion Criteria:\n1. History of prior HCT\n2. Primary …"
+  },
+  "dossier_cutoff": "2023-06-29",
+  "outcome_public_by": "2025-02-04",
+  "answer": "failed",
+  "what_happened": "Trial terminated. Reason given in the registry: \"Interim analysis showed lack of efficacy\"",
+  "source_url": "https://clinicaltrials.gov/study/NCT05181540",
+  "redacted_fields": []
+ }
+]

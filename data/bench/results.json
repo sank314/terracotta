@@ -1,0 +1,97 @@
+{
+ "generated": "2026-12-07",
+ "prompt_version": "v1",
+ "margin_days": 30,
+ "tasks": 378,
+ "share_failed": 0.5053,
+ "trial_run": false,
+ "rows": [
+  {
+   "name": "Always predict failure",
+   "kind": "baseline",
+   "training_cutoff": "",
+   "note": "Says every trial fails.",
+   "unparsed": 0,
+   "all": {
+    "n": 378,
+    "accuracy": 0.5053,
+    "brier": 0.4947,
+    "accuracy_low": 0.455,
+    "accuracy_high": 0.5556
+   },
+   "public": {
+    "n": 30,
+    "accuracy": 0.5,
+    "brier": 0.5,
+    "accuracy_low": 0.3333,
+    "accuracy_high": 0.6667
+   },
+   "private": {
+    "n": 348,
+    "accuracy": 0.5057,
+    "brier": 0.4943,
+    "accuracy_low": 0.454,
+    "accuracy_high": 0.5575
+   },
+   "too_few": false
+  },
+  {
+   "name": "Base rate",
+   "kind": "baseline",
+   "training_cutoff": "",
+   "note": "Gives every trial the same probability: the share that failed.",
+   "unparsed": 0,
+   "all": {
+    "n": 378,
+    "accuracy": 0.5053,
+    "brier": 0.25,
+    "accuracy_low": 0.455,
+    "accuracy_high": 0.5556
+   },
+   "public": {
+    "n": 30,
+    "accuracy": 0.5,
+    "brier": 0.25,
+    "accuracy_low": 0.3333,
+    "accuracy_high": 0.6667
+   },
+   "private": {
+    "n": 348,
+    "accuracy": 0.5057,
+    "brier": 0.25,
+    "accuracy_low": 0.454,
+    "accuracy_high": 0.5575
+   },
+   "too_few": false
+  },
+  {
+   "name": "Coin flip",
+   "kind": "baseline",
+   "training_cutoff": "",
+   "note": "Random probability, fixed seed.",
+   "unparsed": 0,
+   "all": {
+    "n": 378,
+    "accuracy": 0.5185,
+    "brier": 0.3295,
+    "accuracy_low": 0.4683,
+    "accuracy_high": 0.5688
+   },
+   "public": {
+    "n": 30,
+    "accuracy": 0.4667,
+    "brier": 0.3873,
+    "accuracy_low": 0.3,
+    "accuracy_high": 0.6333
+   },
+   "private": {
+    "n": 348,
+    "accuracy": 0.523,
+    "brier": 0.3245,
+    "accuracy_low": 0.4684,
+    "accuracy_high": 0.5747
+   },
+   "too_few": false
+  }
+ ]
+}

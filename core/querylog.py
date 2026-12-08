@@ -35,6 +35,21 @@ def _connect():
     return conn
 
 
+_STORED = None
+
+
+def stored():
+    """True if this host can keep the log (False on hosts with no writable disk)."""
+    global _STORED
+    if _STORED is None:
+        try:
+            _connect().close()
+            _STORED = True
+        except (sqlite3.Error, OSError, ImportError):
+            _STORED = False
+    return _STORED
+
+
 def log(kind, query="", email=None, n_results=None):
     try:
         with _connect() as conn:

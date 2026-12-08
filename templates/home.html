@@ -2,37 +2,41 @@
 {% block content %}
 <section class="hero">
   <div class="wrap">
-    {# Only claim "checked" once every entry is verified (brief rule: unverified data is labeled unverified). #}
-    {% if dataset.verified and dataset.verified == dataset.entries %}
-      <p class="eyebrow">Failed drug programs, cited and checked</p>
-    {% else %}
-      <p class="eyebrow">Failed drug programs, cited, with expert checks in progress</p>
-    {% endif %}
-    <h1>Scientific intelligence.<br><em>Built on what didn't work.</em></h1>
+    <p class="eyebrow">Terracotta Bench · an independent benchmark</p>
+    <h1>Can AI tell which drugs<br><em>will fail?</em></h1>
     <p class="lede">
-      Terracotta is a record of why drug programs failed: the mechanism, the failure category,
-      the preclinical model that pointed the wrong way, and the source behind every claim.
+      Terracotta grades AI models on real drug trials whose results came out after the models were trained,
+      so a model can't have memorized the answer. Each task is one trial; the grade is what actually happened.
     </p>
     <div class="hero-actions">
-      {% if user %}
-        <a class="btn" href="{{ url_for('search_page') }}">Open search</a>
-      {% else %}
-        <a class="btn" href="{{ url_for('login') }}">Sign in with an invite</a>
-        {% if contact_email %}<a class="btn btn-ghost" href="mailto:{{ contact_email }}?subject=Terracotta%20access">Request access</a>{% endif %}
-      {% endif %}
+      <a class="btn" href="{{ url_for('bench_page') }}">See the benchmark</a>
+      <a class="btn btn-ghost" href="{{ url_for('method_page') }}">How it works</a>
+      {% if contact_email %}<a class="btn btn-ghost" href="mailto:{{ contact_email }}?subject=Terracotta%20Bench">Get your model scored</a>{% endif %}
     </div>
     <div class="stats">
-      <div><strong>{{ dataset.entries }}</strong><span>failed programs</span></div>
-      <div><strong>{{ dataset.indications }}</strong><span>indications</span></div>
-      <div><strong>{{ dataset.years }}</strong><span>readouts covered</span></div>
-      {% if dataset.facts_checked %}<div><strong>{{ dataset.facts_checked }}</strong><span>facts checked against source</span></div>{% endif %}
+      {% if bench.tasks %}<div><strong>{{ bench.tasks }}</strong><span>time-locked trial tasks</span></div>{% endif %}
+      {% if bench.after_2026_06_30 %}<div><strong>{{ bench.after_2026_06_30 }}</strong><span>with outcomes public after June 2026</span></div>{% endif %}
+      <div><strong>{{ "{:,}".format(dataset.entries) }}</strong><span>failed programs in the Failure Atlas</span></div>
+      <div><strong>{{ "{:,}".format(dataset.facts_checked) }}</strong><span>checked against their source</span></div>
     </div>
   </div>
 </section>
 
 <section class="wrap how">
-  <div class="step"><span>1</span><h3>Search</h3><p>Type a target, drug, company, disease, or preclinical model.</p></div>
-  <div class="step"><span>2</span><h3>Read</h3><p>Get matching failed programs and a short analysis. Each claim points to the entry and source it came from.</p></div>
-  <div class="step"><span>3</span><h3>Check</h3><p>Every entry shows whether an expert has verified it, and who. Download the whole thing as a PDF.</p></div>
+  <div class="step"><span>1</span><h3>Time-locked tasks</h3><p>Each task is a Phase 2 or 3 trial described only by its design. A model is scored only on trials whose outcome became public after its training cutoff.</p></div>
+  <div class="step"><span>2</span><h3>Graded by what happened</h3><p>The answer key is the trial's registry record: the primary endpoint was met, or it wasn't. No opinions, and no customer can change a public score.</p></div>
+  <div class="step"><span>3</span><h3>Built on failures</h3><p>Behind the benchmark is the Failure Atlas: {{ "{:,}".format(dataset.entries) }} failed programs, each linked to its source. Mechanisms are not yet expert-reviewed, and every entry says so.</p></div>
+</section>
+
+<section class="wrap split">
+  <div>
+    <h2>For AI labs and data teams</h2>
+    <p class="muted">Private evaluations on the held-back tasks, and task packs for training. The public board uses 30 open tasks; the rest stay private so they can't leak into training data.</p>
+  </div>
+  <div>
+    <h2>For drug developers</h2>
+    <p class="muted">See which models judge programs like yours well before you rely on one. Search the Failure Atlas for a target, drug or disease with an invite.</p>
+    <p>{% if user %}<a href="{{ url_for('search_page') }}">Open the Atlas search</a>{% else %}<a href="{{ url_for('login') }}">Sign in with an invite</a>{% endif %}</p>
+  </div>
 </section>
 {% endblock %}
