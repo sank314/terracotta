@@ -98,7 +98,14 @@ def parse_p(text):
 def _post(url, headers, body, tries=4):
     import requests
     for n in range(tries):
-        r = requests.post(url, headers=headers, json=body, timeout=120)
+        try:
+            r = requests.post(url, headers=headers, json=body, timeout=300)
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+            # A slow answer or a dropped connection: wait and ask again.
+            if n == tries - 1:
+                raise
+            time.sleep(10 * (n + 1))
+            continue
         if r.status_code in (429, 500, 502, 503, 529) and n < tries - 1:
             time.sleep(5 * (n + 1))
             continue

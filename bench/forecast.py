@@ -198,10 +198,16 @@ def cmd_predict(args):
         if args.limit:
             todo = todo[: args.limit]
         saved = unreadable = 0
+        if todo and not args.limit:
+            print(f"{m['name']}: {len(tasks) - len(todo)} already saved, {len(todo)} to go")
         for i, t in enumerate(todo, 1):
             text, p = "", None
             for _ in range(2):
-                text = run.PROVIDERS[m["provider"]](m["model"], forecast_prompt(t, today))
+                try:
+                    text = run.PROVIDERS[m["provider"]](m["model"], forecast_prompt(t, today))
+                except Exception as e:  # noqa: BLE001 — one bad call must not end the whole run
+                    print(f"\n    skipped {t['task_id']} for now ({type(e).__name__}); run the command again later to retry it")
+                    break
                 p = run.parse_p(text)
                 if p is not None:
                     break
@@ -219,7 +225,7 @@ def cmd_predict(args):
                 with open(PREDICTIONS, "a", encoding="utf-8") as f:  # append-only
                     f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 saved += 1
-        print(f"\n{m['name']}: {saved} predictions saved, {unreadable} unreadable, "
+        print(f"\n{m['name']}: {saved} predictions saved, {unreadable} skipped or unreadable, "
               f"{len(todo)} asked{' (trial run: nothing saved)' if args.limit else ''}")
     if not args.limit:
         cmd_publish(args)
