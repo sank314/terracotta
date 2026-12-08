@@ -24,6 +24,7 @@ def _load(name, default):
 PUBLIC_TASKS = _load("public_tasks.json", [])
 SUMMARY = _load("summary.json", {})
 RESULTS = _load("results.json", {})
+FORECAST = _load("forecast.json", {})
 
 
 def leaderboard():

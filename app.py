@@ -129,7 +129,7 @@ def create_app():
     def bench_page():
         models, baselines = bench.leaderboard()
         return render_template("bench.html", models=models, baselines=baselines,
-                               results=bench.RESULTS, tasks=bench.PUBLIC_TASKS)
+                               results=bench.RESULTS, tasks=bench.PUBLIC_TASKS, forecast=bench.FORECAST)
 
     @app.route("/method")
     def method_page():

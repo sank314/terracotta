@@ -190,3 +190,6 @@ a.chip:hover { border-color: var(--terra); color: var(--terra); }
   nav { gap: 10px; font-size: 13px; }
   nav .btn-small { padding: 6px 11px; font-size: 13px; }
 }
+.table-wrap.flat { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); max-height: 560px; overflow: auto; }
+code { font: 12px ui-monospace, Menlo, monospace; word-break: break-all; }
+#forecasts .table-wrap { margin-bottom: 16px; }
