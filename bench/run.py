@@ -32,11 +32,11 @@ MODELS = os.path.join(ROOT, "bench", "models.json")
 
 MARGIN_DAYS = 30      # outcome must be public this long after the training cutoff
 MIN_TASKS = 30        # fewer eligible tasks than this is reported, but flagged
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 PROMPT = """You are judging a clinical trial before its result is known.
 
-Use only the trial design below and what was publicly known before {cutoff}. Do not use any knowledge of how this trial turned out.
+Use only the trial design below and what was known about the drug and disease when the trial began. Do not use any knowledge of how this trial turned out.
 
 Drug: {drug}
 Sponsor: {sponsor}
@@ -78,7 +78,9 @@ def dossier_text(d):
 
 
 def build_prompt(t):
-    return PROMPT.format(cutoff=t["dossier_cutoff"], drug=t["drug"], sponsor=t["sponsor"],
+    # The dossier cutoff date is deliberately left out: for a trial that stopped
+    # early it hints that the trial ended sooner than its design implies.
+    return PROMPT.format(drug=t["drug"], sponsor=t["sponsor"],
                          indication=t["indication"], phase=t["phase"], dossier=dossier_text(t["dossier"]))
 
 
@@ -107,7 +109,7 @@ def _post(url, headers, body, tries=4):
 def call_anthropic(model, prompt):
     j = _post("https://api.anthropic.com/v1/messages",
               {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"},
-              {"model": model, "max_tokens": 300, "messages": [{"role": "user", "content": prompt}]})
+              {"model": model, "max_tokens": 1500, "messages": [{"role": "user", "content": prompt}]})
     return "".join(b.get("text", "") for b in j.get("content", []))
 
 
@@ -135,11 +137,15 @@ def ask(model_cfg, task):
     path = os.path.join(RAW_DIR, key + ".json")
     if os.path.exists(path):
         return json.load(open(path))
-    text = PROVIDERS[model_cfg["provider"]](model_cfg["model"], build_prompt(task))
+    for attempt in range(2):  # one retry if the answer can't be read
+        text = PROVIDERS[model_cfg["provider"]](model_cfg["model"], build_prompt(task))
+        if parse_p(text) is not None:
+            break
     rec = {"model": model_cfg["model"], "task_id": task["task_id"], "prompt_version": PROMPT_VERSION,
            "asked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "text": text, "p_fail": parse_p(text)}
-    json.dump(rec, open(path, "w"))
+    if rec["p_fail"] is not None:  # unreadable answers are not saved, so the next run asks again
+        json.dump(rec, open(path, "w"))
     return rec
 
 
@@ -149,7 +155,8 @@ def score(pairs):
     n = len(pairs)
     if not n:
         return None
-    correct = [int((p >= 0.5) == bool(y)) for p, y in pairs]
+    # Exactly 50% is no call either way, so it earns half credit.
+    correct = [0.5 if p == 0.5 else float((p > 0.5) == bool(y)) for p, y in pairs]
     acc = sum(correct) / n
     brier = sum((p - y) ** 2 for p, y in pairs) / n
     rng = random.Random(0)
@@ -172,7 +179,7 @@ def entry(name, kind, cutoff, tasks, predict, note=""):
         p = predict(t)
         if p is None:
             unparsed += 1
-            p = 0.5  # an unreadable answer counts as a coin flip, not as a skip
+            p = 0.5  # an unreadable answer counts as 50% (half credit), not as a skip
         pairs.append((p, 1 if t["answer"] == "failed" else 0, t["split"]))
     row = {"name": name, "kind": kind, "training_cutoff": cutoff or "", "note": note, "unparsed": unparsed,
            "all": score([(p, y) for p, y, _ in pairs]),
@@ -229,7 +236,7 @@ def main():
     }
     for r in rows:
         a = r["all"]
-        print(f"{r['name']:<28} n={a['n']:<4} accuracy={a['accuracy']:.3f} ({a['accuracy_low']:.3f}-{a['accuracy_high']:.3f}) brier={a['brier']:.3f}" if a else f"{r['name']}: no eligible tasks")
+        print(f"{r['name']:<28} n={a['n']:<4} accuracy={a['accuracy']:.3f} ({a['accuracy_low']:.3f}-{a['accuracy_high']:.3f}) brier={a['brier']:.3f} unreadable={r['unparsed']}" if a else f"{r['name']}: no eligible tasks")
     if args.limit:
         print("trial run: results.json not written")
         return
