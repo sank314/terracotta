@@ -2,7 +2,8 @@
 Query logging to SQLite.
 
 The database lives in LOG_DIR (default: logs/). On Railway, mount a volume
-at that path or the log is wiped on every deploy.
+at that path or the log is wiped on every deploy. On hosts with no writable
+disk (Cloudflare Workers) nothing is stored and the admin page says so.
 """
 
 import os
@@ -41,27 +42,36 @@ def log(kind, query="", email=None, n_results=None):
                 "INSERT INTO queries (ts, email, kind, query, n_results) VALUES (?, ?, ?, ?, ?)",
                 (datetime.now(timezone.utc).isoformat(timespec="seconds"), email, kind, query[:500], n_results),
             )
-    except sqlite3.Error as e:
-        # Logging must never break a search.
+    except (sqlite3.Error, OSError, ImportError) as e:
+        # Logging must never break a search (some hosts have no writable disk).
         print(f"[querylog] {e}")
 
 
 def recent(limit=500):
-    with _connect() as conn:
-        return [dict(r) for r in conn.execute(
-            "SELECT * FROM queries ORDER BY id DESC LIMIT ?", (limit,)
-        )]
+    try:
+        with _connect() as conn:
+            return [dict(r) for r in conn.execute(
+                "SELECT * FROM queries ORDER BY id DESC LIMIT ?", (limit,)
+            )]
+    except (sqlite3.Error, OSError, ImportError) as e:
+        print(f"[querylog] {e}")
+        return []
 
 
 def summary():
-    with _connect() as conn:
-        total = conn.execute("SELECT COUNT(*) FROM queries WHERE kind='search'").fetchone()[0]
-        users = conn.execute("SELECT COUNT(DISTINCT email) FROM queries WHERE kind='search'").fetchone()[0]
-        empty = conn.execute(
-            "SELECT COUNT(*) FROM queries WHERE kind='search' AND n_results=0"
-        ).fetchone()[0]
-        top = [dict(r) for r in conn.execute(
-            """SELECT lower(query) AS query, COUNT(*) AS n FROM queries
-               WHERE kind='search' GROUP BY lower(query) ORDER BY n DESC LIMIT 10"""
-        )]
-    return {"searches": total, "users": users, "no_results": empty, "top": top}
+    try:
+        with _connect() as conn:
+            total = conn.execute("SELECT COUNT(*) FROM queries WHERE kind='search'").fetchone()[0]
+            users = conn.execute("SELECT COUNT(DISTINCT email) FROM queries WHERE kind='search'").fetchone()[0]
+            empty = conn.execute(
+                "SELECT COUNT(*) FROM queries WHERE kind='search' AND n_results=0"
+            ).fetchone()[0]
+            top = [dict(r) for r in conn.execute(
+                """SELECT lower(query) AS query, COUNT(*) AS n FROM queries
+                   WHERE kind='search' GROUP BY lower(query) ORDER BY n DESC LIMIT 10"""
+            )]
+    except (sqlite3.Error, OSError, ImportError) as e:
+        # No writable disk on this host (for example Cloudflare Workers): nothing is stored.
+        print(f"[querylog] {e}")
+        return {"searches": 0, "users": 0, "no_results": 0, "top": [], "stored": False}
+    return {"searches": total, "users": users, "no_results": empty, "top": top, "stored": True}

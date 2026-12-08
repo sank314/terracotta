@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `uv run pywrangler dev`. Never commit .dev.vars.
+# Real values are set in the Cloudflare dashboard as secrets.
+SECRET_KEY=local-dev-only-not-a-real-key
+TERRACOTTA_DEV=1

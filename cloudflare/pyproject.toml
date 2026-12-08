@@ -1,0 +1,14 @@
+[project]
+name = "terracotta"
+version = "0.1.0"
+description = "Terracotta web app (Cloudflare Workers build)"
+requires-python = ">=3.12"
+dependencies = [
+    "flask",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "terracotta",
+  "main": "src/worker.py",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["python_workers"],
+  // Copies the web app into src/ before every dev run and deploy.
+  "build": { "command": "python3 build_worker.py" },
+  // Non-Python files the app reads at runtime.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.css"], "fallthrough": true },
+    { "type": "Data", "globs": ["**/*.csv"], "fallthrough": true }
+  ],
+  "observability": { "enabled": true }
+}

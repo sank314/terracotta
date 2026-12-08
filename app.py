@@ -15,6 +15,7 @@ Run locally:  TERRACOTTA_DEV=1 python app.py
 """
 
 import csv
+import importlib.util
 import io
 import os
 import secrets
@@ -32,9 +33,11 @@ from flask import (
 
 from core import auth, querylog
 from core.data import FAILURES, build_analysis, search, stats
-from core.report import build_pdf
 
 ENGINE_STATUS = {}
+
+# The PDF library is too large for some hosts (Cloudflare's free plan); hide the button there.
+PDF_AVAILABLE = importlib.util.find_spec("reportlab") is not None
 
 
 def register_engines(app):
@@ -67,7 +70,10 @@ def create_app():
     secret = os.environ.get("SECRET_KEY")
     if not secret:
         print("WARNING: SECRET_KEY not set. Using a random key; everyone is logged out on restart.")
-        secret = secrets.token_hex(32)
+        try:
+            secret = secrets.token_hex(32)
+        except OSError as e:  # Cloudflare Workers allows no randomness at startup
+            raise RuntimeError("SECRET_KEY must be set as a secret on this host.") from e
     app.config.update(
         SECRET_KEY=secret,
         SESSION_COOKIE_HTTPONLY=True,
@@ -98,6 +104,7 @@ def create_app():
             "is_admin": auth.is_admin(),
             "contact_email": os.environ.get("CONTACT_EMAIL", ""),
             "dataset": stats(),
+            "pdf_available": PDF_AVAILABLE,
         }
 
     # ── public ──────────────────────────────────────────────────────────────
@@ -161,6 +168,10 @@ def create_app():
         q, results = run_search("pdf")
         if not q:
             return redirect(url_for("search_page"))
+        try:  # imported here so the site still starts on hosts without the PDF library
+            from core.report import build_pdf
+        except ImportError:
+            return "PDF reports aren't available on this deployment yet.", 503
         pdf = build_pdf(q, results, build_analysis(results))
         slug = "".join(c if c.isalnum() else "-" for c in q.lower()).strip("-")[:40] or "report"
         return Response(pdf, mimetype="application/pdf", headers={

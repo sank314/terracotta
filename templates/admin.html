@@ -6,6 +6,9 @@
     <h2>Query log</h2>
     <a class="btn btn-ghost" href="{{ url_for('admin_queries', format='csv') }}">Download CSV</a>
   </div>
+  {% if not summary.stored %}
+  <p class="muted">The query log isn't stored on this deployment, so this page stays empty.</p>
+  {% endif %}
   <div class="stats stats-plain">
     <div><strong>{{ summary.searches }}</strong><span>searches</span></div>
     <div><strong>{{ summary.users }}</strong><span>people searching</span></div>

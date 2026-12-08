@@ -19,7 +19,7 @@
   {% if results %}
     <div class="results-head">
       <h2>{{ results|length }} failed program{{ '' if results|length == 1 else 's' }} for “{{ q }}”</h2>
-      <a class="btn btn-ghost" href="{{ url_for('report_pdf', q=q) }}">Download report as PDF</a>
+      {% if pdf_available %}<a class="btn btn-ghost" href="{{ url_for('report_pdf', q=q) }}">Download report as PDF</a>{% endif %}
     </div>
 
     <div class="analysis">

@@ -8,3 +8,14 @@ logs/*
 memory/*
 !memory/.gitkeep
 .DS_Store
+
+# Cloudflare Workers build output and tools
+cloudflare/src/
+cloudflare/python_modules/
+cloudflare/.venv/
+cloudflare/.venv-workers/
+cloudflare/.wrangler/
+cloudflare/node_modules/
+cloudflare/.dev.vars
+cloudflare/pylock.toml
+cloudflare/uv.lock

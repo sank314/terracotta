@@ -1,5 +1,7 @@
 # Deploying Terracotta
 
+> Deploying on Cloudflare Workers instead? See `cloudflare/README.md`. The steps below are for Railway.
+
 The app runs on Railway and is served at helloterra.app. You need a Railway account and access to wherever helloterra.app's DNS is managed.
 
 ## 1. Run it locally first
