@@ -12,7 +12,7 @@
 
   <h2>How we keep answers out of the model's memory</h2>
   <ul>
-    <li><strong>Time-locking.</strong> Every task records the earliest date we know its outcome was public. A model is scored only on tasks whose outcome became public more than {{ results.margin_days or 30 }} days after the model's published training cutoff.</li>
+    <li><strong>Time-locking.</strong> A model is scored only on trials that were still running at the model's published training cutoff, and whose outcome became public more than {{ results.margin_days or 30 }} days after it. A registry often posts results a year or more after the company announces them, so "posted after the cutoff" is not enough by itself.</li>
     <li><strong>Design-only dossiers.</strong> The dossier leaves out the trial's status, how many patients it reached, its stop reason, its end dates and its results.</li>
     <li><strong>Leak scan.</strong> Registry text is sometimes edited after a trial ends. Any field that mentions how the trial went is removed; {{ bench.with_redactions }} tasks had a field removed this way.</li>
     <li><strong>A private set.</strong> {{ bench.public }} tasks are public. The other {{ bench.private }} are held back so they can't be trained on.</li>
@@ -24,9 +24,9 @@
   <h2>Where it's weak today</h2>
   <ul>
     <li><strong>No expert has reviewed the tasks.</strong> Facts are checked against sources; whether each task is a fair question has not been checked by a drug developer.</li>
-    <li><strong>"Public by" dates can be late.</strong> They come from the registry or a publication. A company press release may have come out earlier, which would let a model see the answer. Tasks close to a model's cutoff are the most at risk.</li>
+    <li><strong>Early hints can still leak.</strong> A company can signal trouble before a trial formally ends, for example by dropping a program. Requiring the trial to be running at the cutoff removes announced results, not every hint.</li>
     <li><strong>The dossier is thin.</strong> It holds the trial's design, not the preclinical data or earlier trial results a real analyst would read. Richer dossiers are the next version.</li>
-    <li><strong>Small numbers for new models.</strong> Only {{ bench.after_2026_06_30 }} tasks have outcomes public after June 2026, so a model with a recent cutoff is scored on few trials and its range is wide.</li>
+    <li><strong>Almost nothing for the newest models yet.</strong> Trials take a long time to post results, so very few tasks ended after the newest models were trained. Scores for those models have to come from live forecasts: predictions logged now and graded when each trial reads out.</li>
     <li><strong>Registry results only.</strong> Trials that never post results aren't here, and p ≤ 0.05 on a primary endpoint is a blunt measure of success.</li>
     <li><strong>Yes or no, not why.</strong> Grading whether a model can explain why a program failed needs expert rubrics, which don't exist yet.</li>
   </ul>

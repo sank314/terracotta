@@ -37,7 +37,7 @@
       </tbody>
     </table>
   </div>
-  <p class="analysis-note">Accuracy counts a call as right when the model put the true outcome above 50%; exactly 50% earns half credit. The Brier score also rewards being confident only when right: 0 is perfect, and 0.25 is what you get by saying 50% every time. A model is scored only on trials whose outcome became public more than {{ results.margin_days or 30 }} days after its training cutoff. <a href="{{ url_for('method_page') }}">Full method and limits</a>.</p>
+  <p class="analysis-note">Accuracy counts a call as right when the model put the true outcome above 50%; exactly 50% earns half credit. The Brier score also rewards being confident only when right: 0 is perfect, and 0.25 is what you get by saying 50% every time. A model is scored only on trials that were still running at its training cutoff. <a href="{{ url_for('method_page') }}">Full method and limits</a>.</p>
 </section>
 
 <section class="wrap">

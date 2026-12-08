@@ -21,8 +21,8 @@ Every raw answer is saved in `bench/results/raw/` (not committed), so a run can 
 
 ## Rules that keep it honest
 
-- A model is scored only on tasks whose outcome became public more than 30 days after its training cutoff. With a mid-2026 cutoff that is about 57 tasks, so the range is wide.
+- A model is scored only on trials that were still running at its training cutoff. Registry results are posted long after companies announce them, so "posted after the cutoff" lets answers leak. Today that leaves 0 tasks for mid-2026 models and 26 for August 2025 models; the newest models need the live forecast record.
 - An answer the script can't read counts as a 50% guess.
 - Changing the prompt means bumping `PROMPT_VERSION` in `run.py` and re-running every model.
-- The provider calls in `run.py` were written without live keys and have not been run against the real APIs yet. Do the trial run first and read the raw answers.
+- The Anthropic and OpenAI calls were checked in a live trial run on Dec 8, 2026. The Google call has not been run yet.
 - The dossiers were built by script and scanned for leaks; no person has reviewed them yet.

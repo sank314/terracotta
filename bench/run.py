@@ -6,8 +6,8 @@ Score models on the Terracotta Bench tasks.
     python3 bench/run.py --models --limit 10   a cheap trial run first
 
 Each model reads a task's dossier and returns the probability that the trial
-failed. A model is scored only on tasks whose outcome became public after its
-training cutoff plus a safety margin, so it cannot have memorized the answer.
+failed. A model is scored only on trials that were still running at its
+training cutoff, so the outcome cannot have been announced before it was trained.
 
 Writes data/bench/results.json (shown on the site) and keeps every raw answer
 in bench/results/raw/ (not committed) so a run can be audited and resumed.
@@ -166,10 +166,17 @@ def score(pairs):
 
 
 def eligible(tasks, cutoff):
+    """
+    Tasks a model with this training cutoff may be scored on: the trial must
+    still have been running at the cutoff (its dossier cutoff, which is at or
+    before the trial's end, comes after it). Registry results are often posted
+    a year or more after a company announces them, so "posted after the
+    cutoff" alone lets announced outcomes leak in.
+    """
     if not cutoff:
         return tasks
     line = (dt.date.fromisoformat(cutoff) + dt.timedelta(days=MARGIN_DAYS)).isoformat()
-    return [t for t in tasks if t["outcome_public_by"] > line]
+    return [t for t in tasks if t["dossier_cutoff"] > cutoff and t["outcome_public_by"] > line]
 
 
 def entry(name, kind, cutoff, tasks, predict, note=""):

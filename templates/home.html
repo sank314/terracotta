@@ -15,7 +15,6 @@
     </div>
     <div class="stats">
       {% if bench.tasks %}<div><strong>{{ bench.tasks }}</strong><span>time-locked trial tasks</span></div>{% endif %}
-      {% if bench.after_2026_06_30 %}<div><strong>{{ bench.after_2026_06_30 }}</strong><span>with outcomes public after June 2026</span></div>{% endif %}
       <div><strong>{{ "{:,}".format(dataset.entries) }}</strong><span>failed programs in the Failure Atlas</span></div>
       <div><strong>{{ "{:,}".format(dataset.facts_checked) }}</strong><span>checked against their source</span></div>
     </div>
@@ -23,7 +22,7 @@
 </section>
 
 <section class="wrap how">
-  <div class="step"><span>1</span><h3>Time-locked tasks</h3><p>Each task is a Phase 2 or 3 trial described only by its design. A model is scored only on trials whose outcome became public after its training cutoff.</p></div>
+  <div class="step"><span>1</span><h3>Time-locked tasks</h3><p>Each task is a Phase 2 or 3 trial described only by its design. A model is scored only on trials that were still running when it was trained.</p></div>
   <div class="step"><span>2</span><h3>Graded by what happened</h3><p>The answer key is the trial's registry record: the primary endpoint was met, or it wasn't. No opinions, and no customer can change a public score.</p></div>
   <div class="step"><span>3</span><h3>Built on failures</h3><p>Behind the benchmark is the Failure Atlas: {{ "{:,}".format(dataset.entries) }} failed programs, each linked to its source. Mechanisms are not yet expert-reviewed, and every entry says so.</p></div>
 </section>
