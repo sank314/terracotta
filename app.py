@@ -72,8 +72,10 @@ def create_app():
         print("WARNING: SECRET_KEY not set. Using a random key; everyone is logged out on restart.")
         try:
             secret = secrets.token_hex(32)
-        except OSError as e:  # Cloudflare Workers allows no randomness at startup
-            raise RuntimeError("SECRET_KEY must be set as a secret on this host.") from e
+        except OSError:
+            # Cloudflare Workers allows no randomness at startup. Start anyway and
+            # answer every page with a clear message until the secret is added.
+            secret = None
     app.config.update(
         SECRET_KEY=secret,
         SESSION_COOKIE_HTTPONLY=True,
@@ -84,6 +86,12 @@ def create_app():
 
     # Hidden from search engines until ALLOW_INDEXING=1 is set (i.e. launch day).
     allow_indexing = os.environ.get("ALLOW_INDEXING") == "1"
+
+    @app.before_request
+    def need_secret_key():
+        if not app.secret_key and request.path != "/health":
+            return "Terracotta isn't configured yet: add SECRET_KEY as a secret, then redeploy.", 503
+        return None
 
     @app.after_request
     def no_index(resp):
