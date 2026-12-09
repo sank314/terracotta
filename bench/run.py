@@ -120,6 +120,20 @@ def call_anthropic(model, prompt):
     return "".join(b.get("text", "") for b in j.get("content", []))
 
 
+def why(e):
+    """Short, readable reason for a failed call: the status code and the provider's own message."""
+    r = getattr(e, "response", None)
+    if r is None:
+        return type(e).__name__
+    try:
+        j = r.json()
+        err = j.get("error", j)
+        msg = err.get("message", "") if isinstance(err, dict) else str(err)
+    except Exception:  # noqa: BLE001
+        msg = (r.text or "")[:200]
+    return f"HTTP {r.status_code}: {msg[:200]}"
+
+
 def call_openai(model, prompt):
     j = _post("https://api.openai.com/v1/chat/completions",
               {"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
@@ -239,11 +253,19 @@ def main():
             if args.limit:
                 use = use[: args.limit]
             answers = {}
+            failed = 0  # failures in a row
             for i, t in enumerate(use, 1):
                 try:
                     answers[t["task_id"]] = ask(m, t)["p_fail"]
                 except Exception as e:  # noqa: BLE001 — one bad call must not end the whole run
-                    print(f"\n    skipped {t['task_id']} for now ({type(e).__name__}); run the command again to retry it")
+                    failed += 1
+                    print(f"\n    skipped {t['task_id']} for now ({why(e)})")
+                    if failed >= 3:
+                        print(f"    stopping {m['name']}: three calls in a row failed, so the rest would too. "
+                              "Fix the reason above, then run the command again; saved answers are kept.")
+                        break
+                    continue
+                failed = 0
                 print(f"  {m['name']}: {i}/{len(use)}", end="\r")
             print()
             # In a memory check the cutoff filter is off, so the row is scored on every task asked.

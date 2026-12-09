@@ -206,7 +206,7 @@ def cmd_predict(args):
                 try:
                     text = run.PROVIDERS[m["provider"]](m["model"], forecast_prompt(t, today))
                 except Exception as e:  # noqa: BLE001 — one bad call must not end the whole run
-                    print(f"\n    skipped {t['task_id']} for now ({type(e).__name__}); run the command again later to retry it")
+                    print(f"\n    skipped {t['task_id']} for now ({run.why(e)}); run the command again later to retry it")
                     break
                 p = run.parse_p(text)
                 if p is not None:
