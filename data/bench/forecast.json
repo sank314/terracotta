@@ -1,10 +1,4710 @@
 {
  "generated": "2026-12-08",
  "open_tasks": 223,
- "predictions": 0,
+ "predictions": 446,
  "resolved": 0,
- "sha256": "",
- "models": [],
- "scores": [],
- "rows": []
+ "sha256": "4b5285aa1b3a4821215793d4fca561da693a9f799b9cc8d86a53b9aafa5cbc73",
+ "models": [
+  "Claude Opus 5.5",
+  "GPT-6.2 Astra"
+ ],
+ "scores": [
+  {
+   "name": "Claude Opus 5.5",
+   "open": 223,
+   "graded": null,
+   "first_prediction": "2026-12-08"
+  },
+  {
+   "name": "GPT-6.2 Astra",
+   "open": 223,
+   "graded": null,
+   "first_prediction": "2026-12-09"
+  }
+ ],
+ "rows": [
+  {
+   "task_id": "TF-NCT05327114",
+   "drug": "Nipocalimab",
+   "sponsor": "Janssen Research & Development, LLC",
+   "indication": "Polyradiculoneuropathy, Chronic Inflammatory Demyelinating",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2026-12-15",
+   "source_url": "https://clinicaltrials.gov/study/NCT05327114",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-08T20:04:16+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.24,
+     "asked_at": "2026-12-09T00:10:40+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05678673",
+   "drug": "XL092",
+   "sponsor": "Exelixis",
+   "indication": "Non-Clear Cell Renal Cell Carcinoma",
+   "phase": "Phase 3",
+   "expected": "2026-12-15",
+   "source_url": "https://clinicaltrials.gov/study/NCT05678673",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-08T20:04:21+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:10:46+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05503264",
+   "drug": "Satralizumab",
+   "sponsor": "Hoffmann-La Roche",
+   "indication": "NMDAR Autoimmune Encephalitis",
+   "phase": "Phase 3",
+   "expected": "2026-12-16",
+   "source_url": "https://clinicaltrials.gov/study/NCT05503264",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.7,
+     "asked_at": "2026-12-08T20:04:25+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:10:51+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06747338",
+   "drug": "KN026",
+   "sponsor": "Shanghai JMT-Bio Inc.",
+   "indication": "Early or Locally Advanced HER2-positive Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2026-12-16",
+   "source_url": "https://clinicaltrials.gov/study/NCT06747338",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:04:29+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:10:54+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07363720",
+   "drug": "TAK-861",
+   "sponsor": "Takeda",
+   "indication": "Narcolepsy Type 1 (NT1)",
+   "phase": "Phase 3",
+   "expected": "2026-12-17",
+   "source_url": "https://clinicaltrials.gov/study/NCT07363720",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-08T20:04:33+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.07,
+     "asked_at": "2026-12-09T00:10:57+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06975722",
+   "drug": "SAR442970",
+   "sponsor": "Sanofi",
+   "indication": "Ulcerative Colitis",
+   "phase": "Phase 2",
+   "expected": "2026-12-17",
+   "source_url": "https://clinicaltrials.gov/study/NCT06975722",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-08T20:04:37+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-09T00:11:04+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06268886",
+   "drug": "BMS-986446",
+   "sponsor": "Bristol-Myers Squibb",
+   "indication": "Alzheimer Disease, Early Onset",
+   "phase": "Phase 2",
+   "expected": "2026-12-17",
+   "source_url": "https://clinicaltrials.gov/study/NCT06268886",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-08T20:04:43+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.73,
+     "asked_at": "2026-12-09T00:11:06+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06856577",
+   "drug": "Aflibercept",
+   "sponsor": "Adverum Biotechnologies, Inc.",
+   "indication": "Neovascular Age-Related Macular Degeneration (nAMD)",
+   "phase": "Phase 3",
+   "expected": "2026-12-22",
+   "source_url": "https://clinicaltrials.gov/study/NCT06856577",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:04:48+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-09T00:11:10+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06769048",
+   "drug": "BI 1584862",
+   "sponsor": "Boehringer Ingelheim",
+   "indication": "Geographic Atrophy",
+   "phase": "Phase 2",
+   "expected": "2026-12-22",
+   "source_url": "https://clinicaltrials.gov/study/NCT06769048",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-08T20:04:53+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.7,
+     "asked_at": "2026-12-09T00:11:13+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06544616",
+   "drug": "JNJ-64042056",
+   "sponsor": "Janssen Pharmaceutica N.V., Belgium",
+   "indication": "Alzheimer Disease",
+   "phase": "Phase 2",
+   "expected": "2026-12-22",
+   "source_url": "https://clinicaltrials.gov/study/NCT06544616",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.73,
+     "asked_at": "2026-12-08T20:04:58+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.78,
+     "asked_at": "2026-12-09T00:11:17+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05692180",
+   "drug": "Benralizumab",
+   "sponsor": "AstraZeneca",
+   "indication": "Asthma",
+   "phase": "Phase 3",
+   "expected": "2026-12-23",
+   "source_url": "https://clinicaltrials.gov/study/NCT05692180",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-08T20:05:03+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-09T00:11:19+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04498117",
+   "drug": "Oregovomab",
+   "sponsor": "CanariaBio Inc.",
+   "indication": "Carcinoma, Ovarian Epithelial",
+   "phase": "Phase 3",
+   "expected": "2026-12-26",
+   "source_url": "https://clinicaltrials.gov/study/NCT04498117",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.78,
+     "asked_at": "2026-12-08T20:05:08+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.99,
+     "asked_at": "2026-12-09T00:11:33+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06799247",
+   "drug": "Decartes-08",
+   "sponsor": "Cartesian Therapeutics",
+   "indication": "Myasthaenia Gravis",
+   "phase": "Phase 3",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06799247",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-08T20:05:14+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-09T00:11:36+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06238843",
+   "drug": "IBI343",
+   "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+   "indication": "Unresectable or Metastatic Gastric or Gastroesophageal Junction Adenocarcinoma",
+   "phase": "Phase 3",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06238843",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-08T20:05:19+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:11:39+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06206733",
+   "drug": "ASKB589",
+   "sponsor": "AskGene Pharma, Inc.",
+   "indication": "Gastroesophageal Junction Adenocarcinoma",
+   "phase": "Phase 3",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06206733",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-08T20:05:24+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-09T00:11:43+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05631262",
+   "drug": "SKB264",
+   "sponsor": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+   "indication": "Selected Subjects With Advanced Solid Tumors",
+   "phase": "Phase 2",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT05631262",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-08T20:05:27+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:11:48+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06646055",
+   "drug": "AK112, Cadonilimab, nab-paclitaxel, gemcitabine",
+   "sponsor": "Akeso",
+   "indication": "Metastatic Pancreatic Ductal Adenocarcinoma",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06646055",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:05:31+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:11:52+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05909397",
+   "drug": "Vepdegestrant (ARV-471/PF-07850327)",
+   "sponsor": "Pfizer",
+   "indication": "Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT05909397",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-08T20:05:37+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:11:55+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06388941",
+   "drug": "Iptacopan",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Anti-Neutrophil Cytoplasm Antibodies (ANCA) Associated Vasculitis",
+   "phase": "Phase 2",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06388941",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-08T20:05:41+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.53,
+     "asked_at": "2026-12-09T00:11:58+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04658862",
+   "drug": "Cetrelimab",
+   "sponsor": "Janssen Research & Development, LLC",
+   "indication": "Urinary Bladder Neoplasms",
+   "phase": "Phase 3",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT04658862",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.96,
+     "asked_at": "2026-12-08T20:05:44+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.76,
+     "asked_at": "2026-12-09T00:12:01+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06547151",
+   "drug": "AMOR-1",
+   "sponsor": "Amorphical Ltd.",
+   "indication": "Hypoparathyroidism",
+   "phase": "Phase 2",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06547151",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-08T20:05:50+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:12:04+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05486104",
+   "drug": "Hemay005 tablets",
+   "sponsor": "Ganzhou Hemay Pharmaceutical Co., Ltd",
+   "indication": "Moderate to Severe Ulcerative Colitis",
+   "phase": "Phase 2",
+   "expected": "2026-12-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT05486104",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-08T20:05:54+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:12:07+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06531824",
+   "drug": "BI 690517",
+   "sponsor": "Boehringer Ingelheim",
+   "indication": "Kidney Disease, Chronic",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT06531824",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-08T20:06:00+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-09T00:12:12+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06797297",
+   "drug": "IBI363",
+   "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+   "indication": "Melanoma",
+   "phase": "Phase 2",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT06797297",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:06:04+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:12:15+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06660394",
+   "drug": "LP352",
+   "sponsor": "Longboard Pharmaceuticals",
+   "indication": "Dravet Syndrome",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT06660394",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:06:11+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-09T00:12:19+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05464784",
+   "drug": "MN-001",
+   "sponsor": "MediciNova",
+   "indication": "Diabetes Mellitus, Type 2",
+   "phase": "Phase 2",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05464784",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-08T20:06:14+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.8,
+     "asked_at": "2026-12-09T00:12:22+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07162883",
+   "drug": "QL2107",
+   "sponsor": "Qilu Pharmaceutical Co., Ltd.",
+   "indication": "Carcinoma, Non-Small-Cell Lung",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT07162883",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.07,
+     "asked_at": "2026-12-08T20:06:16+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-09T00:12:26+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06776432",
+   "drug": "Sivopixant",
+   "sponsor": "Shionogi",
+   "indication": "Sleep Apnea",
+   "phase": "Phase 2",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT06776432",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-08T20:06:20+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.39,
+     "asked_at": "2026-12-09T00:12:29+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06052267",
+   "drug": "Albuterol sulfate",
+   "sponsor": "Teva Branded Pharmaceutical Products R&D LLC",
+   "indication": "Asthma",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT06052267",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-08T20:06:24+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-09T00:12:33+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06884293",
+   "drug": "IBI362",
+   "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+   "indication": "Overweight",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT06884293",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-08T20:06:29+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.24,
+     "asked_at": "2026-12-09T00:12:39+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04318041",
+   "drug": "Artrodar",
+   "sponsor": "TRB Chemedica",
+   "indication": "Knee Osteoarthritis",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT04318041",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-08T20:06:32+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.78,
+     "asked_at": "2026-12-09T00:12:42+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05424835",
+   "drug": "SHR-A1811",
+   "sponsor": "Jiangsu HengRui Medicine Co., Ltd.",
+   "indication": "HER2-Positive, Unresectable and/or Metastatic Breast Cancer Subjects Previously Treated With Trastuzumab and Taxane",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05424835",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.06,
+     "asked_at": "2026-12-08T20:06:36+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:12:47+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06908876",
+   "drug": "IBI302",
+   "sponsor": "Innovent Biologics Technology Limited (Shanghai R&D Center)",
+   "indication": "Diabetic Macular Oedema",
+   "phase": "Phase 2",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT06908876",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:06:40+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:27:37+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04691804",
+   "drug": "Fuzuloparib , Abiraterone acetate and Prednisone",
+   "sponsor": "Jiangsu HengRui Medicine Co., Ltd.",
+   "indication": "Metastatic Castration-Resistant Prostate Cancer (mCRPC)",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT04691804",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-08T20:06:45+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.28,
+     "asked_at": "2026-12-09T00:27:43+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05456425",
+   "drug": "CBT-001",
+   "sponsor": "Cloudbreak Therapeutics, LLC",
+   "indication": "Pterygium",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05456425",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-08T20:06:50+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:27:47+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05672576",
+   "drug": "Cenerimod",
+   "sponsor": "Viatris Innovation GmbH",
+   "indication": "Lupus Erythematosus, Systemic",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05672576",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-08T20:06:54+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-09T00:27:51+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07113262",
+   "drug": "IBI311",
+   "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+   "indication": "Thyroid Eye Disease",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT07113262",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-08T20:06:59+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.16,
+     "asked_at": "2026-12-09T00:27:55+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05198323",
+   "drug": "LT3001 Drug Product",
+   "sponsor": "Lumosa Therapeutics Co., Ltd.",
+   "indication": "Acute Ischemic Stroke",
+   "phase": "Phase 2",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05198323",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-08T20:07:03+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.34,
+     "asked_at": "2026-12-09T00:27:58+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT03887455",
+   "drug": "Lecanemab IV",
+   "sponsor": "Eisai Inc.",
+   "indication": "Early Alzheimer's Disease",
+   "phase": "Phase 3",
+   "expected": "2026-12-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT03887455",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-08T20:07:05+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.0,
+     "asked_at": "2026-12-09T00:28:01+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06481891",
+   "drug": "Sotagliflozin",
+   "sponsor": "Lexicon Pharmaceuticals",
+   "indication": "Obstructive Cardiomyopathy, Hypertrophic",
+   "phase": "Phase 3",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT06481891",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-08T20:07:10+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:28:05+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06879717",
+   "drug": "roginolisib",
+   "sponsor": "iOnctura",
+   "indication": "Non-Squamous Non-Small Cell Lung Cancer (NSCLC)",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT06879717",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-08T20:07:13+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.41,
+     "asked_at": "2026-12-09T00:28:09+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06029972",
+   "drug": "Tilpisertib Fosmecarbil",
+   "sponsor": "Gilead Sciences",
+   "indication": "Ulcerative Colitis",
+   "phase": "Phase 2",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT06029972",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-08T20:07:17+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:28:14+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07205900",
+   "drug": "HM15275",
+   "sponsor": "Hanmi Pharmaceutical Company Limited",
+   "indication": "Obese",
+   "phase": "Phase 2",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT07205900",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-08T20:07:20+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.14,
+     "asked_at": "2026-12-09T00:28:19+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06384261",
+   "drug": "Cusatuzumab",
+   "sponsor": "OncoVerity, Inc.",
+   "indication": "Leukemia, Myeloid, Acute",
+   "phase": "Phase 2",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT06384261",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.75,
+     "asked_at": "2026-12-08T20:07:24+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.78,
+     "asked_at": "2026-12-09T00:28:22+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07505004",
+   "drug": "40 mg/day vormatrogine for 12 weeks",
+   "sponsor": "Praxis Precision Medicines",
+   "indication": "Focal Epilepsy",
+   "phase": "Phase 3",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT07505004",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-08T20:07:30+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-09T00:28:28+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06701331",
+   "drug": "Upadacitinib",
+   "sponsor": "AbbVie",
+   "indication": "Atopic Dermatitis",
+   "phase": "Phase 3",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT06701331",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.06,
+     "asked_at": "2026-12-08T20:07:32+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:28:33+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05751928",
+   "drug": "BCD-217",
+   "sponsor": "Biocad",
+   "indication": "Melanoma Stage III",
+   "phase": "Phase 3",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT05751928",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-08T20:07:36+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:28:37+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05050136",
+   "drug": "Volixibat",
+   "sponsor": "Mirum Pharmaceuticals, Inc.",
+   "indication": "Primary Biliary Cholangitis",
+   "phase": "Phase 2",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT05050136",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:07:40+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:28:42+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06561607",
+   "drug": "TQB2102 for Injection",
+   "sponsor": "Chia Tai Tianqing Pharmaceutical Group Co., Ltd.",
+   "indication": "Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT06561607",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-08T20:07:43+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:28:46+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06109272",
+   "drug": "Livmoniplimab",
+   "sponsor": "AbbVie",
+   "indication": "Hepatocellular Carcinoma",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2027-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT06109272",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.77,
+     "asked_at": "2026-12-08T20:07:47+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.76,
+     "asked_at": "2026-12-09T00:28:49+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06641089",
+   "drug": "Sonelokimab",
+   "sponsor": "MoonLake Immunotherapeutics AG",
+   "indication": "Arthritis, Psoriatic",
+   "phase": "Phase 3",
+   "expected": "2027-01-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT06641089",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-08T20:07:52+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:28:53+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07000136",
+   "drug": "AZD0780",
+   "sponsor": "AstraZeneca",
+   "indication": "Heterozygous Familial Hypercholesterolaemia",
+   "phase": "Phase 3",
+   "expected": "2027-01-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT07000136",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-08T20:07:54+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:28:57+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06401044",
+   "drug": "AMG 732",
+   "sponsor": "Amgen",
+   "indication": "Thyroid Eye Disease",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-01-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT06401044",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-08T20:08:00+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-09T00:29:02+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06495918",
+   "drug": "OTX-TKI",
+   "sponsor": "Ocular Therapeutix, Inc.",
+   "indication": "Neovascular Age-related Macular Degeneration",
+   "phase": "Phase 3",
+   "expected": "2027-01-08",
+   "source_url": "https://clinicaltrials.gov/study/NCT06495918",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:08:06+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:29:07+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05221840",
+   "drug": "Durvalumab",
+   "sponsor": "AstraZeneca",
+   "indication": "Non-Small Cell Lung Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-01-08",
+   "source_url": "https://clinicaltrials.gov/study/NCT05221840",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.77,
+     "asked_at": "2026-12-08T20:08:12+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:29:13+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06957080",
+   "drug": "Remigromig",
+   "sponsor": "EyeBiotech Ltd.",
+   "indication": "Diabetic Macular Edema (DME)",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2027-01-11",
+   "source_url": "https://clinicaltrials.gov/study/NCT06957080",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-08T20:08:18+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-09T00:29:17+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07000123",
+   "drug": "AZD0780",
+   "sponsor": "AstraZeneca",
+   "indication": "Cardiovascular Disease",
+   "phase": "Phase 3",
+   "expected": "2027-01-11",
+   "source_url": "https://clinicaltrials.gov/study/NCT07000123",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-08T20:08:20+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:29:20+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05608291",
+   "drug": "Fianlimab",
+   "sponsor": "Regeneron Pharmaceuticals",
+   "indication": "Melanoma",
+   "phase": "Phase 3",
+   "expected": "2027-01-15",
+   "source_url": "https://clinicaltrials.gov/study/NCT05608291",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.8,
+     "asked_at": "2026-12-08T20:08:26+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.8,
+     "asked_at": "2026-12-09T00:29:32+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05987332",
+   "drug": "IDE196",
+   "sponsor": "IDEAYA Biosciences",
+   "indication": "Metastatic Uveal Melanoma",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2027-01-15",
+   "source_url": "https://clinicaltrials.gov/study/NCT05987332",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-08T20:08:30+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.46,
+     "asked_at": "2026-12-09T00:29:35+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05035212",
+   "drug": "RSVpreF",
+   "sponsor": "Pfizer",
+   "indication": "Lower Respiratory Tract Illness",
+   "phase": "Phase 3",
+   "expected": "2027-01-18",
+   "source_url": "https://clinicaltrials.gov/study/NCT05035212",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-08T20:08:33+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:29:40+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05170204",
+   "drug": "Alectinib",
+   "sponsor": "Hoffmann-La Roche",
+   "indication": "Non-Small Cell Lung Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-01-19",
+   "source_url": "https://clinicaltrials.gov/study/NCT05170204",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-08T20:08:39+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-09T00:29:45+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06241118",
+   "drug": "Amlitelimab",
+   "sponsor": "Sanofi",
+   "indication": "Dermatitis Atopic",
+   "phase": "Phase 3",
+   "expected": "2027-01-20",
+   "source_url": "https://clinicaltrials.gov/study/NCT06241118",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:08:44+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:29:49+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06858878",
+   "drug": "Maridebart cafraglutide",
+   "sponsor": "Amgen",
+   "indication": "Type 2 Diabetes Mellitus (T2DM), Obesity, Overweight",
+   "phase": "Phase 3",
+   "expected": "2027-01-21",
+   "source_url": "https://clinicaltrials.gov/study/NCT06858878",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-08T20:08:47+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.06,
+     "asked_at": "2026-12-09T00:29:52+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06858839",
+   "drug": "Maridebart Cafraglutide",
+   "sponsor": "Amgen",
+   "indication": "Obesity",
+   "phase": "Phase 3",
+   "expected": "2027-01-21",
+   "source_url": "https://clinicaltrials.gov/study/NCT06858839",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-08T20:08:50+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:29:55+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07076199",
+   "drug": "Insulin icodec",
+   "sponsor": "Novo Nordisk A/S",
+   "indication": "Diabetes Mellitus, Type 1",
+   "phase": "Phase 3",
+   "expected": "2027-01-25",
+   "source_url": "https://clinicaltrials.gov/study/NCT07076199",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-08T20:08:54+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:30:00+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05757102",
+   "drug": "FF/UMEC/VI",
+   "sponsor": "GlaxoSmithKline",
+   "indication": "Asthma",
+   "phase": "Phase 3",
+   "expected": "2027-01-26",
+   "source_url": "https://clinicaltrials.gov/study/NCT05757102",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-08T20:08:58+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:30:04+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05038735",
+   "drug": "Alpelisib",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-01-28",
+   "source_url": "https://clinicaltrials.gov/study/NCT05038735",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:09:05+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:30:12+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05911295",
+   "drug": "disitamab vedotin",
+   "sponsor": "Seagen, a wholly owned subsidiary of Pfizer",
+   "indication": "Urothelial Carcinoma",
+   "phase": "Phase 3",
+   "expected": "2027-01-29",
+   "source_url": "https://clinicaltrials.gov/study/NCT05911295",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.13,
+     "asked_at": "2026-12-08T20:09:10+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.14,
+     "asked_at": "2026-12-09T00:30:18+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04657991",
+   "drug": "Encorafenib",
+   "sponsor": "Pfizer",
+   "indication": "Melanoma",
+   "phase": "Phase 3",
+   "expected": "2027-01-29",
+   "source_url": "https://clinicaltrials.gov/study/NCT04657991",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-08T20:09:15+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.24,
+     "asked_at": "2026-12-09T00:30:21+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04544189",
+   "drug": "Alpelisib",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Breast Neoplasms",
+   "phase": "Phase 2",
+   "expected": "2027-01-29",
+   "source_url": "https://clinicaltrials.gov/study/NCT04544189",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:09:20+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:30:25+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06589986",
+   "drug": "Afimkibart",
+   "sponsor": "Hoffmann-La Roche",
+   "indication": "Moderately to Severely Active Ulcerative Colitis",
+   "phase": "Phase 3",
+   "expected": "2027-01-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06589986",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-08T20:09:24+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.34,
+     "asked_at": "2026-12-09T00:30:29+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04241185",
+   "drug": "Pembrolizumab",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Urinary Bladder Neoplasms",
+   "phase": "Phase 3",
+   "expected": "2027-01-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT04241185",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-08T20:09:30+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.53,
+     "asked_at": "2026-12-09T00:30:35+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05050942",
+   "drug": "CAM2029",
+   "sponsor": "Camurus AB",
+   "indication": "Gastro-enteropancreatic Neuroendocrine Tumor",
+   "phase": "Phase 3",
+   "expected": "2027-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT05050942",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-08T23:59:14+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:30:39+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06602479",
+   "drug": "MEDI0618",
+   "sponsor": "AbbVie",
+   "indication": "Migraine",
+   "phase": "Phase 2",
+   "expected": "2027-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT06602479",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-08T23:59:20+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.67,
+     "asked_at": "2026-12-09T00:30:44+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06413706",
+   "drug": "Abemaciclib",
+   "sponsor": "Eli Lilly and Company",
+   "indication": "Glioma",
+   "phase": "Phase 2",
+   "expected": "2027-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT06413706",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.82,
+     "asked_at": "2026-12-08T23:59:22+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.8,
+     "asked_at": "2026-12-09T00:30:48+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07724340",
+   "drug": "AT673 low dose",
+   "sponsor": "Antag Therapeutics",
+   "indication": "Adults With Overweight/Obesity and Type 2 Diabetes",
+   "phase": "Phase 2",
+   "expected": "2027-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT07724340",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-08T23:59:27+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-09T00:30:52+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06680947",
+   "drug": "610",
+   "sponsor": "Sunshine Guojian Pharmaceutical (Shanghai) Co., Ltd.",
+   "indication": "Asthma",
+   "phase": "Phase 2",
+   "expected": "2027-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT06680947",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-08T23:59:32+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.43,
+     "asked_at": "2026-12-09T00:30:55+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06899802",
+   "drug": "MVA-BN-WEV",
+   "sponsor": "Bavarian Nordic",
+   "indication": "Encephalitis",
+   "phase": "Phase 2",
+   "expected": "2027-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT06899802",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-08T23:59:35+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.23,
+     "asked_at": "2026-12-09T00:31:00+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05382286",
+   "drug": "Sacituzumab Govitecan-hziy",
+   "sponsor": "Gilead Sciences",
+   "indication": "Triple Negative Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT05382286",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-08T23:59:38+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:31:07+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07118891",
+   "drug": "ABCL635",
+   "sponsor": "AbCellera Biologics Inc.",
+   "indication": "Vasomotor Symptoms Associated With Menopause",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT07118891",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-08T23:59:42+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:31:10+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05217628",
+   "drug": "Basimglurant",
+   "sponsor": "Noema Pharma AG",
+   "indication": "Trigeminal Neuralgia",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2027-02-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT05217628",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-08T23:59:47+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:31:13+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07493265",
+   "drug": "E2086",
+   "sponsor": "Eisai Inc.",
+   "indication": "Narcolepsy",
+   "phase": "Phase 2",
+   "expected": "2027-02-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT07493265",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-08T23:59:52+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:31:17+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06741969",
+   "drug": "Nipocalimab",
+   "sponsor": "Janssen Research & Development, LLC",
+   "indication": "Sjogrens Syndrome",
+   "phase": "Phase 3",
+   "expected": "2027-02-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT06741969",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-08T23:59:57+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-09T00:31:22+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04657289",
+   "drug": "Ranibizumab",
+   "sponsor": "Hoffmann-La Roche",
+   "indication": "Neovascular Age-related Macular Degeneration (nAMD)",
+   "phase": "Phase 3",
+   "expected": "2027-02-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT04657289",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-09T00:00:03+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.24,
+     "asked_at": "2026-12-09T00:31:28+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07244263",
+   "drug": "Zasocitinib (Dose A)",
+   "sponsor": "Takeda",
+   "indication": "Hidradenitis Suppurativa",
+   "phase": "Phase 2",
+   "expected": "2027-02-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT07244263",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:00:08+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:31:31+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06807424",
+   "drug": "Icotrokinra",
+   "sponsor": "Janssen Research & Development, LLC",
+   "indication": "Arthritis, Psoriatic",
+   "phase": "Phase 3",
+   "expected": "2027-02-10",
+   "source_url": "https://clinicaltrials.gov/study/NCT06807424",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.08,
+     "asked_at": "2026-12-09T00:00:12+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.19,
+     "asked_at": "2026-12-09T00:31:36+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04224493",
+   "drug": "Tazemetostat",
+   "sponsor": "Epizyme, Inc.",
+   "indication": "Relapsed/Refractory Follicular Lymphoma",
+   "phase": "Phase 3",
+   "expected": "2027-02-13",
+   "source_url": "https://clinicaltrials.gov/study/NCT04224493",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-09T00:00:21+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.86,
+     "asked_at": "2026-12-09T00:31:42+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT02972840",
+   "drug": "Acalabrutinib",
+   "sponsor": "Acerta Pharma BV",
+   "indication": "Lymphoma, Mantle Cell",
+   "phase": "Phase 3",
+   "expected": "2027-02-15",
+   "source_url": "https://clinicaltrials.gov/study/NCT02972840",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-09T00:00:24+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:31:47+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07486960",
+   "drug": "Tulisokibart",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Psoriatic Arthritis",
+   "phase": "Phase 2",
+   "expected": "2027-02-17",
+   "source_url": "https://clinicaltrials.gov/study/NCT07486960",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:00:29+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.48,
+     "asked_at": "2026-12-09T00:31:51+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06087835",
+   "drug": "Zibotentan/Dapagliflozin",
+   "sponsor": "AstraZeneca",
+   "indication": "Chronic Kidney Disease With High Proteinuria",
+   "phase": "Phase 3",
+   "expected": "2027-02-18",
+   "source_url": "https://clinicaltrials.gov/study/NCT06087835",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.47,
+     "asked_at": "2026-12-09T00:00:42+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.43,
+     "asked_at": "2026-12-09T00:31:54+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07494409",
+   "drug": "AND017 capsules",
+   "sponsor": "Kind Pharmaceuticals LLC",
+   "indication": "Anemia Due to Chronic Kidney Disease",
+   "phase": "Phase 3",
+   "expected": "2027-02-20",
+   "source_url": "https://clinicaltrials.gov/study/NCT07494409",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:00:46+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.23,
+     "asked_at": "2026-12-09T00:31:58+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06868212",
+   "drug": "Remibrutinib",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Chronic Spontaneous Urticaria (CSU)",
+   "phase": "Phase 3",
+   "expected": "2027-02-22",
+   "source_url": "https://clinicaltrials.gov/study/NCT06868212",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.17,
+     "asked_at": "2026-12-09T00:00:51+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-09T00:32:01+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06834932",
+   "drug": "AZD0780",
+   "sponsor": "AstraZeneca",
+   "indication": "Dyslipidaemia",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2027-02-22",
+   "source_url": "https://clinicaltrials.gov/study/NCT06834932",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:00:53+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.07,
+     "asked_at": "2026-12-09T00:32:05+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04529772",
+   "drug": "acalabrutinib",
+   "sponsor": "Acerta Pharma BV",
+   "indication": "Diffuse Large B-Cell Lymphoma",
+   "phase": "Phase 3",
+   "expected": "2027-02-22",
+   "source_url": "https://clinicaltrials.gov/study/NCT04529772",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:01:06+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:32:09+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05138133",
+   "drug": "Anifrolumab",
+   "sponsor": "AstraZeneca",
+   "indication": "Lupus Nephritis",
+   "phase": "Phase 3",
+   "expected": "2027-02-23",
+   "source_url": "https://clinicaltrials.gov/study/NCT05138133",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-09T00:01:14+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.48,
+     "asked_at": "2026-12-09T00:32:12+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07382167",
+   "drug": "Tenapanor 5 mg BID",
+   "sponsor": "Ardelyx",
+   "indication": "Chronic Idiopathic Constipation (CIC)",
+   "phase": "Phase 3",
+   "expected": "2027-02-26",
+   "source_url": "https://clinicaltrials.gov/study/NCT07382167",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-09T00:01:20+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-09T00:32:17+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07073417",
+   "drug": "XW003 injection",
+   "sponsor": "Hangzhou Sciwind Biosciences Co., Ltd.",
+   "indication": "Obesity",
+   "phase": "Phase 2",
+   "expected": "2027-02-27",
+   "source_url": "https://clinicaltrials.gov/study/NCT07073417",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:01:31+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:32:23+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05972473",
+   "drug": "IBI302",
+   "sponsor": "Innovent Biologics (Suzhou) Co. Ltd.",
+   "indication": "Neovascular Age-related Macular Degeneration",
+   "phase": "Phase 3",
+   "expected": "2027-02-28",
+   "source_url": "https://clinicaltrials.gov/study/NCT05972473",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:01:37+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-09T00:32:27+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06712654",
+   "drug": "AP306 (open-label, dose titration)",
+   "sponsor": "R1 Therapeutics",
+   "indication": "Hyperphosphatemia",
+   "phase": "Phase 2",
+   "expected": "2027-02-28",
+   "source_url": "https://clinicaltrials.gov/study/NCT06712654",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:01:41+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:32:32+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07105488",
+   "drug": "BFB759",
+   "sponsor": "Bluefin Biomedicine, Inc.",
+   "indication": "Atopic Dermatitis (AD)",
+   "phase": "Phase 2",
+   "expected": "2027-02-28",
+   "source_url": "https://clinicaltrials.gov/study/NCT07105488",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-09T00:01:46+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-09T00:32:35+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06551324",
+   "drug": "PF-06821497",
+   "sponsor": "Pfizer",
+   "indication": "Metastatic Castrate Resistant Prostate Cancer (mCRPC)",
+   "phase": "Phase 3",
+   "expected": "2027-02-28",
+   "source_url": "https://clinicaltrials.gov/study/NCT06551324",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:01:52+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.44,
+     "asked_at": "2026-12-09T00:32:40+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05843643",
+   "drug": "Upadacitinib",
+   "sponsor": "AbbVie",
+   "indication": "Systemic Lupus Erythematosus",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT05843643",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:01:57+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.43,
+     "asked_at": "2026-12-09T00:32:45+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06872125",
+   "drug": "zorevunersen",
+   "sponsor": "Stoke Therapeutics, Inc",
+   "indication": "Dravet Syndrome",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT06872125",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:02:02+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-09T00:32:48+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07142291",
+   "drug": "Cromolyn Sodium (34.2 mg BID)",
+   "sponsor": "PhenoNet, Inc.",
+   "indication": "Amyotrophic Lateral Sclerosis (ALS)",
+   "phase": "Phase 2",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT07142291",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.88,
+     "asked_at": "2026-12-09T00:02:05+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.85,
+     "asked_at": "2026-12-09T00:32:51+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07623486",
+   "drug": "HSK44459 Cream",
+   "sponsor": "Haisco Pharmaceutical Group Co., Ltd.",
+   "indication": "Psoriasis",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT07623486",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:02:09+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-09T00:32:54+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06927310",
+   "drug": "Inpegsomatropin Injection",
+   "sponsor": "Xiamen Amoytop Biotech Co., Ltd.",
+   "indication": "Idiopathic Short Stature",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT06927310",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:02:13+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-09T00:32:59+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06063967",
+   "drug": "Risankizumab SC",
+   "sponsor": "AbbVie",
+   "indication": "Crohn's Disease",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT06063967",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.07,
+     "asked_at": "2026-12-09T00:02:16+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:33:02+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06888921",
+   "drug": "COM701",
+   "sponsor": "Compugen Ltd",
+   "indication": "Ovarian Cancer",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT06888921",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.77,
+     "asked_at": "2026-12-09T00:02:20+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.77,
+     "asked_at": "2026-12-09T00:33:06+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07215559",
+   "drug": "Macupatide",
+   "sponsor": "Eli Lilly and Company",
+   "indication": "Obesity",
+   "phase": "Phase 2",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT07215559",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:02:23+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:33:11+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07502495",
+   "drug": "icovamenib 100mg",
+   "sponsor": "Biomea Fusion Inc.",
+   "indication": "Type 2 Diabetes",
+   "phase": "Phase 2",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT07502495",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:02:28+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:33:14+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07285902",
+   "drug": "HRS9531 injection",
+   "sponsor": "Fujian Shengdi Pharmaceutical Co., Ltd.",
+   "indication": "Obesity",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT07285902",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:02:31+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:33:19+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07018700",
+   "drug": "Xeomin",
+   "sponsor": "Merz Therapeutics GmbH",
+   "indication": "Episodic Migraine",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT07018700",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:02:36+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.7,
+     "asked_at": "2026-12-09T00:33:23+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06929624",
+   "drug": "SHR-A1912 Injection",
+   "sponsor": "Suzhou Suncadia Biopharmaceuticals Co., Ltd.",
+   "indication": "Diffuse Large B-cell Lymphoma",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT06929624",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:02:40+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-09T00:33:25+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07018713",
+   "drug": "Xeomin",
+   "sponsor": "Merz Therapeutics GmbH",
+   "indication": "Chronic Migraine",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT07018713",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-09T00:02:44+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:33:28+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07107256",
+   "drug": "TQC2731 injection",
+   "sponsor": "Shanghai Chia Tai Tianqing Pharmaceutical Technology Development Co., Ltd.",
+   "indication": "Chronic Rhinosinusitis With Nasal Polyps (CRSwNP)",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT07107256",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:02:48+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:33:31+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06456580",
+   "drug": "Telitacicept",
+   "sponsor": "Vor Biopharma",
+   "indication": "Generalized Myasthenia Gravis",
+   "phase": "Phase 3",
+   "expected": "2027-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT06456580",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:02:52+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:33:35+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07011667",
+   "drug": "CagriSema (Cagrilintide B and Semaglutide I)",
+   "sponsor": "Novo Nordisk A/S",
+   "indication": "Obesity",
+   "phase": "Phase 3",
+   "expected": "2027-03-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT07011667",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-09T00:02:55+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.01,
+     "asked_at": "2026-12-09T00:33:39+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT02531516",
+   "drug": "Apalutamide",
+   "sponsor": "Aragon Pharmaceuticals, Inc.",
+   "indication": "Prostatic Neoplasms",
+   "phase": "Phase 3",
+   "expected": "2027-03-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT02531516",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-09T00:03:03+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:33:46+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06952478",
+   "drug": "CT-P44(Daratumumab)",
+   "sponsor": "Celltrion",
+   "indication": "Refractory or Relapsed Multiple Myeloma",
+   "phase": "Phase 3",
+   "expected": "2027-03-08",
+   "source_url": "https://clinicaltrials.gov/study/NCT06952478",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.07,
+     "asked_at": "2026-12-09T00:03:06+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:33:53+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06506916",
+   "drug": "bimekizumab",
+   "sponsor": "UCB Biopharma SRL",
+   "indication": "Moderate to Severe Plaque Psoriasis",
+   "phase": "Phase 3",
+   "expected": "2027-03-09",
+   "source_url": "https://clinicaltrials.gov/study/NCT06506916",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:03:08+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-09T00:33:58+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07036523",
+   "drug": "BI 765423",
+   "sponsor": "Boehringer Ingelheim",
+   "indication": "Idiopathic Pulmonary Fibrosis",
+   "phase": "Phase 2",
+   "expected": "2027-03-11",
+   "source_url": "https://clinicaltrials.gov/study/NCT07036523",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.7,
+     "asked_at": "2026-12-09T00:03:12+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.73,
+     "asked_at": "2026-12-09T00:34:01+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06928142",
+   "drug": "Sibeprenlimab",
+   "sponsor": "Otsuka Pharmaceutical Development & Commercialization, Inc.",
+   "indication": "Sjogren Disease",
+   "phase": "Phase 2",
+   "expected": "2027-03-13",
+   "source_url": "https://clinicaltrials.gov/study/NCT06928142",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:03:17+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:34:05+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07211776",
+   "drug": "ZL-1109 (VRDN-003)",
+   "sponsor": "Zai Lab (Shanghai) Co., Ltd.",
+   "indication": "Thyroid Eye Disease (TED)",
+   "phase": "Phase 3",
+   "expected": "2027-03-14",
+   "source_url": "https://clinicaltrials.gov/study/NCT07211776",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-09T00:03:22+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:34:08+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06140836",
+   "drug": "Repotrectinib",
+   "sponsor": "Bristol-Myers Squibb",
+   "indication": "Carcinoma, Non-Small-Cell Lung",
+   "phase": "Phase 3",
+   "expected": "2027-03-15",
+   "source_url": "https://clinicaltrials.gov/study/NCT06140836",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:03:25+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.26,
+     "asked_at": "2026-12-09T00:34:11+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07220811",
+   "drug": "RPT904",
+   "sponsor": "RAPT Therapeutics, Inc., a member of the GSK plc group of companies",
+   "indication": "Immune System Diseases",
+   "phase": "Phase 2",
+   "expected": "2027-03-16",
+   "source_url": "https://clinicaltrials.gov/study/NCT07220811",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:03:31+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.28,
+     "asked_at": "2026-12-09T00:34:15+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07107945",
+   "drug": "Empagliflozin",
+   "sponsor": "Boehringer Ingelheim",
+   "indication": "Chronic Kidney Disease",
+   "phase": "Phase 3",
+   "expected": "2027-03-16",
+   "source_url": "https://clinicaltrials.gov/study/NCT07107945",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-09T00:03:36+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:34:18+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06789289",
+   "drug": "TQC2938 injection",
+   "sponsor": "Chia Tai Tianqing Pharmaceutical Group Nanjing Shunxin Pharmaceutical Co., Ltd.",
+   "indication": "Chronic Obstructive Pulmonary Disease",
+   "phase": "Phase 2",
+   "expected": "2027-03-17",
+   "source_url": "https://clinicaltrials.gov/study/NCT06789289",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:03:40+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:34:23+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06014528",
+   "drug": "IN10018",
+   "sponsor": "InxMed (Shanghai) Co., Ltd.",
+   "indication": "Ovarian Cancer Recurrent",
+   "phase": "Phase 2",
+   "expected": "2027-03-24",
+   "source_url": "https://clinicaltrials.gov/study/NCT06014528",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-09T00:03:45+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:34:27+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06865079",
+   "drug": "TPX-100 200mg, Once weekly for 4 weeks",
+   "sponsor": "OrthoTrophix, Inc",
+   "indication": "Osteoarthritis (OA) of the Knee",
+   "phase": "Phase 2",
+   "expected": "2027-03-25",
+   "source_url": "https://clinicaltrials.gov/study/NCT06865079",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:03:48+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:34:30+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04965675",
+   "drug": "Eptinezumab",
+   "sponsor": "H. Lundbeck A/S",
+   "indication": "Chronic Migraine in Children",
+   "phase": "Phase 3",
+   "expected": "2027-03-26",
+   "source_url": "https://clinicaltrials.gov/study/NCT04965675",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:03:54+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.43,
+     "asked_at": "2026-12-09T00:34:33+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05639114",
+   "drug": "Ianalumab",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Systemic Lupus Erythematosus",
+   "phase": "Phase 3",
+   "expected": "2027-03-26",
+   "source_url": "https://clinicaltrials.gov/study/NCT05639114",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:03:59+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:34:37+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07133633",
+   "drug": "Tulisokibart",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Radiographic Axial Spondyloarthritis",
+   "phase": "Phase 2",
+   "expected": "2027-03-29",
+   "source_url": "https://clinicaltrials.gov/study/NCT07133633",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-09T00:04:04+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:34:41+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06642909",
+   "drug": "cyclosporine",
+   "sponsor": "BioRay Pharmaceutical Co., Ltd.",
+   "indication": "Primary Membranous Nephropathy",
+   "phase": "Phase 2",
+   "expected": "2027-03-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT06642909",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:04:08+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:34:45+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05648500",
+   "drug": "Cenerimod",
+   "sponsor": "Viatris Innovation GmbH",
+   "indication": "Lupus Erythematosus, Systemic",
+   "phase": "Phase 3",
+   "expected": "2027-03-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05648500",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-09T00:04:12+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.56,
+     "asked_at": "2026-12-09T00:34:50+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07040137",
+   "drug": "KPS-0373",
+   "sponsor": "Kissei Pharmaceutical Co., Ltd.",
+   "indication": "Spinocerebellar Degeneration",
+   "phase": "Phase 3",
+   "expected": "2027-03-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT07040137",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:04:16+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.7,
+     "asked_at": "2026-12-09T00:34:56+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04873362",
+   "drug": "Atezolizumab",
+   "sponsor": "Hoffmann-La Roche",
+   "indication": "Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-03-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT04873362",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.8,
+     "asked_at": "2026-12-09T00:04:21+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.82,
+     "asked_at": "2026-12-09T00:34:59+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07287189",
+   "drug": "SAT-3247",
+   "sponsor": "Satellos Bioscience, Inc.",
+   "indication": "Duchenne Muscular Dystrophy",
+   "phase": "Phase 2",
+   "expected": "2027-03-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT07287189",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-09T00:04:24+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-09T00:35:03+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05270044",
+   "drug": "Encorafenib and Binimetinib",
+   "sponsor": "Pierre Fabre Medicament",
+   "indication": "Melanoma",
+   "phase": "Phase 3",
+   "expected": "2027-03-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05270044",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:04:28+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:35:08+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05445778",
+   "drug": "Mirvetuximab soravtansine plus Bevacizumab",
+   "sponsor": "AbbVie",
+   "indication": "Ovarian Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT05445778",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-09T00:04:34+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:35:11+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07161999",
+   "drug": "COYA 302",
+   "sponsor": "Coya Therapeutics",
+   "indication": "Amyotrophic Lateral Sclerosis (ALS)",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT07161999",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.85,
+     "asked_at": "2026-12-09T00:04:36+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.84,
+     "asked_at": "2026-12-09T00:35:14+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06334133",
+   "drug": "Cadisegliatin 800 mg QD",
+   "sponsor": "vTv Therapeutics",
+   "indication": "Diabetes Mellitus, Type 1",
+   "phase": "Phase 3",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT06334133",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:04:41+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.48,
+     "asked_at": "2026-12-09T00:35:19+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06162572",
+   "drug": "S095018",
+   "sponsor": "Servier Bio-Innovation LLC",
+   "indication": "Non-small Cell Lung Cancer (NSCLC)",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT06162572",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:04:44+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.28,
+     "asked_at": "2026-12-09T00:35:23+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06279364",
+   "drug": "SKB264",
+   "sponsor": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+   "indication": "Triple Negative Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT06279364",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:04:51+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:35:28+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05769153",
+   "drug": "AR-14034 SR implant lower dose",
+   "sponsor": "Alcon Research",
+   "indication": "Neovascular Age-related Macular Degeneration (nAMD)",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT05769153",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-09T00:04:55+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:35:32+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06489028",
+   "drug": "allo-APZ2-CVU",
+   "sponsor": "RHEACELL GmbH & Co. KG",
+   "indication": "Venous Leg Ulcer",
+   "phase": "Phase 3",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT06489028",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:04:59+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:35:36+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06384976",
+   "drug": "KYV-101",
+   "sponsor": "Kyverna Therapeutics",
+   "indication": "Multiple Sclerosis, Primary Progressive",
+   "phase": "Phase 2",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT06384976",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-09T00:05:04+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:35:40+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07185776",
+   "drug": "HRS-5632 Injection",
+   "sponsor": "Fujian Shengdi Pharmaceutical Co., Ltd.",
+   "indication": "Lipoprotein Disorder",
+   "phase": "Phase 2",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT07185776",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:05:07+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.16,
+     "asked_at": "2026-12-09T00:35:43+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06993233",
+   "drug": "CIT-013 high dose",
+   "sponsor": "Citryll BV",
+   "indication": "Hidradenitis Suppurativa (HS)",
+   "phase": "Phase 2",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT06993233",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:05:10+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:35:46+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04057898",
+   "drug": "MN-166",
+   "sponsor": "MediciNova",
+   "indication": "Amyotrophic Lateral Sclerosis",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2027-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT04057898",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.86,
+     "asked_at": "2026-12-09T00:05:13+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.85,
+     "asked_at": "2026-12-09T00:35:50+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07790640",
+   "drug": "CTO0308",
+   "sponsor": "Taejoon Pharmaceutical Co., Ltd.",
+   "indication": "Myopia",
+   "phase": "Phase 3",
+   "expected": "2027-04-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT07790640",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:05:17+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-09T00:35:54+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT03319667",
+   "drug": "Bortezomib",
+   "sponsor": "Sanofi",
+   "indication": "Plasma Cell Myeloma",
+   "phase": "Phase 3",
+   "expected": "2027-04-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT03319667",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-09T00:05:19+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:36:01+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07094087",
+   "drug": "BE1116",
+   "sponsor": "CSL Behring",
+   "indication": "Complex Cardiovascular Surgery With Cardiopulmonary Bypass",
+   "phase": "Phase 3",
+   "expected": "2027-04-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT07094087",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:05:23+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:36:06+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07340320",
+   "drug": "CX11",
+   "sponsor": "Corxel Pharmaceuticals",
+   "indication": "Type II Diabetes Mellitus",
+   "phase": "Phase 2",
+   "expected": "2027-04-08",
+   "source_url": "https://clinicaltrials.gov/study/NCT07340320",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-09T00:05:27+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:36:12+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07156175",
+   "drug": "SAR444336",
+   "sponsor": "Sanofi",
+   "indication": "Microscopic Colitis",
+   "phase": "Phase 2",
+   "expected": "2027-04-08",
+   "source_url": "https://clinicaltrials.gov/study/NCT07156175",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-09T00:05:32+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:36:15+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05196035",
+   "drug": "Finerenone (Kerendia, BAY94-8862)",
+   "sponsor": "Bayer",
+   "indication": "Chronic Kidney Disease",
+   "phase": "Phase 3",
+   "expected": "2027-04-10",
+   "source_url": "https://clinicaltrials.gov/study/NCT05196035",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:05:37+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:36:19+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05624749",
+   "drug": "ianalumab",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Systemic Lupus Erythematosus",
+   "phase": "Phase 3",
+   "expected": "2027-04-12",
+   "source_url": "https://clinicaltrials.gov/study/NCT05624749",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-09T00:05:41+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:36:22+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06806592",
+   "drug": "Nerandomilast",
+   "sponsor": "Boehringer Ingelheim",
+   "indication": "Interstitial Lung Diseases",
+   "phase": "Phase 3",
+   "expected": "2027-04-15",
+   "source_url": "https://clinicaltrials.gov/study/NCT06806592",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:05:46+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.48,
+     "asked_at": "2026-12-09T00:36:26+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06106308",
+   "drug": "Onvansertib",
+   "sponsor": "Cardiff Oncology",
+   "indication": "Metastatic Colorectal Cancer",
+   "phase": "Phase 2",
+   "expected": "2027-04-16",
+   "source_url": "https://clinicaltrials.gov/study/NCT06106308",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-09T00:05:52+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:36:29+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04432584",
+   "drug": "Crovalimab",
+   "sponsor": "Hoffmann-La Roche",
+   "indication": "Paroxysmal Nocturnal Hemoglobinuria",
+   "phase": "Phase 3",
+   "expected": "2027-04-18",
+   "source_url": "https://clinicaltrials.gov/study/NCT04432584",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:05:55+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.08,
+     "asked_at": "2026-12-09T00:36:33+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06305767",
+   "drug": "Pembrolizumab",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Bladder Cancer",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-04-23",
+   "source_url": "https://clinicaltrials.gov/study/NCT06305767",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:06:01+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:36:39+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06526182",
+   "drug": "Lebrikizumab",
+   "sponsor": "Almirall, S.A.",
+   "indication": "Dermatitis, Atopic",
+   "phase": "Phase 3",
+   "expected": "2027-04-25",
+   "source_url": "https://clinicaltrials.gov/study/NCT06526182",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-09T00:06:04+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:36:43+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07235046",
+   "drug": "DII235",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Lipoprotein Disorder",
+   "phase": "Phase 2",
+   "expected": "2027-04-26",
+   "source_url": "https://clinicaltrials.gov/study/NCT07235046",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:06:08+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-09T00:36:47+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06987695",
+   "drug": "Maridebart cafraglutide",
+   "sponsor": "Amgen",
+   "indication": "Obesity Disease",
+   "phase": "Phase 3",
+   "expected": "2027-04-27",
+   "source_url": "https://clinicaltrials.gov/study/NCT06987695",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:06:10+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.06,
+     "asked_at": "2026-12-09T00:36:51+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07011524",
+   "drug": "CM512 injection",
+   "sponsor": "Keymed Biosciences Co.Ltd",
+   "indication": "Asthma",
+   "phase": "Phase 2",
+   "expected": "2027-04-29",
+   "source_url": "https://clinicaltrials.gov/study/NCT07011524",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:06:15+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-09T00:36:55+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07064486",
+   "drug": "BGM0504",
+   "sponsor": "BrightGene Bio-Medical Technology Co., Ltd.",
+   "indication": "Type 2 Diabetes (T2DM)",
+   "phase": "Phase 3",
+   "expected": "2027-04-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT07064486",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:06:18+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:36:58+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07414394",
+   "drug": "Febuxostat",
+   "sponsor": "Innovent Biologics Technology Limited (Shanghai R&D Center)",
+   "indication": "Gout",
+   "phase": "Phase 3",
+   "expected": "2027-04-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT07414394",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:06:24+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:37:01+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06517758",
+   "drug": "Iptacopan",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Generalized Myasthenia Gravis",
+   "phase": "Phase 3",
+   "expected": "2027-04-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06517758",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:06:32+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-09T00:37:12+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06598462",
+   "drug": "Solrikitug Low Dose",
+   "sponsor": "Uniquity One (UNI)",
+   "indication": "Eosinophilic Esophagitis (EoE)",
+   "phase": "Phase 2",
+   "expected": "2027-04-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT06598462",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-09T00:06:37+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.64,
+     "asked_at": "2026-12-09T00:37:15+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT03836261",
+   "drug": "Acalabrutinib",
+   "sponsor": "Acerta Pharma BV",
+   "indication": "Chronic Lymphocytic Leukemia",
+   "phase": "Phase 3",
+   "expected": "2027-04-30",
+   "source_url": "https://clinicaltrials.gov/study/NCT03836261",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:06:39+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-09T00:37:18+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07491458",
+   "drug": "HU6",
+   "sponsor": "Rivus Pharmaceuticals, Inc.",
+   "indication": "MASH - Metabolic Dysfunction-Associated Steatohepatitis",
+   "phase": "Phase 2",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT07491458",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:06:43+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.28,
+     "asked_at": "2026-12-09T00:37:22+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06616532",
+   "drug": "PM8002",
+   "sponsor": "Biotheus Inc.",
+   "indication": "SCLC",
+   "phase": "Phase 3",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT06616532",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:06:49+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.46,
+     "asked_at": "2026-12-09T00:37:28+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07599410",
+   "drug": "HRS9531 Tablet",
+   "sponsor": "Fujian Shengdi Pharmaceutical Co., Ltd.",
+   "indication": "T2DM",
+   "phase": "Phase 2",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT07599410",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-09T00:06:53+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:37:32+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06843239",
+   "drug": "Tibulizumab",
+   "sponsor": "Zura Bio Inc",
+   "indication": "Systemic Sclerosis (SSc)",
+   "phase": "Phase 2",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT06843239",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.7,
+     "asked_at": "2026-12-09T00:06:57+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-09T00:37:36+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06052254",
+   "drug": "12 cm2 - 2 Active DMTS Patches",
+   "sponsor": "Teikoku Pharma USA, Inc.",
+   "indication": "Agitation",
+   "phase": "Phase 2",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT06052254",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.47,
+     "asked_at": "2026-12-09T00:07:03+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-09T00:37:40+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06588686",
+   "drug": "Buloxibutid",
+   "sponsor": "Vicore Pharma AB",
+   "indication": "Idiopathic Pulmonary Fibrosis (IPF)",
+   "phase": "Phase 2",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT06588686",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.63,
+     "asked_at": "2026-12-09T00:07:07+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.6,
+     "asked_at": "2026-12-09T00:37:44+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07458269",
+   "drug": "Ribupatide",
+   "sponsor": "Kailera",
+   "indication": "Obesity",
+   "phase": "Phase 2",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT07458269",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:07:10+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:37:49+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06873334",
+   "drug": "SKY-0515",
+   "sponsor": "Skyhawk Therapeutics, Inc.",
+   "indication": "Huntington Disease",
+   "phase": "Phase 2/Phase 3",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT06873334",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:07:15+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.75,
+     "asked_at": "2026-12-09T00:37:53+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05819866",
+   "drug": "Leriglitazone",
+   "sponsor": "Minoryx Therapeutics, S.L.",
+   "indication": "Cerebral Adrenoleukodystrophy (cALD)",
+   "phase": "Phase 3",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT05819866",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:07:18+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:37:56+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07076407",
+   "drug": "Azetukalner",
+   "sponsor": "Xenon Pharmaceuticals Inc.",
+   "indication": "Major Depressive Disorder",
+   "phase": "Phase 3",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT07076407",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.56,
+     "asked_at": "2026-12-09T00:07:22+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.47,
+     "asked_at": "2026-12-09T00:38:02+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06670196",
+   "drug": "SKB264",
+   "sponsor": "Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd.",
+   "indication": "Non-Small Cell Lung Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT06670196",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.17,
+     "asked_at": "2026-12-09T00:07:26+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:38:06+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06440525",
+   "drug": "RSLV-132",
+   "sponsor": "Resolve Therapeutics",
+   "indication": "Primary Sjögren Syndrome",
+   "phase": "Phase 2",
+   "expected": "2027-05-01",
+   "source_url": "https://clinicaltrials.gov/study/NCT06440525",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.75,
+     "asked_at": "2026-12-09T00:07:28+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:38:11+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06807268",
+   "drug": "Abrocitinib",
+   "sponsor": "Pfizer",
+   "indication": "Eczema",
+   "phase": "Phase 3",
+   "expected": "2027-05-02",
+   "source_url": "https://clinicaltrials.gov/study/NCT06807268",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-09T00:07:32+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.16,
+     "asked_at": "2026-12-09T00:38:15+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04784715",
+   "drug": "Trastuzumab deruxtecan",
+   "sponsor": "AstraZeneca",
+   "indication": "Breast Cancer; HER2-positive; Metastatic",
+   "phase": "Phase 3",
+   "expected": "2027-05-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT04784715",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.06,
+     "asked_at": "2026-12-09T00:07:36+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-09T00:38:19+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05972551",
+   "drug": "Romosozumab",
+   "sponsor": "Amgen",
+   "indication": "Osteogenesis Imperfecta",
+   "phase": "Phase 3",
+   "expected": "2027-05-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT05972551",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:07:41+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.74,
+     "asked_at": "2026-12-09T00:38:24+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04379596",
+   "drug": "Trastuzumab",
+   "sponsor": "AstraZeneca",
+   "indication": "Gastric Cancer",
+   "phase": "Phase 2",
+   "expected": "2027-05-04",
+   "source_url": "https://clinicaltrials.gov/study/NCT04379596",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:07:44+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-09T00:38:34+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06428396",
+   "drug": "Belzutifan",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Metastatic Breast Cancer",
+   "phase": "Phase 2",
+   "expected": "2027-05-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT06428396",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:07:47+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.7,
+     "asked_at": "2026-12-09T00:38:40+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04380636",
+   "drug": "Pembrolizumab",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Lung Neoplasms",
+   "phase": "Phase 3",
+   "expected": "2027-05-05",
+   "source_url": "https://clinicaltrials.gov/study/NCT04380636",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.85,
+     "asked_at": "2026-12-09T00:07:52+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.88,
+     "asked_at": "2026-12-09T00:38:47+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06141473",
+   "drug": "Frexalimab",
+   "sponsor": "Sanofi",
+   "indication": "Multiple Sclerosis",
+   "phase": "Phase 3",
+   "expected": "2027-05-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT06141473",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-09T00:07:57+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:38:52+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05063162",
+   "drug": "Rozanolixizumab",
+   "sponsor": "UCB Biopharma SRL",
+   "indication": "Myelin Oligodendrocyte Glycoprotein Antibody-associated Disease (MOGAD)",
+   "phase": "Phase 3",
+   "expected": "2027-05-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT05063162",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.4,
+     "asked_at": "2026-12-09T00:08:03+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-09T00:38:56+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06074588",
+   "drug": "Sacituzumab tirumotecan",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Non-small Cell Lung Cancer (NSCLC)",
+   "phase": "Phase 3",
+   "expected": "2027-05-10",
+   "source_url": "https://clinicaltrials.gov/study/NCT06074588",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:08:09+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.18,
+     "asked_at": "2026-12-09T00:39:07+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07220642",
+   "drug": "Cagrilintide",
+   "sponsor": "Novo Nordisk A/S",
+   "indication": "Obesity",
+   "phase": "Phase 3",
+   "expected": "2027-05-11",
+   "source_url": "https://clinicaltrials.gov/study/NCT07220642",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:08:12+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.02,
+     "asked_at": "2026-12-09T00:39:11+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07220759",
+   "drug": "Cagrilintide",
+   "sponsor": "Novo Nordisk A/S",
+   "indication": "Overweight",
+   "phase": "Phase 3",
+   "expected": "2027-05-12",
+   "source_url": "https://clinicaltrials.gov/study/NCT07220759",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:08:16+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-09T00:39:16+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05605535",
+   "drug": "Oregovomab",
+   "sponsor": "CanariaBio Inc.",
+   "indication": "Ovarian Neoplasm Epithelial",
+   "phase": "Phase 2",
+   "expected": "2027-05-15",
+   "source_url": "https://clinicaltrials.gov/study/NCT05605535",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.8,
+     "asked_at": "2026-12-09T00:08:20+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.87,
+     "asked_at": "2026-12-09T00:39:36+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06799000",
+   "drug": "Remibrutinib Dose A",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Hidradenitis Suppurativa",
+   "phase": "Phase 3",
+   "expected": "2027-05-17",
+   "source_url": "https://clinicaltrials.gov/study/NCT06799000",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.37,
+     "asked_at": "2026-12-09T00:08:26+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.34,
+     "asked_at": "2026-12-09T00:39:42+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07277660",
+   "drug": "Galvokimig",
+   "sponsor": "UCB Biopharma SRL",
+   "indication": "Atopic Dermatitis",
+   "phase": "Phase 2",
+   "expected": "2027-05-17",
+   "source_url": "https://clinicaltrials.gov/study/NCT07277660",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:08:30+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:39:47+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06671483",
+   "drug": "Zasocitinib",
+   "sponsor": "Takeda",
+   "indication": "Psoriatic Arthritis",
+   "phase": "Phase 3",
+   "expected": "2027-05-18",
+   "source_url": "https://clinicaltrials.gov/study/NCT06671483",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.08,
+     "asked_at": "2026-12-09T00:08:33+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.13,
+     "asked_at": "2026-12-09T00:39:51+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05624554",
+   "drug": "Nemtabrutinib",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Chronic Lymphocytic Leukemia",
+   "phase": "Phase 3",
+   "expected": "2027-05-19",
+   "source_url": "https://clinicaltrials.gov/study/NCT05624554",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:08:38+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.23,
+     "asked_at": "2026-12-09T00:40:05+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT03958877",
+   "drug": "BIIB017 (peginterferon beta-1a)",
+   "sponsor": "Biogen",
+   "indication": "Multiple Sclerosis, Relapsing-Remitting",
+   "phase": "Phase 3",
+   "expected": "2027-05-20",
+   "source_url": "https://clinicaltrials.gov/study/NCT03958877",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.13,
+     "asked_at": "2026-12-09T00:08:41+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-09T00:40:11+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05173987",
+   "drug": "pembrolizumab",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Endometrial Neoplasms",
+   "phase": "Phase 3",
+   "expected": "2027-05-27",
+   "source_url": "https://clinicaltrials.gov/study/NCT05173987",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-09T00:08:47+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.28,
+     "asked_at": "2026-12-09T00:40:15+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07230119",
+   "drug": "Zovaglutide dose 1",
+   "sponsor": "Beijing QL Biopharmaceutical Co.,Ltd",
+   "indication": "Overweight , Obesity",
+   "phase": "Phase 3",
+   "expected": "2027-05-29",
+   "source_url": "https://clinicaltrials.gov/study/NCT07230119",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.05,
+     "asked_at": "2026-12-09T00:08:50+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.13,
+     "asked_at": "2026-12-09T00:40:28+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05531656",
+   "drug": "CT1812",
+   "sponsor": "Cognition Therapeutics",
+   "indication": "Early Alzheimer's Disease",
+   "phase": "Phase 2",
+   "expected": "2027-05-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05531656",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.86,
+     "asked_at": "2026-12-09T00:08:54+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.82,
+     "asked_at": "2026-12-09T00:40:32+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05845814",
+   "drug": "Pembrolizumab",
+   "sponsor": "Merck Sharp & Dohme LLC",
+   "indication": "Metastatic Urothelial Carcinoma",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2027-05-31",
+   "source_url": "https://clinicaltrials.gov/study/NCT05845814",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-09T00:08:59+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.78,
+     "asked_at": "2026-12-09T00:40:35+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT03539744",
+   "drug": "Pomalidomide",
+   "sponsor": "AbbVie",
+   "indication": "Multiple Myeloma",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT03539744",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.93,
+     "asked_at": "2026-12-09T00:09:03+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 1.0,
+     "asked_at": "2026-12-09T00:40:42+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05566795",
+   "drug": "Tovorafenib",
+   "sponsor": "Day One Biopharmaceuticals, Inc.",
+   "indication": "Low-grade Glioma",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT05566795",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:09:10+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.24,
+     "asked_at": "2026-12-09T00:40:47+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07232719",
+   "drug": "Retatrutide",
+   "sponsor": "Eli Lilly and Company",
+   "indication": "Obesity",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT07232719",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.03,
+     "asked_at": "2026-12-09T00:09:11+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.02,
+     "asked_at": "2026-12-09T00:40:51+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07146022",
+   "drug": "VDPHL01 QD",
+   "sponsor": "Veradermics, Inc.",
+   "indication": "Androgenetic Alopecia (AGA)",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT07146022",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:09:15+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.37,
+     "asked_at": "2026-12-09T00:41:00+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07368959",
+   "drug": "Combination Product: AURN001 + Y-27632",
+   "sponsor": "Aurion Biotech",
+   "indication": "Corneal Edema",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT07368959",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.2,
+     "asked_at": "2026-12-09T00:09:21+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:41:04+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06857175",
+   "drug": "BL-B01D1",
+   "sponsor": "Sichuan Baili Pharmaceutical Co., Ltd.",
+   "indication": "Urothelial Carcinoma",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT06857175",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:09:26+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.47,
+     "asked_at": "2026-12-09T00:41:07+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT04919226",
+   "drug": "177Lu-Edotreotide (Peptide Receptor Radionuclide Therapy) PRRT",
+   "sponsor": "ITM Solucin GmbH",
+   "indication": "Neuroendocrine Tumors",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT04919226",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-09T00:09:30+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:41:10+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06726265",
+   "drug": "eftilagimod alfa",
+   "sponsor": "Immutep S.A.S.",
+   "indication": "Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT06726265",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.82,
+     "asked_at": "2026-12-09T00:09:36+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.69,
+     "asked_at": "2026-12-09T00:41:13+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT03257033",
+   "drug": "Gemcitabine",
+   "sponsor": "RenovoRx",
+   "indication": "Locally Advanced Pancreatic Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT03257033",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.5,
+     "asked_at": "2026-12-09T00:09:41+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:41:18+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07260669",
+   "drug": "Vipoglanstat",
+   "sponsor": "Gesynta Pharma AB",
+   "indication": "Endometriosis",
+   "phase": "Phase 2",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT07260669",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-09T00:09:44+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-09T00:41:23+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06864988",
+   "drug": "4D-150 IVT (3E10 vg/eye)",
+   "sponsor": "4D Molecular Therapeutics",
+   "indication": "Macular Neovascularization Secondary to Age-Related Macular Degeneration",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT06864988",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:09:50+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-09T00:41:27+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07217015",
+   "drug": "KT-621",
+   "sponsor": "Kymera Therapeutics, Inc.",
+   "indication": "Atopic Dermatitis",
+   "phase": "Phase 2",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT07217015",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:09:53+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-09T00:41:32+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06329401",
+   "drug": "AP01",
+   "sponsor": "Avalyn Pharma Inc.",
+   "indication": "Pulmonary Fibrosis",
+   "phase": "Phase 2",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT06329401",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-09T00:09:57+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-09T00:41:36+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT03980054",
+   "drug": "Pyrotinib",
+   "sponsor": "Jiangsu HengRui Medicine Co., Ltd.",
+   "indication": "Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT03980054",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-09T00:10:03+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.36,
+     "asked_at": "2026-12-09T00:41:39+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07308392",
+   "drug": "HRS-7249 injection set",
+   "sponsor": "Fujian Shengdi Pharmaceutical Co., Ltd.",
+   "indication": "Severe Hypertriglyceridemia With a High Risk of Acute Pancreatitis",
+   "phase": "Phase 2",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT07308392",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.15,
+     "asked_at": "2026-12-09T00:10:08+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-09T00:41:52+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT05908084",
+   "drug": "Acellular Tissue Engineered Vessel (ATEV)",
+   "sponsor": "Humacyte, Inc.",
+   "indication": "End Stage Renal Disease (ESRD)",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT05908084",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:10:14+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-09T00:41:59+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06840392",
+   "drug": "Remibrutinib Dose A",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Hidradenitis Suppurativa",
+   "phase": "Phase 3",
+   "expected": "2027-06-03",
+   "source_url": "https://clinicaltrials.gov/study/NCT06840392",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:10:18+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:42:05+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06932263",
+   "drug": "Tozorakimab",
+   "sponsor": "AstraZeneca",
+   "indication": "Asthma",
+   "phase": "Phase 2",
+   "expected": "2027-06-07",
+   "source_url": "https://clinicaltrials.gov/study/NCT06932263",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-09T00:10:23+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-09T00:42:11+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT06676319",
+   "drug": "Lunsekimig",
+   "sponsor": "Sanofi",
+   "indication": "Asthma",
+   "phase": "Phase 2",
+   "expected": "2027-06-21",
+   "source_url": "https://clinicaltrials.gov/study/NCT06676319",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:10:28+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-09T00:42:15+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT03731260",
+   "drug": "Avapritinib",
+   "sponsor": "Sanofi",
+   "indication": "Indolent Systemic Mastocytosis",
+   "phase": "Phase 2",
+   "expected": "2027-06-23",
+   "source_url": "https://clinicaltrials.gov/study/NCT03731260",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.04,
+     "asked_at": "2026-12-09T00:10:31+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.01,
+     "asked_at": "2026-12-09T00:42:25+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  },
+  {
+   "task_id": "TF-NCT07662122",
+   "drug": "BI 3034701",
+   "sponsor": "Boehringer Ingelheim",
+   "indication": "Obesity",
+   "phase": "Phase 2",
+   "expected": "2027-06-26",
+   "source_url": "https://clinicaltrials.gov/study/NCT07662122",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.13,
+     "asked_at": "2026-12-09T00:10:34+00:00"
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-09T00:42:29+00:00"
+    }
+   },
+   "outcome": "",
+   "outcome_detail": ""
+  }
+ ]
 }
