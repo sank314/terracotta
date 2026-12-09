@@ -107,7 +107,12 @@ def _post(url, headers, body, tries=4):
             time.sleep(10 * (n + 1))
             continue
         if r.status_code in (429, 500, 502, 503, 529) and n < tries - 1:
-            time.sleep(5 * (n + 1))
+            wait = 5 * (n + 1)
+            try:  # a per-minute rate limit says how long to wait; a daily limit or empty balance does not clear
+                wait = max(wait, min(float(r.headers.get("retry-after", 0)), 90))
+            except (TypeError, ValueError):
+                pass
+            time.sleep(wait)
             continue
         r.raise_for_status()
         return r.json()
@@ -148,7 +153,15 @@ def call_google(model, prompt):
     return "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
 
 
-PROVIDERS = {"anthropic": call_anthropic, "openai": call_openai, "google": call_google}
+def call_groq(model, prompt):
+    # Groq serves open models (Llama, gpt-oss) through an OpenAI-style endpoint.
+    j = _post("https://api.groq.com/openai/v1/chat/completions",
+              {"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
+              {"model": model, "messages": [{"role": "user", "content": prompt}]})
+    return j["choices"][0]["message"]["content"]
+
+
+PROVIDERS = {"anthropic": call_anthropic, "openai": call_openai, "google": call_google, "groq": call_groq}
 
 
 def ask(model_cfg, task):
@@ -224,8 +237,9 @@ def main():
     ap.add_argument("--known", action="store_true",
                     help="memory check: ask every model about every past trial, including ones that ended "
                          "before it was trained. Printed only; never written to the site.")
+    ap.add_argument("--file", default="", help="model list to use instead of bench/models.json (implies --models)")
     args = ap.parse_args()
-    if args.known:
+    if args.known or args.file:
         args.models = True
 
     try:
@@ -244,8 +258,9 @@ def main():
         entry("Coin flip", "baseline", None, tasks, lambda t: coin[t["task_id"]], "Random probability, fixed seed."),
     ]
 
+    stopped = []
     if args.models:
-        cfg = json.load(open(MODELS))["models"]
+        cfg = json.load(open(args.file or MODELS))["models"]
         for m in cfg:
             if "FILL-IN" in m["model"] or "YYYY" in m["training_cutoff"]:
                 raise SystemExit(f"bench/models.json: fill in the model id and training cutoff for {m['name']}")
@@ -263,6 +278,7 @@ def main():
                     if failed >= 3:
                         print(f"    stopping {m['name']}: three calls in a row failed, so the rest would too. "
                               "Fix the reason above, then run the command again; saved answers are kept.")
+                        stopped.append(m["name"])
                         break
                     continue
                 failed = 0
@@ -288,6 +304,10 @@ def main():
         return
     if args.limit:
         print("trial run: results.json not written")
+        return
+    if stopped:
+        print("\nNot finished for: " + ", ".join(stopped) + ". Scores above count unanswered trials as 50/50,\n"
+              "so they are not final and nothing was written to the site. Run the same command again to continue.")
         return
     json.dump(out, open(RESULTS, "w"), indent=1)
     print("wrote", os.path.relpath(RESULTS, ROOT))
