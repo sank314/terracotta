@@ -207,7 +207,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", action="store_true", help="also run the models in bench/models.json")
     ap.add_argument("--limit", type=int, default=0, help="only the first N eligible tasks per model (trial run; not written to the site)")
+    ap.add_argument("--known", action="store_true",
+                    help="memory check: ask every model about every past trial, including ones that ended "
+                         "before it was trained. Printed only; never written to the site.")
     args = ap.parse_args()
+    if args.known:
+        args.models = True
 
     try:
         from dotenv import load_dotenv
@@ -230,16 +235,20 @@ def main():
         for m in cfg:
             if "FILL-IN" in m["model"] or "YYYY" in m["training_cutoff"]:
                 raise SystemExit(f"bench/models.json: fill in the model id and training cutoff for {m['name']}")
-            use = eligible(tasks, m["training_cutoff"])
+            use = tasks if args.known else eligible(tasks, m["training_cutoff"])
             if args.limit:
                 use = use[: args.limit]
             answers = {}
             for i, t in enumerate(use, 1):
-                answers[t["task_id"]] = ask(m, t)["p_fail"]
+                try:
+                    answers[t["task_id"]] = ask(m, t)["p_fail"]
+                except Exception as e:  # noqa: BLE001 — one bad call must not end the whole run
+                    print(f"\n    skipped {t['task_id']} for now ({type(e).__name__}); run the command again to retry it")
                 print(f"  {m['name']}: {i}/{len(use)}", end="\r")
             print()
-            rows.append(entry(m["name"], "model", m["training_cutoff"], use, lambda t: answers.get(t["task_id"]),
-                              f"Model id {m['model']}."))
+            # In a memory check the cutoff filter is off, so the row is scored on every task asked.
+            rows.append(entry(m["name"], "model", None if args.known else m["training_cutoff"], use,
+                              lambda t: answers.get(t["task_id"]), f"Model id {m['model']}."))
 
     out = {
         "generated": dt.date.today().isoformat(),
@@ -251,6 +260,10 @@ def main():
     for r in rows:
         a = r["all"]
         print(f"{r['name']:<28} n={a['n']:<4} accuracy={a['accuracy']:.3f} ({a['accuracy_low']:.3f}-{a['accuracy_high']:.3f}) brier={a['brier']:.3f} unreadable={r['unparsed']}" if a else f"{r['name']}: no eligible tasks")
+    if args.known:
+        print("\nMEMORY CHECK, not a prediction score. These trials ended before the models were trained,\n"
+              "so a model may simply remember the news. Nothing was written to the site.")
+        return
     if args.limit:
         print("trial run: results.json not written")
         return
