@@ -199,6 +199,57 @@ def score(pairs):
             "accuracy_low": round(boots[49], 4), "accuracy_high": round(boots[1949], 4)}
 
 
+AREAS = [  # first match wins; checked against the indication and the listed conditions
+    ("cancer", r"cancer|carcinoma|lymphoma|leukemi|myeloma|tumou?r|melanoma|sarcoma|glioma|glioblastoma|neoplasm|"
+               r"metasta|malignan|mesothelioma|myelodysplas|myelofibrosis|oncolog"),
+    ("brain and mental health", r"alzheimer|parkinson|dementia|depress|schizophren|bipolar|epilep|seizure|migraine|"
+               r"multiple sclerosis|amyotrophic|\bals\b|huntington|neuropath|\bpain\b|anxiety|autis|adhd|insomnia|"
+               r"stroke|psychos|neuro|cognitive|tourette|narcolep"),
+    ("immune and inflammation", r"arthritis|lupus|psoria|crohn|colitis|dermatitis|eczema|asthma|sclerosis|spondyl|"
+               r"hidradenitis|alopecia|vitiligo|urticaria|sjogren|sjögren|myasthenia|inflammatory|autoimmun|"
+               r"eosinophil|celiac|pemphig|vasculitis|sarcoidosis"),
+    ("heart and metabolism", r"diabet|obes|overweight|cardio|heart|hypertens|cholesterol|lipid|atheroscl|coronary|"
+               r"myocard|atrial|kidney|renal|nephro|\bnash\b|\bmash\b|steatohepatitis|liver|hepat|thromb|anemia|gout"),
+    ("infection", r"infect|hiv|covid|sars|influenza|virus|viral|bacter|sepsis|pneumonia|tubercul|malaria|fung|"
+               r"hepatitis b|hepatitis c|vaccin|rsv|cmv|herpes"),
+]
+
+
+def area(task):
+    text = (task.get("indication", "") + " " + " ".join(task.get("dossier", {}).get("conditions", []) or [])).lower()
+    for name, pattern in AREAS:
+        if re.search(pattern, text):
+            return name
+    return "other"
+
+
+def simple_rules(tasks):
+    """
+    Two guesses that use no AI, only how often similar trials in this set failed:
+      phase       the failure rate of the other trials in the same phase
+      phase_area  the failure rate of the other trials in the same phase and disease area,
+                  pulled toward the phase rate when that group is small
+    Each trial is left out of its own rate. The rates do use trials that ended later, which
+    a real forecaster could not have known, so these rules are slightly flattered. A model
+    that beats them is beating a generous opponent.
+    """
+    by_phase, by_pa = {}, {}
+    for t in tasks:
+        y = t["answer"] == "failed"
+        a = by_phase.setdefault(t["phase"], [0, 0]); a[0] += y; a[1] += 1
+        b = by_pa.setdefault((t["phase"], area(t)), [0, 0]); b[0] += y; b[1] += 1
+    overall = sum(t["answer"] == "failed" for t in tasks) / len(tasks)
+    out = {"phase": {}, "phase_area": {}}
+    for t in tasks:
+        y = t["answer"] == "failed"
+        f, n = by_phase[t["phase"]]
+        p_phase = (f - y + 5 * overall) / (n - 1 + 5)           # 5 pretend trials at the overall rate
+        f2, n2 = by_pa[(t["phase"], area(t))]
+        out["phase"][t["task_id"]] = p_phase
+        out["phase_area"][t["task_id"]] = (f2 - y + 5 * p_phase) / (n2 - 1 + 5)
+    return out
+
+
 def eligible(tasks, cutoff):
     """
     Tasks a model with this training cutoff may be scored on: the trial must
@@ -235,9 +286,10 @@ def show_cached(tasks, cfg, known=False):
     import csv
     out_path = os.path.join(os.path.dirname(RAW_DIR), "saved_predictions.csv")
     rows = []
+    rules = simple_rules(tasks)
     for m in cfg:
         use = tasks if known else eligible(tasks, m["training_cutoff"])
-        pairs = []
+        pairs, r1, r2 = [], [], []
         for t in use:
             key = hashlib.sha256(f"{m['provider']}|{m['model']}|{t['task_id']}|{PROMPT_VERSION}".encode()).hexdigest()[:24]
             path = os.path.join(RAW_DIR, key + ".json")
@@ -248,6 +300,8 @@ def show_cached(tasks, cfg, known=False):
                 continue
             y = 1 if t["answer"] == "failed" else 0
             pairs.append((p, y))
+            r1.append((rules["phase"][t["task_id"]], y))
+            r2.append((rules["phase_area"][t["task_id"]], y))
             call = "no call" if p == 0.5 else ("failed" if p > 0.5 else "succeeded")
             rows.append([m["name"], t["task_id"], t.get("drug", ""), t.get("phase", ""), p, call, t["answer"],
                          "half" if p == 0.5 else ("right" if call == t["answer"] else "wrong")])
@@ -260,6 +314,10 @@ def show_cached(tasks, cfg, known=False):
               f"({sc['accuracy_low']:.3f}-{sc['accuracy_high']:.3f})  brier={sc['brier']:.3f}   "
               f"[on these same trials: {base:.0%} failed, so always-guess-one-side gets {max(base, 1 - base):.3f}, "
               f"same-guess-every-time brier={base * (1 - base):.3f}]")
+        for label, rp in (("phase rule", r1), ("phase + disease-area rule", r2)):
+            rs = score(rp)
+            print(f"    on the same trials, {label:<26} accuracy={rs['accuracy']:.3f} "
+                  f"({rs['accuracy_low']:.3f}-{rs['accuracy_high']:.3f})  brier={rs['brier']:.3f}")
     with open(out_path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["model", "task", "drug", "phase", "p_fail", "model_said", "what_happened", "result"])
@@ -294,10 +352,15 @@ def main():
     base = sum(t["answer"] == "failed" for t in tasks) / len(tasks)
     rng = random.Random(0)
     coin = {t["task_id"]: rng.random() for t in tasks}
+    rules = simple_rules(tasks)
     rows = [
         entry("Always predict failure", "baseline", None, tasks, lambda t: 1.0, "Says every trial fails."),
         entry("Base rate", "baseline", None, tasks, lambda t: base, "Gives every trial the same probability: the share that failed."),
         entry("Coin flip", "baseline", None, tasks, lambda t: coin[t["task_id"]], "Random probability, fixed seed."),
+        entry("Phase rule", "baseline", None, tasks, lambda t: rules["phase"][t["task_id"]],
+              "No AI: the failure rate of other trials in the same phase."),
+        entry("Phase and disease-area rule", "baseline", None, tasks, lambda t: rules["phase_area"][t["task_id"]],
+              "No AI: the failure rate of other trials in the same phase and disease area."),
     ]
 
     stopped = []

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "prompt_version": "v2",
  "margin_days": 30,
  "tasks": 378,
@@ -90,6 +90,64 @@
     "brier": 0.3245,
     "accuracy_low": 0.4684,
     "accuracy_high": 0.5747
+   },
+   "too_few": false
+  },
+  {
+   "name": "Phase rule",
+   "kind": "baseline",
+   "training_cutoff": "",
+   "note": "No AI: the failure rate of other trials in the same phase.",
+   "unparsed": 0,
+   "all": {
+    "n": 378,
+    "accuracy": 0.6587,
+    "brier": 0.2283,
+    "accuracy_low": 0.6111,
+    "accuracy_high": 0.7063
+   },
+   "public": {
+    "n": 30,
+    "accuracy": 0.5667,
+    "brier": 0.2533,
+    "accuracy_low": 0.3667,
+    "accuracy_high": 0.7333
+   },
+   "private": {
+    "n": 348,
+    "accuracy": 0.6667,
+    "brier": 0.2261,
+    "accuracy_low": 0.6149,
+    "accuracy_high": 0.7155
+   },
+   "too_few": false
+  },
+  {
+   "name": "Phase and disease-area rule",
+   "kind": "baseline",
+   "training_cutoff": "",
+   "note": "No AI: the failure rate of other trials in the same phase and disease area.",
+   "unparsed": 0,
+   "all": {
+    "n": 378,
+    "accuracy": 0.6587,
+    "brier": 0.2295,
+    "accuracy_low": 0.6111,
+    "accuracy_high": 0.7063
+   },
+   "public": {
+    "n": 30,
+    "accuracy": 0.5667,
+    "brier": 0.2705,
+    "accuracy_low": 0.3667,
+    "accuracy_high": 0.7333
+   },
+   "private": {
+    "n": 348,
+    "accuracy": 0.6667,
+    "brier": 0.226,
+    "accuracy_low": 0.6149,
+    "accuracy_high": 0.7155
    },
    "too_few": false
   }
