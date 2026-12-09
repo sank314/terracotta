@@ -274,11 +274,12 @@ def main():
                     answers[t["task_id"]] = ask(m, t)["p_fail"]
                 except Exception as e:  # noqa: BLE001 — one bad call must not end the whole run
                     failed += 1
+                    if m["name"] not in stopped:
+                        stopped.append(m["name"])  # any call that errored means the run is not complete
                     print(f"\n    skipped {t['task_id']} for now ({why(e)})")
                     if failed >= 3:
                         print(f"    stopping {m['name']}: three calls in a row failed, so the rest would too. "
                               "Fix the reason above, then run the command again; saved answers are kept.")
-                        stopped.append(m["name"])
                         break
                     continue
                 failed = 0
