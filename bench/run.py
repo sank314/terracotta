@@ -230,6 +230,44 @@ def entry(name, kind, cutoff, tasks, predict, note=""):
     return row
 
 
+def show_cached(tasks, cfg, known=False):
+    """Score only the answers already saved on this computer. Calls no model."""
+    import csv
+    out_path = os.path.join(os.path.dirname(RAW_DIR), "saved_predictions.csv")
+    rows = []
+    for m in cfg:
+        use = tasks if known else eligible(tasks, m["training_cutoff"])
+        pairs = []
+        for t in use:
+            key = hashlib.sha256(f"{m['provider']}|{m['model']}|{t['task_id']}|{PROMPT_VERSION}".encode()).hexdigest()[:24]
+            path = os.path.join(RAW_DIR, key + ".json")
+            if not os.path.exists(path):
+                continue
+            p = json.load(open(path)).get("p_fail")
+            if p is None:
+                continue
+            y = 1 if t["answer"] == "failed" else 0
+            pairs.append((p, y))
+            call = "no call" if p == 0.5 else ("failed" if p > 0.5 else "succeeded")
+            rows.append([m["name"], t["task_id"], t.get("drug", ""), t.get("phase", ""), p, call, t["answer"],
+                         "half" if p == 0.5 else ("right" if call == t["answer"] else "wrong")])
+        sc = score(pairs)
+        if not sc:
+            print(f"{m['name']:<20} nothing saved yet")
+            continue
+        base = sum(y for _, y in pairs) / len(pairs)
+        print(f"{m['name']:<20} answered {sc['n']} of {len(use)}  accuracy={sc['accuracy']:.3f} "
+              f"({sc['accuracy_low']:.3f}-{sc['accuracy_high']:.3f})  brier={sc['brier']:.3f}   "
+              f"[on these same trials: {base:.0%} failed, so always-guess-one-side gets {max(base, 1 - base):.3f}, "
+              f"same-guess-every-time brier={base * (1 - base):.3f}]")
+    with open(out_path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["model", "task", "drug", "phase", "p_fail", "model_said", "what_happened", "result"])
+        w.writerows(rows)
+    print(f"\nEvery saved prediction is in {os.path.relpath(out_path, ROOT)} (open it in Numbers or Excel).")
+    print("Scores cover answered trials only. No model was called and nothing was written to the site.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", action="store_true", help="also run the models in bench/models.json")
@@ -237,6 +275,8 @@ def main():
     ap.add_argument("--known", action="store_true",
                     help="memory check: ask every model about every past trial, including ones that ended "
                          "before it was trained. Printed only; never written to the site.")
+    ap.add_argument("--cached", action="store_true",
+                    help="show what is saved so far: no model calls, no cost, nothing written to the site")
     ap.add_argument("--file", default="", help="model list to use instead of bench/models.json (implies --models)")
     args = ap.parse_args()
     if args.known or args.file:
@@ -249,6 +289,8 @@ def main():
         pass
 
     tasks = load_tasks()
+    if args.cached:
+        return show_cached(tasks, json.load(open(args.file or MODELS))["models"], args.known)
     base = sum(t["answer"] == "failed" for t in tasks) / len(tasks)
     rng = random.Random(0)
     coin = {t["task_id"]: rng.random() for t in tasks}

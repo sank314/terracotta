@@ -23,3 +23,4 @@ cloudflare/uv.lock
 # Benchmark: raw model answers stay local
 bench/results/raw/
 bench/models.json
+bench/results/saved_predictions.csv
