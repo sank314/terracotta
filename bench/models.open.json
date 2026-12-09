@@ -1,7 +1,7 @@
 {
   "_readme": "Open models served by Groq (GROQ_API_KEY in .env). Their training ended long enough ago that many past trials were still running at the time, so these scores are real predictions, not memory. Cutoffs are the dates the model makers publish.",
   "models": [
-    {"name": "Llama 3.3 70B", "provider": "groq", "model": "llama-3.3-70b-versatile", "training_cutoff": "2023-12-31"},
+    {"name": "Llama 3.1 8B", "provider": "groq", "model": "llama-3.1-8b-instant", "training_cutoff": "2023-12-31"},
     {"name": "gpt-oss-120b", "provider": "groq", "model": "openai/gpt-oss-120b", "training_cutoff": "2024-06-30"}
   ]
 }

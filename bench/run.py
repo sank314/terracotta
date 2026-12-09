@@ -284,6 +284,12 @@ def main():
                 failed = 0
                 print(f"  {m['name']}: {i}/{len(use)}", end="\r")
             print()
+            if use and not answers:
+                # Not one answer (wrong model id, no access, no key): leave the model out rather than
+                # show a row of 50/50 placeholders or hold up the models that did finish.
+                print(f"  {m['name']}: no answers at all, so it is left out of the results")
+                stopped = [x for x in stopped if x != m["name"]]
+                continue
             # In a memory check the cutoff filter is off, so the row is scored on every task asked.
             rows.append(entry(m["name"], "model", None if args.known else m["training_cutoff"], use,
                               lambda t: answers.get(t["task_id"]), f"Model id {m['model']}."))
