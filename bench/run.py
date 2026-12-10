@@ -397,8 +397,15 @@ def main():
                 stopped = [x for x in stopped if x != m["name"]]
                 continue
             # In a memory check the cutoff filter is off, so the row is scored on every task asked.
+            # Models are scored on fewer trials than the baselines, so say what the no-AI rule
+            # gets on exactly the trials this model was asked.
+            same = score([(rules["phase"][t["task_id"]], 1 if t["answer"] == "failed" else 0) for t in use])
+            note = f"Model id {m['model']}."
+            if same and not args.known:
+                note += (f" On these same {same['n']} trials the phase rule scores "
+                         f"{same['accuracy'] * 100:.1f}% (Brier {same['brier']:.3f}).")
             rows.append(entry(m["name"], "model", None if args.known else m["training_cutoff"], use,
-                              lambda t: answers.get(t["task_id"]), f"Model id {m['model']}."))
+                              lambda t: answers.get(t["task_id"]), note))
 
     out = {
         "generated": dt.date.today().isoformat(),

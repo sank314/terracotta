@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "prompt_version": "v2",
  "margin_days": 30,
  "tasks": 378,
@@ -148,6 +148,35 @@
     "brier": 0.226,
     "accuracy_low": 0.6149,
     "accuracy_high": 0.7155
+   },
+   "too_few": false
+  },
+  {
+   "name": "gpt-oss-120b",
+   "kind": "model",
+   "training_cutoff": "2024-06-30",
+   "note": "Model id openai/gpt-oss-120b. On these same 178 trials the phase rule scores 69.1% (Brier 0.220).",
+   "unparsed": 0,
+   "all": {
+    "n": 178,
+    "accuracy": 0.6966,
+    "brier": 0.2005,
+    "accuracy_low": 0.6292,
+    "accuracy_high": 0.764
+   },
+   "public": {
+    "n": 12,
+    "accuracy": 0.6667,
+    "brier": 0.1846,
+    "accuracy_low": 0.4167,
+    "accuracy_high": 0.9167
+   },
+   "private": {
+    "n": 166,
+    "accuracy": 0.6988,
+    "brier": 0.2016,
+    "accuracy_low": 0.6265,
+    "accuracy_high": 0.7711
    },
    "too_few": false
   }
