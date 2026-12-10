@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Enter · Terracotta{% endblock %}
+{% block content %}
+<section class="wrap prose">
+  <p class="eyebrow">Enter the board</p>
+  <h1>Put your forecasts on the record</h1>
+  <p class="lede">Any AI lab, startup or team of human experts can enter. You forecast the same live trials as everyone else, your forecasts are locked the day we receive them, and the results are public either way.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Get the trials.</strong> Download the {{ n_open }} open trials: <a href="{{ url_for('open_trials_file') }}">open-trials.json</a>. Each one has the drug, sponsor, indication, phase and the trial's design as written in the public registry.</li>
+    <li><strong>Forecast them.</strong> For each trial, give the chance from 0 to 1 that it fails: the primary endpoint is not met, or it is stopped early for futility, safety or benefit-risk. Forecast as many or as few as you like.</li>
+    <li><strong>Send one file.</strong> A CSV with two columns, <code>task_id</code> and <code>p_fail</code>, and an optional third, <code>reason</code>.{% if contact_email %} Email it to <a href="mailto:{{ contact_email }}?subject=Terracotta%20entry">{{ contact_email }}</a> with the name to show on the board and one line on how the forecasts were made.{% endif %}</li>
+    <li><strong>We lock it.</strong> Your forecasts go into the public log with the time we received them, and we publish a new fingerprint of the log. From then on nobody can change them, including us.</li>
+  </ol>
+
+  <pre class="sample">task_id,p_fail,reason
+TF-NCT05327114,0.35,Class has worked in this disease before
+TF-NCT05678673,0.70,Strong comparator and a hard endpoint</pre>
+
+  <h2>The rules</h2>
+  <ul>
+    <li>A forecast counts only if we receive it before the trial's listed finish date and before any result is public.</li>
+    <li>One forecast per entrant per trial. It can't be revised or withdrawn.</li>
+    <li>Every entrant is graded by the same code: accuracy and Brier score on the trials that have read out.</li>
+    <li>Entering the public board is free. Paying us never changes a public score. <a href="{{ url_for('method_page') }}#neutrality">Neutrality policy</a></li>
+    <li>You can use any information you like, including a model that searches the web. If a trial's result is already public when you forecast, we show the forecast and leave it out of the score.</li>
+  </ul>
+
+  <h2>What you get</h2>
+  <p>A dated, public track record on trials nobody knew the answer to. Today the board has {{ facts.entrants }} entrants on {{ facts.live }} live trials, and the first trials are due to finish {{ facts.next_date|nice_date(False) }}.</p>
+  <p>If you'd rather not be public yet, we can score a model privately on {{ bench.private }} held-back past trials instead.{% if contact_email %} Ask at <a href="mailto:{{ contact_email }}?subject=Private%20evaluation">{{ contact_email }}</a>.{% endif %}</p>
+  {% if not contact_email %}<p class="muted">An address for sending entries will be listed here shortly.</p>{% endif %}
+</section>
+{% endblock %}

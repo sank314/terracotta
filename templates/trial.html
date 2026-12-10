@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_board.html" import pct, kind_tag %}
+{% block title %}{{ r.drug }} · Terracotta{% endblock %}
+{% block content %}
+<section class="wrap prose wide">
+  <p class="eyebrow"><a href="{{ url_for('bench_page') }}#live">Live board</a> · {{ r.task_id }}</p>
+  <h1>{{ r.drug }}</h1>
+  <p class="lede">{{ r.indication }} · {{ r.sponsor }} · {{ r.phase }}</p>
+
+  <div class="stats stats-plain">
+    <div><strong>{{ r.expected|nice_date }}</strong><span>trial due to finish</span></div>
+    <div><strong>{% if r.known %}Not scored{% elif r.outcome == "failed" %}Failed{% elif r.outcome == "succeeded" %}Succeeded{% elif r.outcome == "void" %}Not graded{% else %}Running{% endif %}</strong><span>status</span></div>
+    {% if r.spread is not none %}<div><strong>{{ "%.0f"|format(r.spread * 100) }} pts</strong><span>gap between the AI entrants</span></div>{% endif %}
+  </div>
+
+  {% if r.known %}<div class="notice"><strong>Shown but not scored.</strong> An entrant's own reason said this trial's result was already public when it forecast, so a forecast here proves nothing. {{ r.known_note }}</div>{% endif %}
+  {% if r.outcome %}<div class="analysis"><h3>What happened</h3><p>{{ r.outcome_detail }}{% if r.outcome_url %} <a href="{{ r.outcome_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}</p></div>{% endif %}
+
+  <h2>The question</h2>
+  <p>What is the chance this trial fails: its primary endpoint is not met, or it is stopped early for futility, safety or benefit-risk?</p>
+
+  <h2>What each entrant locked in</h2>
+  <div class="cards">
+    {% for m in forecast.models %}{% if r.predictions[m] %}
+    {% set p = r.predictions[m] %}
+    <div class="card fcard">
+      <div class="fcard-head">
+        <div><strong>{{ m }}</strong> {{ kind_tag(forecast.kinds[m]) }}<div class="muted small">Locked {{ p.asked_at[:10]|nice_date }}</div></div>
+        <div class="fnum">{{ pct(p.p_fail) }}<span>chance of failure</span></div>
+      </div>
+      <span class="bar bar-big"><i class="k-{{ forecast.kinds[m] }}" style="width: {{ "%.0f"|format(p.p_fail * 100) }}%"></i></span>
+      {% if p.reason %}<p class="freason">{{ p.reason }}</p>{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  <p class="analysis-note">Reasons are each entrant's own words, saved when the forecast was made. They are not checked facts.</p>
+
+  {% if dossier %}
+  <h2>What the entrants were shown</h2>
+  <dl class="fields">
+    {% if dossier.title %}<div><dt>Trial</dt><dd>{{ dossier.title }}</dd></div>{% endif %}
+    <div><dt>Design</dt><dd>{{ [dossier.design.allocation, dossier.design.model, dossier.design.masking]|select|join(", ")|lower|replace("_", " ") or "—" }}</dd></div>
+    {% if dossier.primary_outcomes %}<div><dt>Primary outcome</dt><dd>{% for o in dossier.primary_outcomes %}{{ o.measure or "[withheld]" }}{% if o.time_frame %} <span class="muted">({{ o.time_frame }})</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
+    {% if dossier.arms %}<div><dt>Arms</dt><dd>{% for a in dossier.arms %}{{ a.label or a.type }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+  <p><a href="{{ r.source_url }}" target="_blank" rel="noopener noreferrer">Registry record ↗</a></p>
+</section>
+{% endblock %}

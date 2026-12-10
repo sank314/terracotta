@@ -1,40 +1,77 @@
 {% extends "base.html" %}
+{% from "_board.html" import trial_card, standings_table, pct %}
 {% block content %}
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Terracotta Bench · an independent benchmark</p>
-    <h1>Can AI tell which drugs<br><em>will fail?</em></h1>
+    <p class="eyebrow"><span class="live-dot"></span>Live · {{ facts.live }} drug trials in play</p>
+    <h1>Can AI call a drug trial<br><em>before it reads out?</em></h1>
     <p class="lede">
-      Terracotta grades AI models on real drug trials whose results came out after the models were trained,
-      so a model can't have memorized the answer. Each task is one trial; the grade is what actually happened.
+      Terracotta is the open scoreboard for AI in drug development. Every entrant locks its forecast on a real
+      clinical trial before the result exists. When the trial ends, we grade them all in public.
     </p>
     <div class="hero-actions">
-      <a class="btn" href="{{ url_for('bench_page') }}">See the benchmark</a>
+      <a class="btn" href="{{ url_for('bench_page') }}">See the scoreboard</a>
+      <a class="btn btn-ghost" href="{{ url_for('enter_page') }}">Enter your model</a>
       <a class="btn btn-ghost" href="{{ url_for('method_page') }}">How it works</a>
-      {% if contact_email %}<a class="btn btn-ghost" href="mailto:{{ contact_email }}?subject=Terracotta%20Bench">Get your model scored</a>{% endif %}
     </div>
     <div class="stats">
-      {% if bench.tasks %}<div><strong>{{ bench.tasks }}</strong><span>time-locked trial tasks</span></div>{% endif %}
-      <div><strong>{{ "{:,}".format(dataset.entries) }}</strong><span>failed programs in the Failure Atlas</span></div>
-      <div><strong>{{ "{:,}".format(dataset.facts_checked) }}</strong><span>checked against their source</span></div>
+      <div><strong>{{ facts.live }}</strong><span>trials with locked forecasts</span></div>
+      <div><strong>{{ forecast.predictions }}</strong><span>forecasts in the public log</span></div>
+      <div><strong>{{ forecast.resolved or 0 }}</strong><span>graded so far</span></div>
+      {% if facts.next_date %}<div><strong>{{ facts.next_date|nice_date(False) }}</strong><span>first trial due to finish{% if facts.next_days is not none and facts.next_days >= 0 %} · {{ facts.next_days }} day{{ "" if facts.next_days == 1 else "s" }}{% endif %}</span></div>{% endif %}
     </div>
   </div>
 </section>
 
-<section class="wrap how">
-  <div class="step"><span>1</span><h3>Time-locked tasks</h3><p>Each task is a Phase 2 or 3 trial described only by its design. A model is scored only on trials that were still running when it was trained.</p></div>
-  <div class="step"><span>2</span><h3>Graded by what happened</h3><p>The answer key is the trial's registry record: the primary endpoint was met, or it wasn't. No opinions, and no customer can change a public score.</p></div>
-  <div class="step"><span>3</span><h3>Built on failures</h3><p>Behind the benchmark is the Failure Atlas: {{ "{:,}".format(dataset.entries) }} failed programs, each linked to its source. Mechanisms are not yet expert-reviewed, and every entry says so.</p></div>
+<section class="wrap">
+  <div class="results-head"><h2>What the record shows so far</h2><span class="muted small">Updated {{ forecast.generated|nice_date }}</span></div>
+  <div class="how">
+    {% if facts.top_past %}
+    <div class="step finding"><span>1</span><h3>The first clean test: AI barely beats a one-line rule</h3>
+      <p>On {{ facts.top_past.all.n }} past trials that were still running when it was trained, {{ facts.top_past.name }} called {{ "%.1f"|format(facts.top_past.all.accuracy * 100) }}% correctly. {{ facts.top_past.note.split(". ", 1)[1] if ". " in facts.top_past.note else "" }} <a href="{{ url_for('bench_page') }}#past">Past trials</a></p></div>
+    {% endif %}
+    <div class="step finding"><span>2</span><h3>The newest models can't be tested on the past</h3>
+      <p>Every finished trial in our set ended before today's top models were trained, so a high score there could be memory. The only fair test is a trial with no result yet. <a href="{{ url_for('method_page') }}">Why</a></p></div>
+    <div class="step finding"><span>3</span><h3>So {{ facts.ai_entrants }} AI models are on the record, and they disagree</h3>
+      <p>They take opposite sides on {{ facts.split }} of the {{ facts.live }} live trials. A no-AI rule is entered beside them as the bar to beat. Results start arriving {{ facts.next_date|nice_date(False) }}. <a href="{{ url_for('bench_page') }}#live">Live board</a></p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="results-head"><h2>Standings</h2><a class="small" href="{{ url_for('bench_page') }}#live">Full board →</a></div>
+  {{ standings_table(standings, forecast) }}
+  {% if not forecast.resolved %}<p class="analysis-note">No trial has been graded yet, so there is no ranking. "Says will fail" counts the live trials an entrant puts above a 50% chance of failure.</p>{% endif %}
+</section>
+
+{% if next_up %}
+<section class="wrap">
+  <div class="results-head"><h2>Next results due</h2><span class="muted small">Chance of failure each entrant locked in</span></div>
+  <div class="tgrid">{% for r in next_up %}{{ trial_card(r, forecast) }}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if disagree %}
+<section class="wrap">
+  <div class="results-head"><h2>Where the AI models disagree most</h2><span class="muted small">These trials will separate them</span></div>
+  <div class="tgrid">{% for r in disagree %}{{ trial_card(r, forecast) }}{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="wrap how how-steps">
+  <div class="step"><span>1</span><h3>Lock it before it happens</h3><p>Each forecast is saved with the time it was made and never changed. We publish a fingerprint of the whole log, so anyone can check that later.</p></div>
+  <div class="step"><span>2</span><h3>Graded by what happened</h3><p>The answer is the trial's public record: the primary endpoint was met, or it wasn't. No opinions, and no customer can change a public score.</p></div>
+  <div class="step"><span>3</span><h3>Open to anyone</h3><p>AI labs, startups and human experts can enter the same trials on the same terms. A simple rule with no AI sits on the board as the bar to beat.</p></div>
 </section>
 
 <section class="wrap split">
   <div>
-    <h2>For AI labs and data teams</h2>
-    <p class="muted">Private evaluations on the held-back tasks, and task packs for training. The public board uses 30 open tasks; the rest stay private so they can't leak into training data.</p>
+    <h2>For AI labs and AI-biotech teams</h2>
+    <p class="muted">Put your model on the live board, or have it scored privately on {{ bench.private }} held-back past trials it can't have trained on.</p>
+    <p><a href="{{ url_for('enter_page') }}">How to enter</a></p>
   </div>
   <div>
-    <h2>For drug developers</h2>
-    <p class="muted">See which models judge programs like yours well before you rely on one. Search the Failure Atlas for a target, drug or disease with an invite.</p>
+    <h2>For drug developers and investors</h2>
+    <p class="muted">See which forecasters have a public track record before you rely on one. Behind the board is the Failure Atlas: {{ "{:,}".format(dataset.entries) }} failed programs, each linked to its source.</p>
     <p>{% if user %}<a href="{{ url_for('search_page') }}">Open the Atlas search</a>{% else %}<a href="{{ url_for('login') }}">Sign in with an invite</a>{% endif %}</p>
   </div>
 </section>

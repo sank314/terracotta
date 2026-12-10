@@ -1,0 +1,48 @@
+{# Shared pieces of the live board. #}
+{% macro pct(p) %}{{ "%.0f"|format(p * 100) }}%{% endmacro %}
+
+{% macro kind_tag(kind) %}<span class="tag tag-{{ kind }}">{{ kind_label.get(kind, kind) }}</span>{% endmacro %}
+
+{# One trial as a card: who says what. #}
+{% macro trial_card(r, forecast) %}
+<a class="tcard" href="{{ url_for('trial_page', task_id=r.task_id) }}">
+  <div class="tcard-top">
+    <span class="due">{{ r.expected|nice_date(False) }}</span>
+    <span class="muted small">{{ r.phase }}</span>
+  </div>
+  <strong>{{ r.drug }}</strong>
+  <div class="muted small">{{ r.indication }} · {{ r.sponsor }}</div>
+  <div class="bars">
+    {% for m in forecast.models %}{% if r.predictions[m] %}
+    <div class="bar-row" title="{{ m }}: {{ pct(r.predictions[m].p_fail) }} chance of failure">
+      <span class="bar-name">{{ m }}</span>
+      <span class="bar"><i class="k-{{ forecast.kinds[m] }}" style="width: {{ "%.0f"|format(r.predictions[m].p_fail * 100) }}%"></i></span>
+      <span class="bar-val">{{ pct(r.predictions[m].p_fail) }}</span>
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+</a>
+{% endmacro %}
+
+{# The standings table. #}
+{% macro standings_table(standings, forecast) %}
+<div class="table-wrap">
+  <table class="log board">
+    <thead><tr><th>#</th><th>Entrant</th><th class="num">Live forecasts</th><th class="num">Says will fail</th><th class="num">Graded</th><th class="num">Accuracy<div class="small">on graded</div></th><th class="num">Brier score<div class="small">lower is better</div></th><th>Since</th></tr></thead>
+    <tbody>
+      {% for s in standings %}
+      <tr>
+        <td>{% if s.graded %}{{ loop.index }}{% else %}·{% endif %}</td>
+        <td><strong>{{ s.name }}</strong><div>{{ kind_tag(s.kind) }}</div></td>
+        <td class="num">{{ s.open }}</td>
+        <td class="num">{{ s.says_fail }}<div class="muted small">avg {{ pct(s.mean_p_fail) if s.mean_p_fail is not none else "—" }}</div></td>
+        <td class="num">{{ s.graded.n if s.graded else 0 }}</td>
+        <td class="num">{% if s.graded %}{{ "%.1f"|format(s.graded.accuracy * 100) }}%{% else %}—{% endif %}</td>
+        <td class="num">{% if s.graded %}{{ "%.3f"|format(s.graded.brier) }}{% else %}—{% endif %}</td>
+        <td>{{ s.first_prediction|nice_date }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}

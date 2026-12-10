@@ -3,8 +3,8 @@
 {% block content %}
 <section class="wrap prose">
   <p class="eyebrow">Method</p>
-  <h1>How Terracotta Bench works, and where it's weak</h1>
-  <p class="lede">A benchmark is only worth trusting if you can see how it was made. This page says what we do, what we haven't done yet, and what we will never do.</p>
+  <h1>How the scoreboard works, and where it's weak</h1>
+  <p class="lede">A scoreboard is only worth trusting if you can see how it was made. This page says what we do, what we haven't done yet, and what we will never do.</p>
 
   <h2>What a task is</h2>
   <p>One task is one industry-sponsored Phase 2 or 3 drug trial. The model gets the drug, sponsor, indication, phase and the trial's design as written in ClinicalTrials.gov: arms, interventions, masking, the primary outcome being measured and who could enroll. It answers one question: how likely is it that this trial failed?</p>
@@ -18,8 +18,14 @@
     <li><strong>A private set.</strong> {{ bench.public }} tasks are public. The other {{ bench.private }} are held back so they can't be trained on.</li>
   </ul>
 
-  <h2>Live forecasts</h2>
-  <p>For the newest models, the only clean test is a trial that hasn't finished. We ask each model about trials due to read out in the coming months, save every prediction with the time it was made, and never change one. When a trial ends, the registry record or a linked company announcement settles it. We publish a fingerprint of the full prediction log so anyone can check later that nothing was edited. Trials stopped for business or enrollment reasons are left ungraded.</p>
+  <h2 id="live">The live board</h2>
+  <p>For the newest models, the only clean test is a trial that hasn't finished. Entrants forecast trials due to finish in the coming months. Every forecast is saved with the time it was made and never changed. When a trial ends, the registry record or a linked company announcement settles it. Trials stopped for business or enrollment reasons are left ungraded.</p>
+  <ul>
+    <li><strong>Who is on it.</strong> AI models we run ourselves with one fixed prompt, outside entrants who send their own forecasts, a combined forecast that is the plain average of the AI entrants, and a rule that uses no AI.</li>
+    <li><strong>The rule is the bar.</strong> The phase rule gives each trial the failure rate of past trials in the same phase. On past trials it is right about two times in three, so beating a coin flip proves little. An entrant has to beat the rule.</li>
+    <li><strong>The fingerprint chain.</strong> Each time forecasts are added we publish a SHA-256 fingerprint of the whole log. The log only grows, so every earlier fingerprint must still match the first lines of the current file. Our publishing code refuses to run if one doesn't.</li>
+    <li><strong>Results that were already public.</strong> Some trials stay listed as running for years after their main result is announced. We read every entrant's reason, and when one says the result of that same trial was already public, the trial is shown but not scored. {{ forecast.known_results }} trials are set aside this way, and the list was fixed before any outcome was graded.</li>
+  </ul>
 
   <h2>How answers are graded</h2>
   <p>The grade comes from the registry record, pulled twice through two different interfaces; a case was dropped unless both pulls agreed. We report accuracy with a 95% range, and the Brier score, which rewards a model for being confident only when it is right. An answer of exactly 50%, or one we can't read, earns half credit instead of being skipped.</p>
@@ -31,13 +37,16 @@
     <li><strong>The dossier is thin.</strong> It holds the trial's design, not the preclinical data or earlier trial results a real analyst would read. Richer dossiers are the next version.</li>
     <li><strong>Almost nothing for the newest models yet.</strong> Trials take a long time to post results, so very few tasks ended after the newest models were trained. Scores for those models have to come from live forecasts: predictions logged now and graded when each trial reads out.</li>
     <li><strong>Registry results only.</strong> Trials that never post results aren't here, and p ≤ 0.05 on a primary endpoint is a blunt measure of success.</li>
+    <li><strong>Some live questions are too easy.</strong> A few live trials measure safety or drug levels, which rarely "fail", and several test a drug class that almost always beats placebo. They add little, and a stricter filter is planned.</li>
+    <li><strong>We may miss an already-public result.</strong> We catch them from the entrants' own reasons. A model that knew a result and didn't say so would slip through.</li>
+    <li><strong>The rule is slightly flattered on past trials.</strong> Its rates are worked out from the same set of trials it is scored on, leaving each trial out of its own rate.</li>
     <li><strong>Yes or no, not why.</strong> Grading whether a model can explain why a program failed needs expert rubrics, which don't exist yet.</li>
   </ul>
 
   <h2 id="neutrality">Neutrality policy</h2>
   <ol>
     <li>Paying us never changes a public score. Paid private evaluations and the public leaderboard are kept separate.</li>
-    <li>Every model on the public board is run with the same prompt and the same scoring code.</li>
+    <li>Every model we run is given the same prompt, and every entrant is graded by the same scoring code.</li>
     <li>No one sees the private tasks' answers before a run, including the companies we score.</li>
     <li>We publish the method, the public tasks and every known weakness on this page, and we date every change.</li>
     <li>We don't bet or trade on trial outcomes, and we don't sell trading signals.</li>

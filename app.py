@@ -2,8 +2,11 @@
 Terracotta web app.
 
 Routes
-  /              home page (public)
-  /bench         benchmark leaderboard and the public tasks (public)
+  /              home page: live standings and the next trials due (public)
+  /bench         the full scoreboard: live forecasts, past trials, public tasks (public)
+  /trial/<id>    one live trial and what each entrant forecast (public)
+  /enter         how an outside team enters the live board (public)
+  /open-trials.json   the open trials an entrant forecasts (public)
   /method        how tasks are built and scored, limits, neutrality policy (public)
   /app           search (invite-only)
   /app/report.pdf?q=...   PDF report for a search
@@ -19,6 +22,7 @@ Run locally:  TERRACOTTA_DEV=1 python app.py
 import csv
 import importlib.util
 import io
+import json
 import os
 import secrets
 from datetime import date
@@ -30,6 +34,7 @@ except ImportError:
     pass
 
 from flask import (
+    abort,
     Flask, Response, jsonify, redirect, render_template, request, session, url_for,
 )
 
@@ -120,20 +125,46 @@ def create_app():
         }
 
     # ── public ──────────────────────────────────────────────────────────────
+    app.jinja_env.filters["nice_date"] = bench.nice_date
+    app.jinja_env.filters["month_label"] = bench.month_label
+    app.jinja_env.globals["kind_label"] = bench.KIND_LABEL
+
     @app.route("/")
     def home():
-        examples = ["Alzheimer's", "BACE1", "sepsis", "transgenic mouse", "obesity"]
-        return render_template("home.html", examples=examples)
+        models, baselines = bench.leaderboard()
+        f = bench.FORECAST
+        return render_template("home.html", forecast=f, standings=bench.standings(), facts=bench.live_facts(),
+                               next_up=bench.pick(f.get("next_up", [])[:6]),
+                               disagree=bench.pick(f.get("disagree", [])[:3]),
+                               models=models, baselines=baselines, results=bench.RESULTS)
 
     @app.route("/bench")
     def bench_page():
         models, baselines = bench.leaderboard()
-        return render_template("bench.html", models=models, baselines=baselines,
-                               results=bench.RESULTS, tasks=bench.PUBLIC_TASKS, forecast=bench.FORECAST)
+        return render_template("bench.html", models=models, baselines=baselines, standings=bench.standings(),
+                               results=bench.RESULTS, tasks=bench.PUBLIC_TASKS, forecast=bench.FORECAST,
+                               facts=bench.live_facts())
+
+    @app.route("/trial/<task_id>")
+    def trial_page(task_id):
+        row = bench.ROWS.get(task_id)
+        if not row:
+            abort(404)
+        return render_template("trial.html", r=row, dossier=bench.DOSSIERS.get(task_id), forecast=bench.FORECAST)
+
+    @app.route("/enter")
+    def enter_page():
+        return render_template("enter.html", forecast=bench.FORECAST, facts=bench.live_facts(),
+                               n_open=len(bench.OPEN_TRIALS.get("trials", [])))
+
+    @app.route("/open-trials.json")
+    def open_trials_file():
+        return Response(json.dumps(bench.OPEN_TRIALS, ensure_ascii=False), mimetype="application/json", headers={
+            "Content-Disposition": 'attachment; filename="terracotta-open-trials.json"'})
 
     @app.route("/method")
     def method_page():
-        return render_template("method.html", results=bench.RESULTS)
+        return render_template("method.html", results=bench.RESULTS, forecast=bench.FORECAST)
 
     @app.route("/health")
     def health():

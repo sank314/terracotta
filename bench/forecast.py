@@ -9,13 +9,17 @@ ends, the prediction is graded against what happened.
     python3 bench/forecast.py predict --limit 5  trial run: ask each model about 5 trials, save nothing
     python3 bench/forecast.py predict            ask every model about every open trial it hasn't answered
     python3 bench/forecast.py resolve            re-check the registry and grade what has ended
-    python3 bench/forecast.py publish            rebuild the file the site shows
+    python3 bench/forecast.py rule               log the no-AI phase rule's forecast for every open trial (free)
+    python3 bench/forecast.py add-entry FILE.csv --id team-x --name "Team X"   log an outside entrant's forecasts
+    python3 bench/forecast.py publish            rebuild the files the site shows
 
 Files (all in bench/forecast/ unless noted):
   tasks.jsonl        the open trials and their design-only dossiers
   predictions.jsonl  append-only log of every prediction; never edit by hand
   outcomes.jsonl     how each trial ended, from the registry or outcomes_manual.csv
   outcomes_manual.csv  outcomes you enter yourself from a press release, with the link
+  known_results.csv  trials left out of the score because their result was public before the forecast
+  locks.jsonl        every fingerprint of the log, oldest first; each must still match the start of the log
   ../../data/bench/forecast.json  what the site shows
 """
 
@@ -44,7 +48,12 @@ TASKS = os.path.join(DIR, "tasks.jsonl")
 PREDICTIONS = os.path.join(DIR, "predictions.jsonl")
 OUTCOMES = os.path.join(DIR, "outcomes.jsonl")
 MANUAL = os.path.join(DIR, "outcomes_manual.csv")
+KNOWN = os.path.join(DIR, "known_results.csv")
+LOCKS = os.path.join(DIR, "locks.jsonl")
 SITE = os.path.join(ROOT, "data", "bench", "forecast.json")
+OPEN_SITE = os.path.join(ROOT, "data", "bench", "open_trials.json")
+RULE_ID, RULE_NAME = "phase-rule", "Phase rule (no AI)"
+COMBINED = "Combined AI forecast"
 
 API = "https://clinicaltrials.gov/api/v2/studies"
 FIELDS = ",".join([
@@ -216,7 +225,8 @@ def cmd_predict(args):
                 unreadable += 1
                 continue
             rec = {"task_id": t["task_id"], "model": m["model"], "model_name": m["name"],
-                   "training_cutoff": m.get("training_cutoff", ""), "p_fail": p, "answer_text": text[:600],
+                   "kind": "ai", "training_cutoff": m.get("training_cutoff", ""), "p_fail": p,
+                   "answer_text": text[:600],
                    "asked_at": now(), "expected_primary_completion": t["expected_primary_completion"],
                    "prompt_version": PROMPT_VERSION}
             if args.limit:
@@ -229,6 +239,93 @@ def cmd_predict(args):
               f"{len(todo)} asked{' (trial run: nothing saved)' if args.limit else ''}")
     if not args.limit:
         cmd_publish(args)
+
+
+# ── entrants that are not models we call ─────────────────────────────────────
+def append_predictions(records):
+    with open(PREDICTIONS, "a", encoding="utf-8") as f:  # append-only
+        for r in records:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def open_tasks(today=None):
+    """Trials a forecast still counts for: no outcome yet and the end date still ahead."""
+    today = today or dt.date.today().isoformat()
+    ended = {o["task_id"] for o in read_jsonl(OUTCOMES)}
+    return [t for t in read_jsonl(TASKS) if t["task_id"] not in ended and t["expected_primary_completion"] > today]
+
+
+def cmd_rule(args):
+    """
+    The bar every entrant has to clear: give each open trial the failure rate of past
+    trials in the same phase. The rates come only from the past-trials set, whose
+    outcomes were all public before today, so the rule knows nothing about the future.
+    """
+    past = run.load_tasks()
+    overall = sum(t["answer"] == "failed" for t in past) / len(past)
+    by_phase = {}
+    for t in past:
+        a = by_phase.setdefault(t["phase"], [0, 0])
+        a[0] += t["answer"] == "failed"
+        a[1] += 1
+    done = {p["task_id"] for p in read_jsonl(PREDICTIONS) if p["model"] == RULE_ID}
+    recs = []
+    for t in open_tasks():
+        if t["task_id"] in done:
+            continue
+        f, n = by_phase.get(t["phase"], [0, 0])
+        p = (f + 5 * overall) / (n + 5)  # 5 pretend trials at the overall rate steady the small groups
+        recs.append({"task_id": t["task_id"], "model": RULE_ID, "model_name": RULE_NAME, "kind": "rule",
+                     "training_cutoff": "", "p_fail": round(p, 4),
+                     "answer_text": f"{f} of the {n} past {t['phase']} trials in the Terracotta set failed.",
+                     "asked_at": now(), "expected_primary_completion": t["expected_primary_completion"],
+                     "prompt_version": "rule1"})
+    append_predictions(recs)
+    print(f"{RULE_NAME}: {len(recs)} forecasts logged")
+    cmd_publish(args)
+
+
+def cmd_add_entry(args):
+    """
+    Log an outside entrant's forecasts. The file is a CSV with the columns
+    task_id and p_fail (0 to 1), and optionally reason. Nothing is logged
+    unless every row is valid, and a forecast is accepted only while its
+    trial is still open and only once per entrant and trial.
+    """
+    if not args.id.replace("-", "").isalnum() or args.id in (RULE_ID,):
+        raise SystemExit("--id must be letters, digits and dashes, and not a reserved name")
+    is_open = {t["task_id"]: t for t in open_tasks()}
+    preds = read_jsonl(PREDICTIONS)
+    taken = {p["model_name"]: p["model"] for p in preds}
+    if taken.get(args.name, args.id) != args.id:
+        raise SystemExit(f"the name {args.name!r} is already used by another entrant")
+    done = {p["task_id"] for p in preds if p["model"] == args.id}
+    recs, problems, stamp = [], [], now()
+    for i, r in enumerate(csv.DictReader(open(args.file, newline="", encoding="utf-8-sig")), 2):
+        tid = (r.get("task_id") or "").strip()
+        try:
+            p = float(r.get("p_fail", ""))
+        except ValueError:
+            p = -1
+        if tid not in is_open:
+            problems.append(f"line {i}: {tid or '(blank)'} is not an open trial")
+        elif tid in done or any(x["task_id"] == tid for x in recs):
+            problems.append(f"line {i}: {tid} already has a forecast from this entrant")
+        elif not 0 <= p <= 1:
+            problems.append(f"line {i}: p_fail must be a number from 0 to 1")
+        else:
+            recs.append({"task_id": tid, "model": args.id, "model_name": args.name, "kind": args.kind,
+                         "training_cutoff": "", "p_fail": p, "answer_text": (r.get("reason") or "")[:600],
+                         "method": args.method[:300], "asked_at": stamp,
+                         "expected_primary_completion": is_open[tid]["expected_primary_completion"],
+                         "prompt_version": "entry1"})
+    if problems:
+        raise SystemExit("nothing was logged:\n  " + "\n  ".join(problems[:20]))
+    if not recs:
+        raise SystemExit("nothing was logged: the file has no forecasts")
+    append_predictions(recs)
+    print(f"{args.name}: {len(recs)} forecasts logged at {stamp}")
+    cmd_publish(args)
 
 
 # ── resolve ──────────────────────────────────────────────────────────────────
@@ -287,49 +384,143 @@ def cmd_resolve(args):
 
 
 # ── publish ──────────────────────────────────────────────────────────────────
+def reason_of(text):
+    """The one-sentence reason out of a saved answer, whatever shape the answer came in."""
+    import re
+    m = re.search(r'"reason"\s*:\s*"(.*)', text or "", re.S)
+    r = m.group(1) if m else (text or "")
+    r = re.split(r'"\s*\}', r)[0]
+    return r.replace('\\"', '"').replace("\\n", " ").strip()[:420]
+
+
+def check_locks():
+    """
+    Every fingerprint ever published must still match the start of the log, which
+    proves no earlier line was changed or removed. A new fingerprint is added
+    whenever the log has grown. Returns the list, oldest first.
+    """
+    if not os.path.exists(PREDICTIONS):
+        return []
+    lines = open(PREDICTIONS, "rb").read().splitlines(keepends=True)
+    locks = read_jsonl(LOCKS)
+    for k in locks:
+        got = hashlib.sha256(b"".join(lines[: k["lines"]])).hexdigest()
+        if got != k["sha256"]:
+            raise SystemExit(f"STOP: predictions.jsonl no longer matches the fingerprint published on {k['date']} "
+                             f"(first {k['lines']} lines). An earlier prediction was changed. Restore the file from git.")
+    if lines and (not locks or locks[-1]["lines"] < len(lines)):
+        k = {"date": dt.date.today().isoformat(), "lines": len(lines),
+             "sha256": hashlib.sha256(b"".join(lines)).hexdigest()}
+        with open(LOCKS, "a", encoding="utf-8") as f:
+            f.write(json.dumps(k) + "\n")
+        locks.append(k)
+    return locks
+
+
+def known_results():
+    if not os.path.exists(KNOWN):
+        return {}
+    return {r["task_id"]: r for r in csv.DictReader(open(KNOWN, newline="", encoding="utf-8"))}
+
+
 def cmd_publish(args):
     tasks = {t["task_id"]: t for t in read_jsonl(TASKS)}
     preds = read_jsonl(PREDICTIONS)
     outcomes = {o["task_id"]: o for o in read_jsonl(OUTCOMES)}
-    digest = hashlib.sha256(open(PREDICTIONS, "rb").read()).hexdigest() if os.path.exists(PREDICTIONS) else ""
-    names = sorted({p["model_name"] for p in preds})
+    known = known_results()
+    locks = check_locks()
+    today = dt.date.today().isoformat()
+
+    kinds, order = {}, []
     by_task = {}
     for p in preds:
+        name = p["model_name"]
+        if name not in kinds:
+            kinds[name] = p.get("kind", "ai")
+            order.append(name)
         # A prediction only counts if it was made before the trial's outcome was known.
         o = outcomes.get(p["task_id"])
         if o and o.get("outcome_date") and p["asked_at"][:10] >= o["outcome_date"]:
             continue
-        by_task.setdefault(p["task_id"], {})[p["model_name"]] = {"p_fail": p["p_fail"], "asked_at": p["asked_at"]}
+        by_task.setdefault(p["task_id"], {})[name] = {
+            "p_fail": p["p_fail"], "asked_at": p["asked_at"], "reason": reason_of(p.get("answer_text", ""))}
 
-    scores = []
-    for name in names:
-        pairs = [(by_task[tid][name]["p_fail"], 1 if o["outcome"] == "failed" else 0)
-                 for tid, o in outcomes.items()
-                 if o["outcome"] in ("failed", "succeeded") and name in by_task.get(tid, {})]
-        s = run.score(pairs)
-        open_n = sum(1 for tid, ps in by_task.items() if name in ps and tid not in outcomes)
-        first = min((p["asked_at"] for p in preds if p["model_name"] == name), default="")
-        scores.append({"name": name, "open": open_n, "graded": s, "first_prediction": first[:10]})
+    # The combined forecast is the plain average of the AI entrants on a trial. It is worked
+    # out from locked predictions, so it is fixed the moment they are.
+    ai = [n for n in order if kinds[n] == "ai"]
+    if len(ai) >= 2:
+        for tid, ps in by_task.items():
+            got = [ps[n] for n in ai if n in ps]
+            if len(got) >= 2:
+                ps[COMBINED] = {"p_fail": round(sum(g["p_fail"] for g in got) / len(got), 4),
+                                "asked_at": max(g["asked_at"] for g in got),
+                                "reason": f"Average of {len(got)} AI entrants."}
+        kinds[COMBINED] = "combined"
+        order.append(COMBINED)
+
+    scored = lambda tid: tid not in known  # noqa: E731
+    entrants = []
+    for name in order:
+        mine = {tid: ps[name] for tid, ps in by_task.items() if name in ps and scored(tid)}
+        pairs = [(mine[tid]["p_fail"], 1 if o["outcome"] == "failed" else 0)
+                 for tid, o in outcomes.items() if o["outcome"] in ("failed", "succeeded") and tid in mine]
+        still = [v["p_fail"] for tid, v in mine.items() if tid not in outcomes]
+        entrants.append({"name": name, "kind": kinds[name], "open": len(still), "graded": run.score(pairs),
+                         "says_fail": sum(1 for v in still if v > 0.5),
+                         "mean_p_fail": round(sum(still) / len(still), 4) if still else None,
+                         "first_prediction": min((v["asked_at"] for ps in by_task.values()
+                                                  for n, v in ps.items() if n == name), default="")[:10]})
 
     rows = []
     for tid, t in tasks.items():
         if tid not in by_task and tid not in outcomes:
             continue
         o = outcomes.get(tid)
-        rows.append({"task_id": tid, "drug": t["drug"], "sponsor": t["sponsor"], "indication": t["indication"],
-                     "phase": t["phase"], "expected": t["expected_primary_completion"], "source_url": t["source_url"],
-                     "predictions": by_task.get(tid, {}),
-                     "outcome": o["outcome"] if o else "", "outcome_detail": o["detail"] if o else ""})
+        ps = by_task.get(tid, {})
+        vals = [ps[n]["p_fail"] for n in ai if n in ps]
+        rows.append({"task_id": tid, "nct_id": t["nct_id"], "drug": t["drug"], "sponsor": t["sponsor"],
+                     "indication": t["indication"], "phase": t["phase"], "expected": t["expected_primary_completion"],
+                     "source_url": t["source_url"], "predictions": ps,
+                     "spread": round(max(vals) - min(vals), 4) if len(vals) >= 2 else None,
+                     "known": bool(tid in known),
+                     "known_note": (f"{known[tid]['entrant_quoted']} said: {known[tid]['entrant_reason']}"
+                                    if tid in known else ""),
+                     "outcome": o["outcome"] if o else "", "outcome_detail": o["detail"] if o else "",
+                     "outcome_url": o.get("source_url", "") if o else ""})
     rows.sort(key=lambda r: (bool(r["outcome"]), r["expected"]))
-    out = {"generated": dt.date.today().isoformat(), "open_tasks": len(tasks) - len(outcomes),
-           "predictions": sum(len(v) for v in by_task.values()),
-           "resolved": sum(1 for o in outcomes.values() if o["outcome"] in ("failed", "succeeded")),
-           "sha256": digest, "models": names, "scores": scores, "rows": rows}
+    live = [r for r in rows if not r["outcome"] and not r["known"]]
+    by_month = {}
+    for r in live:
+        by_month[r["expected"][:7]] = by_month.get(r["expected"][:7], 0) + 1
+
+    out = {"generated": today,
+           "open_tasks": len(live),
+           "known_results": sum(1 for r in rows if r["known"]),
+           "predictions": len(preds),
+           "resolved": sum(1 for tid, o in outcomes.items() if o["outcome"] in ("failed", "succeeded") and scored(tid)),
+           "sha256": locks[-1]["sha256"] if locks else "", "locks": locks,
+           "models": order, "kinds": kinds, "scores": entrants,
+           "next_up": [r["task_id"] for r in live if r["expected"] >= today][:8],
+           "disagree": [r["task_id"] for r in sorted((r for r in live if r["spread"] is not None),
+                                                    key=lambda r: -r["spread"])[:8]],
+           "by_month": sorted(by_month.items()),
+           "rows": rows}
     os.makedirs(os.path.dirname(SITE), exist_ok=True)
     json.dump(out, open(SITE, "w"), indent=1, ensure_ascii=False)
-    print(f"site file written: {out['predictions']} predictions on {len(rows)} trials, {out['resolved']} graded")
-    if digest:
-        print("fingerprint of predictions.jsonl (post this somewhere public and dated):", digest)
+
+    # What an outside entrant needs to forecast the same trials: the design-only dossiers.
+    pack = [{k: t[k] for k in ("task_id", "nct_id", "drug", "sponsor", "indication", "phase",
+                               "expected_primary_completion", "source_url", "dossier")}
+            for t in open_tasks(today) if t["task_id"] not in known]
+    json.dump({"generated": today, "question": "Probability from 0 to 1 that the trial FAILS: its primary endpoint "
+               "is not met, or it is stopped early for futility, safety or benefit-risk.", "trials": pack},
+              open(OPEN_SITE, "w"), ensure_ascii=False, separators=(",", ":"))
+
+    print(f"site files written: {len(preds)} predictions from {len(order)} entrants on {len(rows)} trials; "
+          f"{out['known_results']} left out as already known; {out['resolved']} graded")
+    if locks:
+        print(f"fingerprint of predictions.jsonl ({locks[-1]['lines']} lines; post this somewhere public and dated):",
+              locks[-1]["sha256"])
 
 
 def main():
@@ -341,9 +532,18 @@ def main():
     p.add_argument("--limit", type=int, default=0, help="trial run on N trials per model; saves nothing")
     p.add_argument("--phase3", action="store_true", help="only Phase 3 and Phase 2/3 trials")
     sub.add_parser("resolve")
+    sub.add_parser("rule")
+    e = sub.add_parser("add-entry")
+    e.add_argument("file", help="CSV with the columns task_id and p_fail, and optionally reason")
+    e.add_argument("--id", required=True, help="short permanent id, for example team-x")
+    e.add_argument("--name", required=True, help="the name shown on the board")
+    e.add_argument("--kind", choices=["ai", "team", "rule"], default="team",
+                   help="ai: a model or AI system; team: human forecasters; rule: a fixed formula")
+    e.add_argument("--method", default="", help="one line on how the forecasts were made")
     sub.add_parser("publish")
     args = ap.parse_args()
-    {"fetch": cmd_fetch, "predict": cmd_predict, "resolve": cmd_resolve, "publish": cmd_publish}[args.cmd](args)
+    {"fetch": cmd_fetch, "predict": cmd_predict, "resolve": cmd_resolve, "publish": cmd_publish,
+     "rule": cmd_rule, "add-entry": cmd_add_entry}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Benchmark · Terracotta{% endblock %}
+{% block title %}Scoreboard · Terracotta{% endblock %}
+{% from "_board.html" import standings_table, pct %}
 {% macro row(r, rank) %}
 <tr>
   <td>{{ rank }}</td>
@@ -13,20 +14,63 @@
 {% block content %}
 <section class="hero hero-small">
   <div class="wrap">
-    <p class="eyebrow">Terracotta Bench</p>
-    <h1>Which AI can call a drug trial before it reads out?</h1>
-    <p class="lede">Every task is a real Phase 2 or 3 trial. The model sees the design and says how likely the trial is to fail. The grade is the result in the public registry.</p>
+    <p class="eyebrow"><span class="live-dot"></span>Terracotta scoreboard</p>
+    <h1>Who can call a drug trial before it reads out?</h1>
+    <p class="lede">Every forecast here was locked before the trial's result existed. The grade is what the public record says happened.</p>
   </div>
 </section>
 
-<section class="wrap">
-  <div class="results-head"><h2>Past trials</h2><span class="muted small">Updated {{ results.generated or "—" }} · {{ results.tasks }} tasks · {{ "%.0f"|format((results.share_failed or 0) * 100) }}% of them failed</span></div>
+<section class="wrap" id="live">
+  <div class="results-head"><h2>Live board</h2><span class="muted small">{{ forecast.open_tasks or 0 }} trials in play · {{ forecast.predictions or 0 }} forecasts logged · {{ forecast.resolved or 0 }} graded · updated {{ forecast.generated|nice_date }}</span></div>
+  {% if not forecast.predictions %}
+  <div class="notice"><strong>No forecasts logged yet.</strong></div>
+  {% else %}
+  {{ standings_table(standings, forecast) }}
+  <p class="analysis-note">{% if not forecast.resolved %}Nothing is graded yet, so there is no ranking; the first trials are due to finish {{ facts.next_date|nice_date(False) }}. {% endif %}Entrants are ranked by Brier score once they have graded forecasts. The combined forecast is the plain average of the AI entrants. <a href="{{ url_for('enter_page') }}">Enter the board</a>.</p>
+
+  <div class="months" aria-label="Trials due to finish, by month">
+    {% set peak = forecast.by_month|map(attribute=1)|max %}
+    {% for m, n in forecast.by_month %}<div class="month"><span class="month-n">{{ n }}</span><span class="month-bar"><i style="height: {{ (n / peak * 100)|round|int }}%"></i></span><span class="month-l">{{ m|month_label }}</span></div>{% endfor %}
+  </div>
+  <p class="analysis-note">Trials due to finish each month. A result usually becomes public weeks to months after a trial finishes, so grades arrive later than these dates.</p>
+
+  <details class="card task" open>
+    <summary><span class="task-main"><strong>Every live trial</strong><span class="card-sub">Chance of failure each entrant locked in, soonest first. Click a trial for the reasons.</span></span><span class="badge badge-cat">{{ forecast.rows|length }}</span></summary>
+    <div class="table-wrap flat">
+      <table class="log board">
+        <thead><tr><th>Drug and indication</th><th>Phase</th><th>Due</th>{% for m in forecast.models %}<th class="num">{{ m }}</th>{% endfor %}<th>Status</th></tr></thead>
+        <tbody>
+          {% for r in forecast.rows %}
+          <tr{% if r.known %} class="dim"{% endif %}><td><a href="{{ url_for('trial_page', task_id=r.task_id) }}">{{ r.drug }}</a><div class="muted small">{{ r.indication }} · {{ r.sponsor }}</div></td><td>{{ r.phase }}</td><td class="nowrap">{{ r.expected|nice_date }}</td>
+            {% for m in forecast.models %}<td class="num">{% if r.predictions[m] %}{{ pct(r.predictions[m].p_fail) }}{% else %}—{% endif %}</td>{% endfor %}
+            <td>{% if r.known %}<span class="muted small">Result already public, not scored</span>{% elif r.outcome == "failed" %}<span class="badge badge-warn">Failed</span>{% elif r.outcome == "succeeded" %}<span class="badge badge-ok">Succeeded</span>{% elif r.outcome == "void" %}<span class="muted small">Stopped for other reasons</span>{% else %}<span class="muted small">Running</span>{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <h3 class="sub">Proof that no forecast was changed</h3>
+  <p class="muted">Each time forecasts are added, we publish a fingerprint (SHA-256) of the whole log. The log only ever grows, so every earlier fingerprint still matches the first lines of today's file. Anyone holding a dated copy of a fingerprint can check it.</p>
+  <div class="table-wrap">
+    <table class="log board">
+      <thead><tr><th>Date</th><th class="num">Forecasts in the log</th><th>Fingerprint</th></tr></thead>
+      <tbody>{% for k in forecast.locks %}<tr><td>{{ k.date|nice_date }}</td><td class="num">{{ k.lines }}</td><td><code>{{ k.sha256 }}</code></td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <p class="analysis-note">{{ forecast.known_results }} trials are shown but not scored, because an entrant's own reason said the result was already public when it forecast. Trials stopped for business or enrollment reasons are not graded either.</p>
+  {% endif %}
+</section>
+
+<section class="wrap" id="past">
+  <div class="results-head"><h2>Past trials: the qualifying round</h2><span class="muted small">Updated {{ results.generated or "—" }} · {{ results.tasks }} tasks · {{ "%.0f"|format((results.share_failed or 0) * 100) }}% of them failed</span></div>
   {% if not models %}
   <div class="notice">
-    <strong>No AI model is scored on past trials yet.</strong> A model only counts on trials that were still running when it was trained, and for today's newest models there are none in this set. Their scores will come from the <a href="#forecasts">live forecast record</a> below.
+    <strong>No AI model is scored on past trials yet.</strong> A model only counts on trials that were still running when it was trained, and for today's newest models there are none in this set. Their scores come from the <a href="#live">live board</a> above.
     The rows here are baselines that use no knowledge at all. A model has to beat them to show it knows anything.
   </div>
   {% endif %}
+  <p class="muted">Finished trials, with the result hidden. A model is scored only on trials that were still running when it was trained, so older models can be tested here and the newest ones cannot.</p>
   <div class="table-wrap">
     <table class="log board">
       <thead><tr><th>#</th><th>Model</th><th class="num">Accuracy<div class="small">95% range</div></th><th class="num">Brier score<div class="small">lower is better</div></th><th class="num">Tasks scored</th><th>Training cutoff</th></tr></thead>
@@ -38,43 +82,6 @@
     </table>
   </div>
   <p class="analysis-note">Accuracy counts a call as right when the model put the true outcome above 50%; exactly 50% earns half credit. The Brier score also rewards being confident only when right: 0 is perfect, and 0.25 is what you get by saying 50% every time. A model is scored only on trials that were still running at its training cutoff. <a href="{{ url_for('method_page') }}">Full method and limits</a>.</p>
-</section>
-
-<section class="wrap" id="forecasts">
-  <div class="results-head"><h2>Live forecast record</h2><span class="muted small">{{ forecast.open_tasks or 0 }} trials still running · {{ forecast.predictions or 0 }} predictions logged · {{ forecast.resolved or 0 }} graded</span></div>
-  <p class="muted">These trials have not read out. Each model's prediction is saved with the time it was made and never changed, then graded when the trial ends. A model can't have memorized a result that doesn't exist yet.</p>
-  {% if not forecast.predictions %}
-  <div class="notice"><strong>No forecasts logged yet.</strong> {{ forecast.open_tasks or 0 }} trials due to finish in the coming months are queued; the first predictions are next.</div>
-  {% else %}
-  <div class="table-wrap">
-    <table class="log board">
-      <thead><tr><th>Model</th><th class="num">Open forecasts</th><th class="num">Graded so far</th><th class="num">Accuracy on graded</th><th class="num">Brier score</th><th>First forecast</th></tr></thead>
-      <tbody>
-        {% for s in forecast.scores %}
-        <tr><td><strong>{{ s.name }}</strong></td><td class="num">{{ s.open }}</td><td class="num">{{ s.graded.n if s.graded else 0 }}</td>
-          <td class="num">{% if s.graded %}{{ "%.1f"|format(s.graded.accuracy * 100) }}%{% else %}—{% endif %}</td>
-          <td class="num">{% if s.graded %}{{ "%.3f"|format(s.graded.brier) }}{% else %}—{% endif %}</td><td>{{ s.first_prediction }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  <details class="card task">
-    <summary><span class="task-main"><strong>Every forecast, trial by trial</strong><span class="card-sub">Chance of failure each model gave, soonest readout first</span></span><span class="badge badge-cat">{{ forecast.rows|length }}</span></summary>
-    <div class="table-wrap flat">
-      <table class="log board">
-        <thead><tr><th>Drug and indication</th><th>Sponsor</th><th>Phase</th><th>Readout expected</th>{% for m in forecast.models %}<th class="num">{{ m }}</th>{% endfor %}<th>Outcome</th></tr></thead>
-        <tbody>
-          {% for r in forecast.rows %}
-          <tr><td><a href="{{ r.source_url }}" target="_blank" rel="noopener noreferrer">{{ r.drug }}</a><div class="muted small">{{ r.indication }}</div></td><td>{{ r.sponsor }}</td><td>{{ r.phase }}</td><td>{{ r.expected }}</td>
-            {% for m in forecast.models %}<td class="num">{% if r.predictions[m] %}{{ "%.0f"|format(r.predictions[m].p_fail * 100) }}%{% else %}—{% endif %}</td>{% endfor %}
-            <td>{% if r.outcome == "failed" %}<span class="badge badge-warn">Failed</span>{% elif r.outcome == "succeeded" %}<span class="badge badge-ok">Succeeded</span>{% elif r.outcome == "void" %}<span class="muted small">Stopped for other reasons</span>{% else %}<span class="muted small">Running</span>{% endif %}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </details>
-  <p class="analysis-note">Fingerprint of the full prediction log on {{ forecast.generated }} (SHA-256): <code>{{ forecast.sha256 }}</code>. Anyone holding a dated copy of this fingerprint can check later that no prediction was changed. Trials stopped for business or enrollment reasons are not graded.</p>
-  {% endif %}
 </section>
 
 <section class="wrap">

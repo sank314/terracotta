@@ -38,3 +38,22 @@ Every raw answer is saved in `bench/results/raw/` (not committed), so a run can 
 5. Every week or two: `python3 bench/forecast.py fetch` adds newly eligible trials, and `python3 bench/forecast.py resolve` grades the ones that ended. Then `predict`, commit and push again.
 
 Never edit `predictions.jsonl` by hand. To grade a trial from a press release before the registry updates, add a row to `bench/forecast/outcomes_manual.csv` with the columns `task_id,outcome,date,source_url,note`, then run `resolve`.
+
+## The live board (December 2026 redesign)
+
+The forecast record is now an open board with several kinds of entrant.
+
+| Command | What it does | Cost |
+|---|---|---|
+| `python3 bench/forecast.py rule` | Logs the no-AI phase rule's forecast for every open trial. It is the bar every entrant has to beat. | Free |
+| `python3 bench/forecast.py add-entry FILE.csv --id team-x --name "Team X" --kind team --method "..."` | Logs an outside entrant's forecasts. The CSV has `task_id` and `p_fail`, and optionally `reason`. Nothing is logged unless every row is valid. | Free |
+| `python3 bench/forecast.py resolve` | Checks the registry and grades trials that have ended. | Free |
+| `python3 bench/forecast.py publish` | Rebuilds `data/bench/forecast.json` and `data/bench/open_trials.json`. | Free |
+
+Rules the code enforces:
+
+- **The log only grows.** `bench/forecast/locks.jsonl` holds every fingerprint ever published. `publish` stops with an error if any earlier fingerprint no longer matches the start of `predictions.jsonl`. If that happens, restore the file from git; never edit it by hand.
+- **Already-public results are not scored.** `bench/forecast/known_results.csv` lists trials whose result was public before the forecast, each with the entrant's own words as the evidence. They are shown on the site and left out of every score. Add to this list only before a trial is graded.
+- **The combined forecast** is the plain average of the AI entrants on a trial. It is worked out at publish time from locked forecasts.
+
+Always `git pull` before running any of these, and commit `bench/forecast/` and `data/bench/` together afterward.
