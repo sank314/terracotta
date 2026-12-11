@@ -13,6 +13,7 @@ So the model is shown nothing a person could not have looked up at that time.
     python3 bench/experiments/reference_cases.py            ask what is missing (stops by itself on a rate limit)
     python3 bench/experiments/reference_cases.py --show     scores so far, no model calls
     python3 bench/experiments/reference_cases.py --seconds 150   stop after about 150 seconds
+    python3 bench/experiments/reference_cases.py --deep     the second version: deep cases, matched failures and successes
 
 Answers are cached in bench/results/raw under their own prompt version, so a rerun continues.
 """
@@ -93,6 +94,84 @@ def prompt(t, refs):
     return base.replace(marker, "\n".join(lines) + "\n\n" + marker, 1)
 
 
+# ── deep cases (data/atlas_deep.jsonl) ───────────────────────────────────────
+DEEP = os.path.join(run.ROOT, "data", "atlas_deep.jsonl")
+DEEP_VERSION = "v2+deep1"
+ORGANS = set("prostate breast lung colorectal colon rectal gastric stomach pancreatic pancreas liver hepatocellular "
+             "kidney renal bladder urothelial ovarian cervical endometrial uterine melanoma skin glioblastoma glioma brain "
+             "head neck esophageal thyroid myeloma lymphoma leukemia sarcoma mesothelioma biliary".split())
+
+
+def related(a, b):
+    both = a & b
+    if not both:
+        return 0.0
+    oa, ob = a & ORGANS, b & ORGANS
+    if oa and ob and not (oa & ob):
+        return 0.0
+    if (oa or ob) and not (oa & ob) and both <= {"cancer", "carcinoma", "metastatic", "tumor", "tumors", "neoplasms", "cell"}:
+        return 0.0
+    return len(both) / len(a | b)
+
+
+def deep_pool():
+    path = DEEP if os.path.exists(DEEP) else os.path.join(run.RAW_DIR, "_atlas_deep.jsonl")  # a copy placed beside the cache
+    pool = [json.loads(line) for line in open(path, encoding="utf-8")]
+    for c in pool:
+        c["iw"], c["dw"] = words(c["indication"]), words(c["drug"])
+    return pool
+
+
+def deep_references(t, pool, per_side=3):
+    """The most similar earlier failures and the most similar earlier successes, the same number of each where we have them."""
+    nct = t["task_id"].split("-", 1)[1]
+    iw, dw = words(t["indication"]), words(t["drug"])
+    sides = {"failed": [], "succeeded": []}
+    for c in pool:
+        if c["nct_id"] == nct or (c["dw"] & dw) or not c["public_by"] or not c["public_by"] < t["dossier_cutoff"]:
+            continue
+        sim = related(iw, c["iw"])
+        if sim < 0.3:
+            continue
+        sides[c["outcome"]].append((sim + (0.15 if c["phase"] == t["phase"] else 0), c["public_by"], c["case_id"], c))
+    out = []
+    for side in sides.values():
+        side.sort(key=lambda x: (-x[0], x[1], x[2]))
+        out += [c for *_, c in side[:per_side]]
+    return out
+
+
+def deep_line(c):
+    d = c.get("design") or {}
+    bits = [c["phase"] or "phase not recorded"]
+    if c.get("target"):
+        bits.append("target " + c["target"])
+    if d.get("comparator"):
+        bits.append("versus " + d["comparator"])
+    if d.get("enrollment"):
+        bits.append(f"{d['enrollment']} participants")
+    if d.get("endpoint_kind") and d["endpoint_kind"] != "other":
+        bits.append("endpoint: " + d["endpoint_kind"])
+    if c["outcome"] == "failed":
+        k = c.get("kind_of_failure") or {"label": c.get("failure_type", ""), "basis": c.get("stated_reason", "")}
+        result = f"FAILED. {k['label']}. {k['basis'][:230]}"
+    else:
+        result = f"SUCCEEDED. {c.get('primary_result', '')[:230]}"
+    return f"- {c['drug']} in {c['indication']} ({'; '.join(bits)}): {result} Public by {c['public_by'][:7]}."
+
+
+def deep_prompt(t, refs):
+    base = run.build_prompt(t)
+    if not refs:
+        return base
+    lines = ["Reference cases: earlier trials of OTHER drugs in related conditions, with outcomes that were already public. "
+             "They were picked as the most similar failures and the most similar successes, so the mix below is not a base "
+             "rate. Use them for what they show about this disease, this kind of drug and this kind of endpoint."]
+    lines += [deep_line(c) for c in refs]
+    marker = "Question: what is the probability"
+    return base.replace(marker, "\n".join(lines) + "\n\n" + marker, 1)
+
+
 def path_for(version, t):
     key = hashlib.sha256(f"{MODEL['provider']}|{MODEL['model']}|{t['task_id']}|{version}".encode()).hexdigest()[:24]
     return os.path.join(run.RAW_DIR, key + ".json")
@@ -103,10 +182,10 @@ def saved(version, t):
     return json.load(open(p)).get("p_fail") if os.path.exists(p) else None
 
 
-def paired_report(use, pool):
+def paired_report(use, version, refs_for):
     rows = []
     for t in use:
-        a, b = saved(run.PROMPT_VERSION, t), saved(VERSION, t)
+        a, b = saved(run.PROMPT_VERSION, t), saved(version, t)
         if a is not None and b is not None:
             rows.append((t, a, b, 1 if t["answer"] == "failed" else 0))
     if not rows:
@@ -124,7 +203,7 @@ def paired_report(use, pool):
     boots = sorted(sum(rng.choice(d) for _ in d) / len(d) for _ in range(4000))
     lo, hi = boots[100], boots[3899]
     print(f"trials with both answers: {len(rows)} of {len(use)}"
-          f"   (with a reference case shown: {sum(1 for t, *_ in rows if references(t, pool))})")
+          f"   (with a reference case shown: {sum(1 for t, *_ in rows if refs_for(t))})")
     print(f"  baseline            accuracy={A['accuracy']:.3f} ({A['accuracy_low']:.3f}-{A['accuracy_high']:.3f})  brier={A['brier']:.3f}")
     print(f"  with Terracotta data accuracy={B['accuracy']:.3f} ({B['accuracy_low']:.3f}-{B['accuracy_high']:.3f})  brier={B['brier']:.3f}")
     print(f"  phase rule, no AI   accuracy={R['accuracy']:.3f}  brier={R['brier']:.3f}")
@@ -138,6 +217,7 @@ def paired_report(use, pool):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--deep", action="store_true", help="use the deep cases (data/atlas_deep.jsonl) instead of the plain ones")
     ap.add_argument("--seconds", type=int, default=0, help="stop asking after about this many seconds")
     args = ap.parse_args()
     try:
@@ -147,9 +227,17 @@ def main():
         pass
     tasks = run.load_tasks()
     use = run.eligible(tasks, MODEL["training_cutoff"])
-    pool = reference_pool(tasks)
-    todo = [t for t in use if saved(VERSION, t) is None]
-    print(f"{len(use)} clean trials; {len(use) - len(todo)} already answered with data, {len(todo)} to go")
+    if args.deep:
+        pool, version = deep_pool(), DEEP_VERSION
+        refs_for = lambda t: deep_references(t, pool)  # noqa: E731
+        make = lambda t: deep_prompt(t, refs_for(t))  # noqa: E731
+    else:
+        pool, version = reference_pool(tasks), VERSION
+        refs_for = lambda t: references(t, pool)  # noqa: E731
+        make = lambda t: prompt(t, refs_for(t))  # noqa: E731
+    todo = [t for t in use if saved(version, t) is None]
+    print(f"[{'deep cases' if args.deep else 'plain cases'}] {len(use)} clean trials; "
+          f"{len(use) - len(todo)} already answered with data, {len(todo)} to go")
     if not args.show and todo:
         os.makedirs(run.RAW_DIR, exist_ok=True)
         start, failed, done = time.time(), 0, 0
@@ -158,7 +246,7 @@ def main():
                 print(f"time budget reached after {done} new answers")
                 break
             try:
-                text = run.PROVIDERS[MODEL["provider"]](MODEL["model"], prompt(t, references(t, pool)))
+                text = run.PROVIDERS[MODEL["provider"]](MODEL["model"], make(t))
             except Exception as e:  # noqa: BLE001
                 failed += 1
                 print(f"skipped {t['task_id']} ({run.why(e)[:150]})")
@@ -170,12 +258,12 @@ def main():
             p = run.parse_p(text)
             if p is None:
                 continue
-            json.dump({"model": MODEL["model"], "task_id": t["task_id"], "prompt_version": VERSION,
+            json.dump({"model": MODEL["model"], "task_id": t["task_id"], "prompt_version": version,
                        "asked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "text": text, "p_fail": p},
-                      open(path_for(VERSION, t), "w"))
+                      open(path_for(version, t), "w"))
             done += 1
         print(f"{done} new answers saved")
-    paired_report(use, pool)
+    paired_report(use, version, refs_for)
 
 
 if __name__ == "__main__":

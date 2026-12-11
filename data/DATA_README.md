@@ -63,3 +63,26 @@
 ## Rebuilding it
 
 The scripts are in `pipeline/atlas/`, in run order: `fetch_ctgov.py` → `parse.py` → `refetch.py` → `targets.py` → `crl_rows.py` → `originals.py` → `build.py` → `make_csv.py`. The raw downloads (about 500 MB) are not committed.
+
+## atlas_deep.jsonl (deep cases, built 2026-12-10)
+
+One line per case: all 1,000 failures in `failures.csv` and all 973 successes in `controls.csv`,
+each expanded from its public ClinicalTrials.gov record by `pipeline/atlas/deep.py`.
+
+| Field | What it holds | Where it comes from |
+|---|---|---|
+| `design` | Randomization, masking, comparator, arms, enrollment, dates, primary endpoints and their kind, sites, countries | Registry record |
+| `numbers` | Per-arm values, p-values and effect estimates for up to three primary outcomes; dropout; serious adverse events and deaths by arm | Registry results section |
+| `kind_of_failure` | A plain reading of how it failed: stopped for futility or safety, no sign of an effect, weak signal, or narrow miss | The sponsor's stop reason, or the best primary p-value |
+| `came_before` | Earlier cases in the same condition and with the same target, with their outcomes | The other cases in this file |
+| `warning_signs` | Things visible before the readout: small for its phase, no control arm, open label with a subjective endpoint, many primary endpoints, a run of earlier failures | Computed rules |
+| `matched_case` | The most similar case with the opposite outcome, and how the two designs differed | The other cases in this file |
+| `papers` | Up to five linked non-review papers | Europe PMC |
+| `mechanism` | Why the biology failed | Empty for 950 failures. Needs a named expert. |
+
+Coverage: 1,827 of 1,973 cases have full registry numbers; 95 failures (PubMed and FDA letter cases) have a summary only.
+
+Known limits:
+- Nothing in this file is expert reviewed. The rules that compute `kind_of_failure` and `warning_signs` are simple and will be wrong on some cases.
+- The computed warning signs appear about as often in successes as in failures, so they do not by themselves predict failure.
+- "Same condition" is matched by shared words in the indication, which is rough.
