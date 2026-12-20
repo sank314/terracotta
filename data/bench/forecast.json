@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-20",
  "open_tasks": 204,
  "known_results": 19,
  "predictions": 669,
@@ -68,14 +68,14 @@
   }
  ],
  "next_up": [
-  "TF-NCT05327114",
-  "TF-NCT05678673",
-  "TF-NCT05503264",
-  "TF-NCT06747338",
-  "TF-NCT07363720",
-  "TF-NCT06975722",
-  "TF-NCT06268886",
-  "TF-NCT06856577"
+  "TF-NCT06856577",
+  "TF-NCT06769048",
+  "TF-NCT06544616",
+  "TF-NCT05692180",
+  "TF-NCT06799247",
+  "TF-NCT06238843",
+  "TF-NCT06206733",
+  "TF-NCT05631262"
  ],
  "disagree": [
   "TF-NCT06873334",
@@ -8061,44 +8061,6 @@
    "outcome_url": ""
   },
   {
-   "task_id": "TF-NCT06726265",
-   "nct_id": "NCT06726265",
-   "drug": "eftilagimod alfa",
-   "sponsor": "Immutep S.A.S.",
-   "indication": "Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)",
-   "phase": "Phase 3",
-   "expected": "2027-06",
-   "source_url": "https://clinicaltrials.gov/study/NCT06726265",
-   "predictions": {
-    "Claude Opus 5.5": {
-     "p_fail": 0.82,
-     "asked_at": "2026-12-09T00:09:36+00:00",
-     "reason": "Adding a novel immunomodulator to pembrolizumab plus chemotherapy in first-line NSCLC has repeatedly failed in Phase 3 (TIGIT, LAG-3 and others), eftilagimod's support comes mainly from small single-arm Phase 2 data, and there are signs of interim futility concerns, so success on OS or PFS looks unlikely."
-    },
-    "GPT-6.2 Astra": {
-     "p_fail": 0.69,
-     "asked_at": "2026-12-09T00:41:13+00:00",
-     "reason": "Efti has a plausible immune-priming mechanism, but its incremental benefit over pembrolizumab plus chemotherapy remains uncertain, and a modest effect may not meet the trial’s prespecified survival criteria."
-    },
-    "Phase rule (no AI)": {
-     "p_fail": 0.3381,
-     "asked_at": "2026-12-10T18:14:23+00:00",
-     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
-    },
-    "Combined AI forecast": {
-     "p_fail": 0.755,
-     "asked_at": "2026-12-09T00:41:13+00:00",
-     "reason": "Average of 2 AI entrants."
-    }
-   },
-   "spread": 0.13,
-   "known": true,
-   "known_note": "Claude Opus 5.5 said: Adding a novel immunomodulator to pembrolizumab plus chemotherapy in first-line NSCLC has repeatedly failed in Phase 3 (TIGIT, LAG-3 and others), eftilagimod's support comes mainly from small single-arm Phase 2 data, and there are signs of interim futility concerns, so success on OS or PFS looks unlikely.",
-   "outcome": "",
-   "outcome_detail": "",
-   "outcome_url": ""
-  },
-  {
    "task_id": "TF-NCT03257033",
    "nct_id": "NCT03257033",
    "drug": "Gemcitabine",
@@ -8591,6 +8553,44 @@
    "outcome": "",
    "outcome_detail": "",
    "outcome_url": ""
+  },
+  {
+   "task_id": "TF-NCT06726265",
+   "nct_id": "NCT06726265",
+   "drug": "eftilagimod alfa",
+   "sponsor": "Immutep S.A.S.",
+   "indication": "Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)",
+   "phase": "Phase 3",
+   "expected": "2027-06",
+   "source_url": "https://clinicaltrials.gov/study/NCT06726265",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.82,
+     "asked_at": "2026-12-09T00:09:36+00:00",
+     "reason": "Adding a novel immunomodulator to pembrolizumab plus chemotherapy in first-line NSCLC has repeatedly failed in Phase 3 (TIGIT, LAG-3 and others), eftilagimod's support comes mainly from small single-arm Phase 2 data, and there are signs of interim futility concerns, so success on OS or PFS looks unlikely."
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.69,
+     "asked_at": "2026-12-09T00:41:13+00:00",
+     "reason": "Efti has a plausible immune-priming mechanism, but its incremental benefit over pembrolizumab plus chemotherapy remains uncertain, and a modest effect may not meet the trial’s prespecified survival criteria."
+    },
+    "Phase rule (no AI)": {
+     "p_fail": 0.3381,
+     "asked_at": "2026-12-10T18:14:23+00:00",
+     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
+    },
+    "Combined AI forecast": {
+     "p_fail": 0.755,
+     "asked_at": "2026-12-09T00:41:13+00:00",
+     "reason": "Average of 2 AI entrants."
+    }
+   },
+   "spread": 0.13,
+   "known": true,
+   "known_note": "Claude Opus 5.5 said: Adding a novel immunomodulator to pembrolizumab plus chemotherapy in first-line NSCLC has repeatedly failed in Phase 3 (TIGIT, LAG-3 and others), eftilagimod's support comes mainly from small single-arm Phase 2 data, and there are signs of interim futility concerns, so success on OS or PFS looks unlikely.",
+   "outcome": "failed",
+   "outcome_detail": "Stopped early (futility/efficacy). Registry reason: TACTI-004 was terminated early due to futility. A non-submission CSR, not intended to support any registration, will be issued; therefore, an abbreviated CSR will be generated.",
+   "outcome_url": "https://clinicaltrials.gov/study/NCT06726265"
   }
  ]
 }
