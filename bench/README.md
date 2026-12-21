@@ -57,3 +57,11 @@ Rules the code enforces:
 - **The combined forecast** is the plain average of the AI entrants on a trial. It is worked out at publish time from locked forecasts.
 
 Always `git pull` before running any of these, and commit `bench/forecast/` and `data/bench/` together afterward.
+
+## Audit report
+
+`python3 bench/report.py --model gpt-oss-120b --cutoff 2024-06-30` turns the predictions saved by
+`python3 bench/run.py --cached --file bench/models.open.json` into `data/bench/sample_report.json`,
+which the site shows at `/report/sample`. It calls no model. It reports the score next to the simple
+rules, a trial-by-trial comparison with the phase rule, calibration, results by phase and disease
+area, the memory check, and the wrong calls on the public tasks. Private tasks are counted but never named.

@@ -29,7 +29,7 @@ TF-NCT05678673,0.70,Strong comparator and a hard endpoint</pre>
 
   <h2>What you get</h2>
   <p>A dated, public track record on trials nobody knew the answer to. Today the board has {{ facts.entrants }} entrants on {{ facts.live }} live trials, and the first trials are due to finish {{ facts.next_date|nice_date(False) }}.</p>
-  <p>If you'd rather not be public yet, we can score a model privately on {{ bench.private }} held-back past trials instead.{% if contact_email %} Ask at <a href="mailto:{{ contact_email }}?subject=Private%20evaluation">{{ contact_email }}</a>.{% endif %}</p>
+  <p>If you'd rather not be public yet, we can score a model privately on {{ bench.private }} held-back past trials instead. <a href="{{ url_for('sample_report_page') }}">See a sample report</a>.{% if contact_email %} Ask at <a href="mailto:{{ contact_email }}?subject=Private%20evaluation">{{ contact_email }}</a>.{% endif %}</p>
   {% if not contact_email %}<p class="muted">An address for sending entries will be listed here shortly.</p>{% endif %}
 </section>
 {% endblock %}

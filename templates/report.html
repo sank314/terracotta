@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Sample audit report · Terracotta{% endblock %}
+{% block content %}
+{% set h = r.head_to_head %}
+{% set rule = r.baselines[1] %}
+{% set beats = h.p_value < 0.05 and h.model_only > h.rule_only %}
+{% set loses = h.p_value < 0.05 and h.rule_only > h.model_only %}
+<section class="wrap prose wide">
+  <p class="eyebrow">Sample audit report · {{ r.generated|nice_date }}</p>
+  <h1>{{ r.model.name }}, tested on {{ r.n }} drug trials it could not have seen</h1>
+  <p class="lede">This is the report a model's builder gets from Terracotta. We ran it on an open model that anyone can download, so the whole report can be public. A report on your model stays private unless you choose to publish it.</p>
+
+  <div class="stats stats-plain">
+    <div><strong>{{ r.model.accuracy }}%</strong><span>calls right ({{ r.model.low }} to {{ r.model.high }})</span></div>
+    <div><strong>{{ rule.accuracy }}%</strong><span>a one-line rule with no AI, same trials</span></div>
+    <div><strong>{{ r.model.brier }}</strong><span>Brier score (rule: {{ "%.3f"|format(rule.brier) }}; lower is better)</span></div>
+    <div><strong>{{ r.memory.left_out }}</strong><span>trials left out because the model could have seen them</span></div>
+  </div>
+
+  <div class="analysis">
+    <h3>What we found</h3>
+    <ul>
+      <li><strong>{% if beats %}It beats the simple rule.{% elif loses %}It does worse than the simple rule.{% else %}It does not clearly beat the simple rule.{% endif %}</strong> The model made the right call on {{ r.model.accuracy }}% of trials. A rule that only looks at the trial's phase got {{ rule.accuracy }}%. {% if not beats and not loses %}A gap this small is what chance alone would produce.{% endif %}</li>
+      <li><strong>The model and the rule are right about different trials.</strong> On {{ h.model_only }} trials only the model was right, and on {{ h.rule_only }} only the rule was. So the model is not simply repeating the base rate: the two disagree on about {{ ((h.model_only + h.rule_only) / r.n * 100)|round|int }}% of trials.</li>
+      <li><strong>Its confidence carries information.</strong> When it was very sure (25% or less, or 75% or more), it was right {{ r.confidence.sure.accuracy }}% of the time, on {{ r.confidence.sure.n }} trials. On the rest it was right {{ r.confidence.unsure.accuracy }}% of the time.</li>
+      <li><strong>We found no sign that it had seen the answers.</strong> Every scored trial was still running when the model's training data ended on {{ r.cutoff|nice_date }}.</li>
+    </ul>
+  </div>
+
+  <h2>1. The score, next to what it has to beat</h2>
+  <p>{{ r.share_failed }}% of these {{ r.n }} trials failed. A score only means something next to the simple guesses anyone could make.</p>
+  <div class="table-wrap">
+    <table class="log board">
+      <thead><tr><th>Entrant</th><th class="num">Calls right</th><th class="num">Brier score</th></tr></thead>
+      <tbody>
+        <tr><td><strong>{{ r.model.name }}</strong></td><td class="num"><strong>{{ r.model.accuracy }}%</strong></td><td class="num"><strong>{{ "%.3f"|format(r.model.brier) }}</strong></td></tr>
+        {% for b in r.baselines %}<tr><td>{{ b.name }}</td><td class="num">{{ b.accuracy }}%</td><td class="num">{{ "%.3f"|format(b.brier) }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="analysis-note">The range next to the model's score is a 95% range from resampling the trials. The Brier score rewards being confident only when right: 0 is perfect, and 0.25 is what saying 50% every time earns. The rules are slightly flattered, because their rates come from the same set of trials.</p>
+
+  <h2>2. Trial by trial against the phase rule</h2>
+  <div class="stats stats-plain">
+    <div><strong>{{ h.both_right }}</strong><span>both right</span></div>
+    <div><strong>{{ h.model_only }}</strong><span>only the model right</span></div>
+    <div><strong>{{ h.rule_only }}</strong><span>only the rule right</span></div>
+    <div><strong>{{ h.both_wrong }}</strong><span>both wrong</span></div>
+  </div>
+  <p>The trials where only one of them was right decide which is better. The split is {{ h.model_only }} to {{ h.rule_only }}. {% if beats or loses %}A split this uneven would happen by chance less than 5 times in 100 (p = {{ h.p_value }}).{% else %}A split like this is fully consistent with no real difference (exact sign test, p = {{ h.p_value }}).{% endif %}</p>
+
+  <h2>3. Does its confidence match reality?</h2>
+  <p>If a model says "70% chance of failure" on a group of trials, about 70% of them should fail.</p>
+  <div class="table-wrap">
+    <table class="log board">
+      <thead><tr><th>The model said</th><th class="num">Trials</th><th class="num">Average chance it gave</th><th class="num">Share that failed</th></tr></thead>
+      <tbody>{% for b in r.calibration %}<tr><td>{{ b.label }}{% if b.too_few %} <span class="muted small">(too few to read)</span>{% endif %}</td><td class="num">{{ b.n }}</td><td class="num">{{ b.said }}%</td><td class="num">{{ b.happened }}%</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+
+  <h2>4. Where it is stronger and weaker</h2>
+  <p>Groups this small move a lot by chance. Treat these as places to look, not as findings.</p>
+  <div class="table-wrap">
+    <table class="log board">
+      <thead><tr><th>Group</th><th class="num">Trials</th><th class="num">Model right</th><th class="num">Phase rule right</th></tr></thead>
+      <tbody>
+        {% for g in r.by_phase %}<tr{% if g.too_few %} class="dim"{% endif %}><td>{{ g.name }}{% if g.too_few %} <span class="muted small">(too few to read)</span>{% endif %}</td><td class="num">{{ g.n }}</td><td class="num">{{ g.model }}%</td><td class="num">{{ g.rule }}%</td></tr>{% endfor %}
+        {% for g in r.by_area %}<tr{% if g.too_few %} class="dim"{% endif %}><td>{{ g.name|capitalize }}{% if g.too_few %} <span class="muted small">(too few to read)</span>{% endif %}</td><td class="num">{{ g.n }}</td><td class="num">{{ g.model }}%</td><td class="num">{{ g.rule }}%</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. The memory check</h2>
+  <p>A model that has read the news can score well on old trials by remembering them. This is what we did to rule that out.</p>
+  <ul>
+    <li><strong>Only trials still running when training ended.</strong> Of {{ r.memory.all_tasks }} trials in the set, {{ r.memory.left_out }} were left out for this model. The {{ r.memory.eligible }} that remain were still running on {{ r.cutoff|nice_date }}, and their outcome became public more than {{ r.memory.margin_days }} days later.</li>
+    <li><strong>The model sees the design, not the outcome.</strong> Each trial is described by its design only. {% if not r.memory.has_enrollment_field %}No description carries a patient count, the trial's status, its end date or a stop reason.{% endif %}</li>
+    <li><strong>Words that give the result away.</strong> We searched every description for words such as "terminated", "halted" and "did not meet". {{ r.memory.status_words }} of {{ r.memory.all_tasks }} contain one. {{ r.memory.redacted }} descriptions had a field removed earlier because it mentioned how the trial went.</li>
+    <li><strong>Mentions of enrollment.</strong> {{ r.memory.mention_enroll }} descriptions mention enrollment in passing. Those trials failed {{ r.memory.mention_enroll_failed }}% of the time, against {{ r.memory.all_failed }}% for the whole set, so the mention gives nothing away.</li>
+  </ul>
+  <p class="analysis-note">This is a search for known leaks. It can't prove that no subtler hint exists. For the newest models, the only clean test is a trial that hasn't finished, which is what the <a href="{{ url_for('bench_page') }}#live">live board</a> is for.</p>
+
+  {% if r.misses %}
+  <h2>6. Calls it got wrong</h2>
+  <p>{{ r.public_n }} of the {{ r.n }} trials are in our public set and can be named. These are the model's wrong calls among them, most confident first. The other trials are held back so they can't be trained on.</p>
+  <div class="table-wrap">
+    <table class="log board">
+      <thead><tr><th>Drug and indication</th><th>Phase</th><th class="num">Chance of failure it gave</th><th>What happened</th></tr></thead>
+      <tbody>{% for m in r.misses %}<tr><td><a href="{{ m.source_url }}" target="_blank" rel="noopener noreferrer">{{ m.drug }}</a><div class="muted small">{{ m.indication }}</div></td><td>{{ m.phase }}</td><td class="num">{{ m.p_fail }}%</td><td>{% if m.answer == "failed" %}<span class="badge badge-warn">Failed</span>{% else %}<span class="badge badge-ok">Succeeded</span>{% endif %}<div class="muted small">{{ m.what_happened }}</div></td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <h2>What this report can't tell you</h2>
+  <ul>
+    <li>{{ r.n }} trials is a small sample. A real difference of a few points would not show up.</li>
+    <li>The model saw only each trial's design. A model given earlier trial results and preclinical data might do better.</li>
+    <li>"Failed" means the main goal was missed or the trial was stopped. It is a blunt measure.</li>
+    <li>This model is older than the newest ones. It is here because its training ended early enough to leave clean trials to test on.</li>
+  </ul>
+
+  <div class="analysis">
+    <h3>Want this for your model?</h3>
+    <p>Send us your model's forecasts, or let us run it, and you get this report on {{ bench.private }} held-back trials. It stays private unless you publish it, and paying us never changes a public score. <a href="{{ url_for('method_page') }}#neutrality">Neutrality policy</a>{% if contact_email %} · <a href="mailto:{{ contact_email }}?subject=Audit%20report">{{ contact_email }}</a>{% endif %}</p>
+  </div>
+</section>
+{% endblock %}

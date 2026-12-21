@@ -152,6 +152,12 @@ def create_app():
             abort(404)
         return render_template("trial.html", r=row, dossier=bench.DOSSIERS.get(task_id), forecast=bench.FORECAST)
 
+    @app.route("/report/sample")
+    def sample_report_page():
+        if not bench.SAMPLE_REPORT:
+            abort(404)
+        return render_template("report.html", r=bench.SAMPLE_REPORT, forecast=bench.FORECAST)
+
     @app.route("/enter")
     def enter_page():
         return render_template("enter.html", forecast=bench.FORECAST, facts=bench.live_facts(),

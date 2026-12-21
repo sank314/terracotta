@@ -28,6 +28,7 @@ SUMMARY = _load("summary.json", {})
 RESULTS = _load("results.json", {})
 FORECAST = _load("forecast.json", {})
 OPEN_TRIALS = _load("open_trials.json", {})
+SAMPLE_REPORT = _load("sample_report.json", {})
 
 ROWS = {r["task_id"]: r for r in FORECAST.get("rows", [])}
 DOSSIERS = {t["task_id"]: t["dossier"] for t in OPEN_TRIALS.get("trials", [])}

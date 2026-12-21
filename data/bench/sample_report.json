@@ -1,0 +1,197 @@
+{
+ "generated": "2026-12-21",
+ "cutoff": "2024-06-30",
+ "n": 178,
+ "share_failed": 53.4,
+ "model": {
+  "name": "gpt-oss-120b",
+  "accuracy": 69.7,
+  "low": 62.9,
+  "high": 76.4,
+  "brier": 0.201
+ },
+ "baselines": [
+  {
+   "name": "Always guess the more common outcome",
+   "accuracy": 53.4,
+   "brier": 0.249
+  },
+  {
+   "name": "Phase rule (no AI)",
+   "accuracy": 69.1,
+   "brier": 0.22
+  },
+  {
+   "name": "Phase and disease-area rule (no AI)",
+   "accuracy": 69.1,
+   "brier": 0.219
+  }
+ ],
+ "head_to_head": {
+  "both_right": 97,
+  "model_only": 27,
+  "rule_only": 26,
+  "both_wrong": 28,
+  "p_value": 1.0
+ },
+ "calibration": [
+  {
+   "label": "under 30%",
+   "n": 19,
+   "said": 18.1,
+   "happened": 15.8,
+   "too_few": false
+  },
+  {
+   "label": "30 to 50%",
+   "n": 28,
+   "said": 37.0,
+   "happened": 21.4,
+   "too_few": false
+  },
+  {
+   "label": "50 to 70%",
+   "n": 71,
+   "said": 63.5,
+   "happened": 57.7,
+   "too_few": false
+  },
+  {
+   "label": "70% and up",
+   "n": 60,
+   "said": 75.7,
+   "happened": 75.0,
+   "too_few": false
+  }
+ ],
+ "confidence": {
+  "sure": {
+   "n": 49,
+   "accuracy": 83.7
+  },
+  "unsure": {
+   "n": 129,
+   "accuracy": 64.3
+  }
+ },
+ "by_phase": [
+  {
+   "name": "Phase 3",
+   "n": 86,
+   "model": 63.9,
+   "rule": 66.3,
+   "too_few": false
+  },
+  {
+   "name": "Phase 2",
+   "n": 83,
+   "model": 77.1,
+   "rule": 72.3,
+   "too_few": false
+  },
+  {
+   "name": "Phase 1/Phase 2",
+   "n": 5,
+   "model": 40.0,
+   "rule": 60.0,
+   "too_few": true
+  },
+  {
+   "name": "Phase 2/Phase 3",
+   "n": 4,
+   "model": 75.0,
+   "rule": 75.0,
+   "too_few": true
+  }
+ ],
+ "by_area": [
+  {
+   "name": "other",
+   "n": 57,
+   "model": 63.2,
+   "rule": 66.7,
+   "too_few": false
+  },
+  {
+   "name": "immune and inflammation",
+   "n": 38,
+   "model": 81.6,
+   "rule": 79.0,
+   "too_few": false
+  },
+  {
+   "name": "brain and mental health",
+   "n": 33,
+   "model": 75.8,
+   "rule": 66.7,
+   "too_few": false
+  },
+  {
+   "name": "heart and metabolism",
+   "n": 31,
+   "model": 64.5,
+   "rule": 67.7,
+   "too_few": false
+  },
+  {
+   "name": "cancer",
+   "n": 19,
+   "model": 63.2,
+   "rule": 63.2,
+   "too_few": false
+  }
+ ],
+ "misses": [
+  {
+   "drug": "Tildacerfont",
+   "indication": "Congenital Adrenal Hyperplasia",
+   "phase": "Phase 2",
+   "p_fail": 35.0,
+   "answer": "failed",
+   "what_happened": "Trial terminated. Reason given in the registry: \"The SPR001-203 clinical trial did not achieve the primary efficacy endpoint of the absolute change in daily GC dose from baseline at week 24. It was decided to terminate the SPR001-205 in response to the SPR001-203 efficacy data.\"",
+   "source_url": "https://clinicaltrials.gov/study/NCT05128942"
+  },
+  {
+   "drug": "Sacituzumab Govitecan-hziy",
+   "indication": "Locally Advanced or Metastatic Unresectable Urothelial Cancer",
+   "phase": "Phase 3",
+   "p_fail": 35.0,
+   "answer": "failed",
+   "what_happened": "Primary endpoint not met (registry results): Overall Survival (OS) (p = 0.0870)",
+   "source_url": "https://clinicaltrials.gov/study/NCT04527991"
+  },
+  {
+   "drug": "Orforglipron",
+   "indication": "Obesity",
+   "phase": "Phase 3",
+   "p_fail": 58.0,
+   "answer": "succeeded",
+   "what_happened": "Primary endpoint met (registry results): Percent Change From Baseline in Body Weight (p = <.001)",
+   "source_url": "https://clinicaltrials.gov/study/NCT05872620"
+  },
+  {
+   "drug": "Ravulizumab",
+   "indication": "Thrombotic Microangiopathy",
+   "phase": "Phase 3",
+   "p_fail": 45.0,
+   "answer": "failed",
+   "what_happened": "Primary endpoint not met (registry results): Stage 2: Proportion of Participants With Event-free Survival During the 26-week Treatment Period (p = 0.6386)",
+   "source_url": "https://clinicaltrials.gov/study/NCT04543591"
+  }
+ ],
+ "public_n": 12,
+ "memory": {
+  "all_tasks": 378,
+  "scored": 178,
+  "eligible": 178,
+  "left_out": 200,
+  "margin_days": 30,
+  "status_words": 0,
+  "has_enrollment_field": false,
+  "mention_enroll": 58,
+  "mention_enroll_failed": 53.4,
+  "all_failed": 50.5,
+  "redacted": 56
+ },
+ "min_group": 15
+}
