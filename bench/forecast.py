@@ -18,7 +18,8 @@ Files (all in bench/forecast/ unless noted):
   predictions.jsonl  append-only log of every prediction; never edit by hand
   outcomes.jsonl     how each trial ended, from the registry or outcomes_manual.csv
   outcomes_manual.csv  outcomes you enter yourself from a press release, with the link
-  known_results.csv  trials left out of the score because their result was public before the forecast
+  known_results.csv  trials left out of the score: an entrant's reason pointed to the outcome, or our own
+                     check found the result was public before the forecast (entrant_quoted left empty)
   locks.jsonl        every fingerprint of the log, oldest first; each must still match the start of the log
   ../../data/bench/forecast.json  what the site shows
 """
@@ -483,8 +484,16 @@ def cmd_publish(args):
                      "source_url": t["source_url"], "predictions": ps,
                      "spread": round(max(vals) - min(vals), 4) if len(vals) >= 2 else None,
                      "known": bool(tid in known),
-                     "known_note": (f"{known[tid]['entrant_quoted']} said: {known[tid]['entrant_reason']}"
-                                    if tid in known else ""),
+                     # A trial is set aside either because an entrant's own reason pointed to its
+                     # outcome ("entrant"), or because our own check found the result was already
+                     # public when the forecasts were made ("check").
+                     "known_kind": ("" if tid not in known else
+                                    "entrant" if known[tid].get("entrant_quoted") else "check"),
+                     "known_note": ("" if tid not in known else
+                                    f"{known[tid]['entrant_quoted']} said: {known[tid]['entrant_reason']}"
+                                    if known[tid].get("entrant_quoted") else known[tid]["entrant_reason"]),
+                     "known_url": known[tid].get("source_url", "") if tid in known else "",
+                     "known_on": known[tid].get("flagged_on", "") if tid in known else "",
                      "outcome": o["outcome"] if o else "", "outcome_detail": o["detail"] if o else "",
                      "outcome_url": o.get("source_url", "") if o else ""})
     rows.sort(key=lambda r: (bool(r["outcome"]), r["expected"]))
@@ -496,6 +505,8 @@ def cmd_publish(args):
     out = {"generated": today,
            "open_tasks": len(live),
            "known_results": sum(1 for r in rows if r["known"]),
+           "known_by_entrant": sum(1 for r in rows if r["known_kind"] == "entrant"),
+           "known_by_check": sum(1 for r in rows if r["known_kind"] == "check"),
            "predictions": len(preds),
            "resolved": sum(1 for tid, o in outcomes.items() if o["outcome"] in ("failed", "succeeded") and scored(tid)),
            "sha256": locks[-1]["sha256"] if locks else "", "locks": locks,

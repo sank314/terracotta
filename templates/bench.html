@@ -43,7 +43,7 @@
           {% for r in forecast.rows %}
           <tr{% if r.known %} class="dim"{% endif %}><td><a href="{{ url_for('trial_page', task_id=r.task_id) }}">{{ r.drug }}</a><div class="muted small">{{ r.indication }} · {{ r.sponsor }}</div></td><td>{{ r.phase }}</td><td class="nowrap">{{ r.expected|nice_date }}</td>
             {% for m in forecast.models %}<td class="num">{% if r.predictions[m] %}{{ pct(r.predictions[m].p_fail) }}{% else %}—{% endif %}</td>{% endfor %}
-            <td>{% if r.known %}<span class="muted small">Result already public, not scored</span>{% elif r.outcome == "failed" %}<span class="badge badge-warn">Failed</span>{% elif r.outcome == "succeeded" %}<span class="badge badge-ok">Succeeded</span>{% elif r.outcome == "void" %}<span class="muted small">Stopped for other reasons</span>{% else %}<span class="muted small">Running</span>{% endif %}</td></tr>
+            <td>{% if r.known %}<span class="muted small">{% if r.outcome == "failed" %}Failed, not scored{% elif r.outcome == "succeeded" %}Succeeded, not scored{% elif r.known_kind == "check" %}Result already public, not scored{% else %}Set aside, not scored{% endif %}</span>{% elif r.outcome == "failed" %}<span class="badge badge-warn">Failed</span>{% elif r.outcome == "succeeded" %}<span class="badge badge-ok">Succeeded</span>{% elif r.outcome == "void" %}<span class="muted small">Stopped for other reasons</span>{% else %}<span class="muted small">Running</span>{% endif %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -58,7 +58,7 @@
       <tbody>{% for k in forecast.locks %}<tr><td>{{ k.date|nice_date }}</td><td class="num">{{ k.lines }}</td><td><code>{{ k.sha256 }}</code></td></tr>{% endfor %}</tbody>
     </table>
   </div>
-  <p class="analysis-note">{{ forecast.known_results }} trials are shown but not scored, because an entrant's own reason said the result was already public when it forecast. Trials stopped for business or enrollment reasons are not graded either.</p>
+  <p class="analysis-note">{{ forecast.known_results }} trials are shown but not scored: {{ forecast.known_by_entrant }} because an entrant's own reason pointed to the outcome, and {{ forecast.known_by_check }} because our own check found the result was already public when the forecasts were made. Trials stopped for business or enrollment reasons are not graded either.</p>
   {% endif %}
 </section>
 

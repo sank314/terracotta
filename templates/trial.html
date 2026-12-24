@@ -13,7 +13,7 @@
     {% if r.spread is not none %}<div><strong>{{ "%.0f"|format(r.spread * 100) }} pts</strong><span>gap between the AI entrants</span></div>{% endif %}
   </div>
 
-  {% if r.known %}<div class="notice"><strong>Shown but not scored.</strong> An entrant's own reason said this trial's result was already public when it forecast, so a forecast here proves nothing. {{ r.known_note }}</div>{% endif %}
+  {% if r.known %}<div class="notice"><strong>Shown but not scored.</strong> {% if r.known_kind == "check" %}This trial's result was already public when the forecasts were made, so a forecast here proves nothing. {{ r.known_note }}{% if r.known_url %} <a href="{{ r.known_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %} No entrant mentioned it; our own check found it{% if r.known_on %} on {{ r.known_on|nice_date }}{% endif %}.{% else %}An entrant's own reason pointed to information about this trial's outcome, so a forecast here may not be a clean prediction. {{ r.known_note }}{% endif %}</div>{% endif %}
   {% if r.outcome %}<div class="analysis"><h3>What happened</h3><p>{{ r.outcome_detail }}{% if r.outcome_url %} <a href="{{ r.outcome_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}</p></div>{% endif %}
 
   <h2>The question</h2>
