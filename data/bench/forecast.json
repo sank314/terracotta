@@ -71,13 +71,13 @@
  ],
  "next_up": [
   "TF-NCT06799247",
-  "TF-NCT06206733",
-  "TF-NCT06646055",
-  "TF-NCT05909397",
-  "TF-NCT06388941",
   "TF-NCT06547151",
   "TF-NCT05486104",
-  "TF-NCT06531824"
+  "TF-NCT06531824",
+  "TF-NCT06797297",
+  "TF-NCT06660394",
+  "TF-NCT05464784",
+  "TF-NCT07162883"
  ],
  "disagree": [
   "TF-NCT06873334",
@@ -91,16 +91,24 @@
  ],
  "by_month": [
   [
+   "2026-07",
+   1
+  ],
+  [
+   "2026-11",
+   1
+  ],
+  [
    "2026-12",
-   31
+   28
   ],
   [
    "2027-01",
-   31
+   30
   ],
   [
    "2027-02",
-   27
+   26
   ],
   [
    "2027-03",
@@ -116,10 +124,143 @@
   ],
   [
    "2027-06",
-   17
+   19
+  ],
+  [
+   "2027-11",
+   1
   ]
  ],
  "rows": [
+  {
+   "task_id": "TF-NCT06646055",
+   "nct_id": "NCT06646055",
+   "drug": "AK112, Cadonilimab, nab-paclitaxel, gemcitabine",
+   "sponsor": "Akeso",
+   "indication": "Metastatic Pancreatic Ductal Adenocarcinoma",
+   "phase": "Phase 1/Phase 2",
+   "expected": "2026-07-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
+   "source_url": "https://clinicaltrials.gov/study/NCT06646055",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.3,
+     "asked_at": "2026-12-08T20:05:31+00:00",
+     "reason": "The primary endpoints (AE frequency and ORR) are largely descriptive, and Akeso tends to report favourable early-phase readouts, but immunotherapy combinations have a long record of failure in metastatic pancreatic cancer, so the randomized comparison against nab-paclitaxel plus gemcitabine could show little ORR benefit or added toxicity."
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.65,
+     "asked_at": "2026-12-09T00:11:52+00:00",
+     "reason": "First-line metastatic PDAC has generally responded poorly to checkpoint blockade, making a sufficient ORR gain over chemotherapy uncertain, and adding cadonilimab to AK112 may increase toxicity without enough incremental benefit."
+    },
+    "Phase rule (no AI)": {
+     "p_fail": 0.5933,
+     "asked_at": "2026-12-10T18:14:23+00:00",
+     "reason": "4 of the 6 past Phase 1/Phase 2 trials in the Terracotta set failed."
+    },
+    "Combined AI forecast": {
+     "p_fail": 0.475,
+     "asked_at": "2026-12-09T00:11:52+00:00",
+     "reason": "Average of 2 AI entrants."
+    }
+   },
+   "spread": 0.35,
+   "known": false,
+   "known_kind": "",
+   "known_note": "",
+   "known_url": "",
+   "known_on": "",
+   "outcome": "",
+   "outcome_detail": "",
+   "outcome_url": ""
+  },
+  {
+   "task_id": "TF-NCT06388941",
+   "nct_id": "NCT06388941",
+   "drug": "Iptacopan",
+   "sponsor": "Novartis Pharmaceuticals",
+   "indication": "Anti-Neutrophil Cytoplasm Antibodies (ANCA) Associated Vasculitis",
+   "phase": "Phase 2",
+   "expected": "2026-11-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
+   "source_url": "https://clinicaltrials.gov/study/NCT06388941",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-08T20:05:41+00:00",
+     "reason": "Factor B inhibition is mechanistically plausible given avacopan's success, but beating a strong rituximab-plus-glucocorticoid control on 48-week sustained remission in a modest Phase 2 trial is uncertain."
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.53,
+     "asked_at": "2026-12-09T00:11:58+00:00",
+     "reason": "C5a receptor inhibition has shown benefit in ANCA-associated vasculitis, but it remains uncertain whether factor B inhibition with iptacopan will improve sustained remission enough to distinguish it from rituximab-based standard care in this phase 2 trial."
+    },
+    "Phase rule (no AI)": {
+     "p_fail": 0.6372,
+     "asked_at": "2026-12-10T18:14:23+00:00",
+     "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
+    },
+    "Combined AI forecast": {
+     "p_fail": 0.54,
+     "asked_at": "2026-12-09T00:11:58+00:00",
+     "reason": "Average of 2 AI entrants."
+    }
+   },
+   "spread": 0.02,
+   "known": false,
+   "known_kind": "",
+   "known_note": "",
+   "known_url": "",
+   "known_on": "",
+   "outcome": "",
+   "outcome_detail": "",
+   "outcome_url": ""
+  },
+  {
+   "task_id": "TF-NCT06589986",
+   "nct_id": "NCT06589986",
+   "drug": "Afimkibart",
+   "sponsor": "Hoffmann-La Roche",
+   "indication": "Moderately to Severely Active Ulcerative Colitis",
+   "phase": "Phase 3",
+   "expected": "2026-12-07",
+   "expected_at_forecast": "2027-01-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
+   "source_url": "https://clinicaltrials.gov/study/NCT06589986",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.1,
+     "asked_at": "2026-12-08T20:09:24+00:00",
+     "reason": "The anti-TL1A class has consistently beaten placebo in UC (afimkibart's TUSCANY-2 Phase 2b plus positive tulisokibart and duvakitug data), and a placebo-controlled treat-through Phase 3 with clinical-remission endpoints at weeks 12 and 52 has a high chance of success, with residual risk from high placebo response, the need to win at both timepoints, or an unexpected safety signal."
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.34,
+     "asked_at": "2026-12-09T00:30:29+00:00",
+     "reason": "Afimkibart showed promising Phase 2 activity but missed its prespecified remission endpoint, leaving meaningful uncertainty about whether it will beat placebo at both Week 12 and Week 52."
+    },
+    "Phase rule (no AI)": {
+     "p_fail": 0.3381,
+     "asked_at": "2026-12-10T18:14:23+00:00",
+     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
+    },
+    "Combined AI forecast": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-09T00:30:29+00:00",
+     "reason": "Average of 2 AI entrants."
+    }
+   },
+   "spread": 0.24,
+   "known": false,
+   "known_kind": "",
+   "known_note": "",
+   "known_url": "",
+   "known_on": "",
+   "outcome": "",
+   "outcome_detail": "",
+   "outcome_url": ""
+  },
   {
    "task_id": "TF-NCT05327114",
    "nct_id": "NCT05327114",
@@ -128,6 +269,8 @@
    "indication": "Polyradiculoneuropathy, Chronic Inflammatory Demyelinating",
    "phase": "Phase 2/Phase 3",
    "expected": "2026-12-15",
+   "expected_at_forecast": "2026-12-15",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05327114",
    "predictions": {
     "Claude Opus 5.5": {
@@ -169,6 +312,8 @@
    "indication": "Non-Clear Cell Renal Cell Carcinoma",
    "phase": "Phase 3",
    "expected": "2026-12-15",
+   "expected_at_forecast": "2026-12-15",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05678673",
    "predictions": {
     "Claude Opus 5.5": {
@@ -210,6 +355,8 @@
    "indication": "NMDAR Autoimmune Encephalitis",
    "phase": "Phase 3",
    "expected": "2026-12-16",
+   "expected_at_forecast": "2026-12-16",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05503264",
    "predictions": {
     "Claude Opus 5.5": {
@@ -251,6 +398,8 @@
    "indication": "Early or Locally Advanced HER2-positive Breast Cancer",
    "phase": "Phase 3",
    "expected": "2026-12-16",
+   "expected_at_forecast": "2026-12-16",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06747338",
    "predictions": {
     "Claude Opus 5.5": {
@@ -292,6 +441,8 @@
    "indication": "Narcolepsy Type 1 (NT1)",
    "phase": "Phase 3",
    "expected": "2026-12-17",
+   "expected_at_forecast": "2026-12-17",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07363720",
    "predictions": {
     "Claude Opus 5.5": {
@@ -333,6 +484,8 @@
    "indication": "Ulcerative Colitis",
    "phase": "Phase 2",
    "expected": "2026-12-17",
+   "expected_at_forecast": "2026-12-17",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06975722",
    "predictions": {
     "Claude Opus 5.5": {
@@ -374,6 +527,8 @@
    "indication": "Alzheimer Disease, Early Onset",
    "phase": "Phase 2",
    "expected": "2026-12-17",
+   "expected_at_forecast": "2026-12-17",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06268886",
    "predictions": {
     "Claude Opus 5.5": {
@@ -415,6 +570,8 @@
    "indication": "Neovascular Age-Related Macular Degeneration (nAMD)",
    "phase": "Phase 3",
    "expected": "2026-12-22",
+   "expected_at_forecast": "2026-12-22",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06856577",
    "predictions": {
     "Claude Opus 5.5": {
@@ -456,6 +613,8 @@
    "indication": "Geographic Atrophy",
    "phase": "Phase 2",
    "expected": "2026-12-22",
+   "expected_at_forecast": "2026-12-22",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06769048",
    "predictions": {
     "Claude Opus 5.5": {
@@ -497,6 +656,8 @@
    "indication": "Alzheimer Disease",
    "phase": "Phase 2",
    "expected": "2026-12-22",
+   "expected_at_forecast": "2026-12-22",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06544616",
    "predictions": {
     "Claude Opus 5.5": {
@@ -538,6 +699,8 @@
    "indication": "Asthma",
    "phase": "Phase 3",
    "expected": "2026-12-23",
+   "expected_at_forecast": "2026-12-23",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05692180",
    "predictions": {
     "Claude Opus 5.5": {
@@ -579,6 +742,8 @@
    "indication": "Carcinoma, Ovarian Epithelial",
    "phase": "Phase 3",
    "expected": "2026-12-26",
+   "expected_at_forecast": "2026-12-26",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04498117",
    "predictions": {
     "Claude Opus 5.5": {
@@ -620,6 +785,8 @@
    "indication": "Myasthaenia Gravis",
    "phase": "Phase 3",
    "expected": "2026-12-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06799247",
    "predictions": {
     "Claude Opus 5.5": {
@@ -661,6 +828,8 @@
    "indication": "Unresectable or Metastatic Gastric or Gastroesophageal Junction Adenocarcinoma",
    "phase": "Phase 3",
    "expected": "2026-12-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06238843",
    "predictions": {
     "Claude Opus 5.5": {
@@ -695,47 +864,6 @@
    "outcome_url": ""
   },
   {
-   "task_id": "TF-NCT06206733",
-   "nct_id": "NCT06206733",
-   "drug": "ASKB589",
-   "sponsor": "AskGene Pharma, Inc.",
-   "indication": "Gastroesophageal Junction Adenocarcinoma",
-   "phase": "Phase 3",
-   "expected": "2026-12-30",
-   "source_url": "https://clinicaltrials.gov/study/NCT06206733",
-   "predictions": {
-    "Claude Opus 5.5": {
-     "p_fail": 0.35,
-     "asked_at": "2026-12-08T20:05:24+00:00",
-     "reason": "CLDN18.2 antibodies have reliably improved PFS when added to chemotherapy (SPOTLIGHT/GLOW), and ASKB589's phase 2 combination data were encouraging, but the added benefit on top of a PD-1 backbone is unproven, which leaves meaningful risk."
-    },
-    "GPT-6.2 Astra": {
-     "p_fail": 0.42,
-     "asked_at": "2026-12-09T00:11:43+00:00",
-     "reason": "Prior phase 3 PFS gains with zolbetuximab plus chemotherapy in CLDN18.2-positive disease support the target, but ASKB589 must show a statistically significant benefit over CAPOX plus tislelizumab, not CAPOX alone."
-    },
-    "Phase rule (no AI)": {
-     "p_fail": 0.3381,
-     "asked_at": "2026-12-10T18:14:23+00:00",
-     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
-    },
-    "Combined AI forecast": {
-     "p_fail": 0.385,
-     "asked_at": "2026-12-09T00:11:43+00:00",
-     "reason": "Average of 2 AI entrants."
-    }
-   },
-   "spread": 0.07,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
-   "outcome": "",
-   "outcome_detail": "",
-   "outcome_url": ""
-  },
-  {
    "task_id": "TF-NCT05631262",
    "nct_id": "NCT05631262",
    "drug": "SKB264",
@@ -743,6 +871,8 @@
    "indication": "Selected Subjects With Advanced Solid Tumors",
    "phase": "Phase 2",
    "expected": "2026-12-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05631262",
    "predictions": {
     "Claude Opus 5.5": {
@@ -777,129 +907,6 @@
    "outcome_url": ""
   },
   {
-   "task_id": "TF-NCT06646055",
-   "nct_id": "NCT06646055",
-   "drug": "AK112, Cadonilimab, nab-paclitaxel, gemcitabine",
-   "sponsor": "Akeso",
-   "indication": "Metastatic Pancreatic Ductal Adenocarcinoma",
-   "phase": "Phase 1/Phase 2",
-   "expected": "2026-12-30",
-   "source_url": "https://clinicaltrials.gov/study/NCT06646055",
-   "predictions": {
-    "Claude Opus 5.5": {
-     "p_fail": 0.3,
-     "asked_at": "2026-12-08T20:05:31+00:00",
-     "reason": "The primary endpoints (AE frequency and ORR) are largely descriptive, and Akeso tends to report favourable early-phase readouts, but immunotherapy combinations have a long record of failure in metastatic pancreatic cancer, so the randomized comparison against nab-paclitaxel plus gemcitabine could show little ORR benefit or added toxicity."
-    },
-    "GPT-6.2 Astra": {
-     "p_fail": 0.65,
-     "asked_at": "2026-12-09T00:11:52+00:00",
-     "reason": "First-line metastatic PDAC has generally responded poorly to checkpoint blockade, making a sufficient ORR gain over chemotherapy uncertain, and adding cadonilimab to AK112 may increase toxicity without enough incremental benefit."
-    },
-    "Phase rule (no AI)": {
-     "p_fail": 0.5933,
-     "asked_at": "2026-12-10T18:14:23+00:00",
-     "reason": "4 of the 6 past Phase 1/Phase 2 trials in the Terracotta set failed."
-    },
-    "Combined AI forecast": {
-     "p_fail": 0.475,
-     "asked_at": "2026-12-09T00:11:52+00:00",
-     "reason": "Average of 2 AI entrants."
-    }
-   },
-   "spread": 0.35,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
-   "outcome": "",
-   "outcome_detail": "",
-   "outcome_url": ""
-  },
-  {
-   "task_id": "TF-NCT05909397",
-   "nct_id": "NCT05909397",
-   "drug": "Vepdegestrant (ARV-471/PF-07850327)",
-   "sponsor": "Pfizer",
-   "indication": "Breast Cancer",
-   "phase": "Phase 3",
-   "expected": "2026-12-30",
-   "source_url": "https://clinicaltrials.gov/study/NCT05909397",
-   "predictions": {
-    "Claude Opus 5.5": {
-     "p_fail": 0.62,
-     "asked_at": "2026-12-08T20:05:37+00:00",
-     "reason": "Pfizer and Arvinas decided in 2025 not to run the Phase 3 PFS portion of VERITAC-3, citing a shifting first-line landscape and a vepdegestrant–palbociclib interaction that raised neutropenia concerns, so only descriptive lead-in safety data are likely and the efficacy endpoint will probably never be met."
-    },
-    "GPT-6.2 Astra": {
-     "p_fail": 0.72,
-     "asked_at": "2026-12-09T00:11:55+00:00",
-     "reason": "Excluding early relapse on adjuvant endocrine therapy selects for patients likely to respond well to letrozole plus palbociclib, making a statistically significant progression-free survival advantage from substituting vepdegestrant unlikely."
-    },
-    "Phase rule (no AI)": {
-     "p_fail": 0.3381,
-     "asked_at": "2026-12-10T18:14:23+00:00",
-     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
-    },
-    "Combined AI forecast": {
-     "p_fail": 0.67,
-     "asked_at": "2026-12-09T00:11:55+00:00",
-     "reason": "Average of 2 AI entrants."
-    }
-   },
-   "spread": 0.1,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
-   "outcome": "",
-   "outcome_detail": "",
-   "outcome_url": ""
-  },
-  {
-   "task_id": "TF-NCT06388941",
-   "nct_id": "NCT06388941",
-   "drug": "Iptacopan",
-   "sponsor": "Novartis Pharmaceuticals",
-   "indication": "Anti-Neutrophil Cytoplasm Antibodies (ANCA) Associated Vasculitis",
-   "phase": "Phase 2",
-   "expected": "2026-12-30",
-   "source_url": "https://clinicaltrials.gov/study/NCT06388941",
-   "predictions": {
-    "Claude Opus 5.5": {
-     "p_fail": 0.55,
-     "asked_at": "2026-12-08T20:05:41+00:00",
-     "reason": "Factor B inhibition is mechanistically plausible given avacopan's success, but beating a strong rituximab-plus-glucocorticoid control on 48-week sustained remission in a modest Phase 2 trial is uncertain."
-    },
-    "GPT-6.2 Astra": {
-     "p_fail": 0.53,
-     "asked_at": "2026-12-09T00:11:58+00:00",
-     "reason": "C5a receptor inhibition has shown benefit in ANCA-associated vasculitis, but it remains uncertain whether factor B inhibition with iptacopan will improve sustained remission enough to distinguish it from rituximab-based standard care in this phase 2 trial."
-    },
-    "Phase rule (no AI)": {
-     "p_fail": 0.6372,
-     "asked_at": "2026-12-10T18:14:23+00:00",
-     "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
-    },
-    "Combined AI forecast": {
-     "p_fail": 0.54,
-     "asked_at": "2026-12-09T00:11:58+00:00",
-     "reason": "Average of 2 AI entrants."
-    }
-   },
-   "spread": 0.02,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
-   "outcome": "",
-   "outcome_detail": "",
-   "outcome_url": ""
-  },
-  {
    "task_id": "TF-NCT04658862",
    "nct_id": "NCT04658862",
    "drug": "Cetrelimab",
@@ -907,6 +914,8 @@
    "indication": "Urinary Bladder Neoplasms",
    "phase": "Phase 3",
    "expected": "2026-12-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04658862",
    "predictions": {
     "Claude Opus 5.5": {
@@ -948,6 +957,8 @@
    "indication": "Hypoparathyroidism",
    "phase": "Phase 2",
    "expected": "2026-12-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06547151",
    "predictions": {
     "Claude Opus 5.5": {
@@ -989,6 +1000,8 @@
    "indication": "Moderate to Severe Ulcerative Colitis",
    "phase": "Phase 2",
    "expected": "2026-12-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05486104",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1030,6 +1043,8 @@
    "indication": "Kidney Disease, Chronic",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06531824",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1071,6 +1086,8 @@
    "indication": "Melanoma",
    "phase": "Phase 2",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06797297",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1112,6 +1129,8 @@
    "indication": "Dravet Syndrome",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06660394",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1153,6 +1172,8 @@
    "indication": "Diabetes Mellitus, Type 2",
    "phase": "Phase 2",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05464784",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1194,6 +1215,8 @@
    "indication": "Carcinoma, Non-Small-Cell Lung",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07162883",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1235,6 +1258,8 @@
    "indication": "Sleep Apnea",
    "phase": "Phase 2",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06776432",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1276,6 +1301,8 @@
    "indication": "Asthma",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06052267",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1317,6 +1344,8 @@
    "indication": "Overweight",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06884293",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1358,6 +1387,8 @@
    "indication": "Knee Osteoarthritis",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04318041",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1399,6 +1430,8 @@
    "indication": "HER2-Positive, Unresectable and/or Metastatic Breast Cancer Subjects Previously Treated With Trastuzumab and Taxane",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05424835",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1440,6 +1473,8 @@
    "indication": "Diabetic Macular Oedema",
    "phase": "Phase 2",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06908876",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1481,6 +1516,8 @@
    "indication": "Metastatic Castration-Resistant Prostate Cancer (mCRPC)",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04691804",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1522,6 +1559,8 @@
    "indication": "Pterygium",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05456425",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1563,6 +1602,8 @@
    "indication": "Lupus Erythematosus, Systemic",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05672576",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1604,6 +1645,8 @@
    "indication": "Thyroid Eye Disease",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07113262",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1645,6 +1688,8 @@
    "indication": "Acute Ischemic Stroke",
    "phase": "Phase 2",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05198323",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1686,6 +1731,8 @@
    "indication": "Early Alzheimer's Disease",
    "phase": "Phase 3",
    "expected": "2026-12-31",
+   "expected_at_forecast": "2026-12-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT03887455",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1727,6 +1774,8 @@
    "indication": "Obstructive Cardiomyopathy, Hypertrophic",
    "phase": "Phase 3",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06481891",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1768,6 +1817,8 @@
    "indication": "Non-Squamous Non-Small Cell Lung Cancer (NSCLC)",
    "phase": "Phase 1/Phase 2",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06879717",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1809,6 +1860,8 @@
    "indication": "Ulcerative Colitis",
    "phase": "Phase 2",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06029972",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1850,6 +1903,8 @@
    "indication": "Obese",
    "phase": "Phase 2",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07205900",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1891,6 +1946,8 @@
    "indication": "Leukemia, Myeloid, Acute",
    "phase": "Phase 2",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06384261",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1932,6 +1989,8 @@
    "indication": "Focal Epilepsy",
    "phase": "Phase 3",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07505004",
    "predictions": {
     "Claude Opus 5.5": {
@@ -1973,6 +2032,8 @@
    "indication": "Atopic Dermatitis",
    "phase": "Phase 3",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06701331",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2014,6 +2075,8 @@
    "indication": "Melanoma Stage III",
    "phase": "Phase 3",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05751928",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2055,6 +2118,8 @@
    "indication": "Primary Biliary Cholangitis",
    "phase": "Phase 2",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05050136",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2096,6 +2161,8 @@
    "indication": "Breast Cancer",
    "phase": "Phase 3",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06561607",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2137,6 +2204,8 @@
    "indication": "Hepatocellular Carcinoma",
    "phase": "Phase 2/Phase 3",
    "expected": "2027-01",
+   "expected_at_forecast": "2027-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06109272",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2178,6 +2247,8 @@
    "indication": "Arthritis, Psoriatic",
    "phase": "Phase 3",
    "expected": "2027-01-04",
+   "expected_at_forecast": "2027-01-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06641089",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2219,6 +2290,8 @@
    "indication": "Heterozygous Familial Hypercholesterolaemia",
    "phase": "Phase 3",
    "expected": "2027-01-04",
+   "expected_at_forecast": "2027-01-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07000136",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2259,7 +2332,9 @@
    "sponsor": "Amgen",
    "indication": "Thyroid Eye Disease",
    "phase": "Phase 1/Phase 2",
-   "expected": "2027-01-06",
+   "expected": "2027-01-07",
+   "expected_at_forecast": "2027-01-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06401044",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2301,6 +2376,8 @@
    "indication": "Neovascular Age-related Macular Degeneration",
    "phase": "Phase 3",
    "expected": "2027-01-08",
+   "expected_at_forecast": "2027-01-08",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06495918",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2342,6 +2419,8 @@
    "indication": "Non-Small Cell Lung Cancer",
    "phase": "Phase 3",
    "expected": "2027-01-08",
+   "expected_at_forecast": "2027-01-08",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05221840",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2383,6 +2462,8 @@
    "indication": "Diabetic Macular Edema (DME)",
    "phase": "Phase 2/Phase 3",
    "expected": "2027-01-11",
+   "expected_at_forecast": "2027-01-11",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06957080",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2424,6 +2505,8 @@
    "indication": "Cardiovascular Disease",
    "phase": "Phase 3",
    "expected": "2027-01-11",
+   "expected_at_forecast": "2027-01-11",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07000123",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2465,6 +2548,8 @@
    "indication": "Melanoma",
    "phase": "Phase 3",
    "expected": "2027-01-15",
+   "expected_at_forecast": "2027-01-15",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05608291",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2506,6 +2591,8 @@
    "indication": "Metastatic Uveal Melanoma",
    "phase": "Phase 2/Phase 3",
    "expected": "2027-01-15",
+   "expected_at_forecast": "2027-01-15",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05987332",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2547,6 +2634,8 @@
    "indication": "Lower Respiratory Tract Illness",
    "phase": "Phase 3",
    "expected": "2027-01-18",
+   "expected_at_forecast": "2027-01-18",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05035212",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2588,6 +2677,8 @@
    "indication": "Non-Small Cell Lung Cancer",
    "phase": "Phase 3",
    "expected": "2027-01-19",
+   "expected_at_forecast": "2027-01-19",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05170204",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2629,6 +2720,8 @@
    "indication": "Dermatitis Atopic",
    "phase": "Phase 3",
    "expected": "2027-01-20",
+   "expected_at_forecast": "2027-01-20",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06241118",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2670,6 +2763,8 @@
    "indication": "Type 2 Diabetes Mellitus (T2DM), Obesity, Overweight",
    "phase": "Phase 3",
    "expected": "2027-01-21",
+   "expected_at_forecast": "2027-01-21",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06858878",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2711,6 +2806,8 @@
    "indication": "Obesity",
    "phase": "Phase 3",
    "expected": "2027-01-21",
+   "expected_at_forecast": "2027-01-21",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06858839",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2752,6 +2849,8 @@
    "indication": "Diabetes Mellitus, Type 1",
    "phase": "Phase 3",
    "expected": "2027-01-25",
+   "expected_at_forecast": "2027-01-25",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07076199",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2793,6 +2892,8 @@
    "indication": "Asthma",
    "phase": "Phase 3",
    "expected": "2027-01-26",
+   "expected_at_forecast": "2027-01-26",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05757102",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2834,6 +2935,8 @@
    "indication": "Breast Cancer",
    "phase": "Phase 3",
    "expected": "2027-01-28",
+   "expected_at_forecast": "2027-01-28",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05038735",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2875,6 +2978,8 @@
    "indication": "Urothelial Carcinoma",
    "phase": "Phase 3",
    "expected": "2027-01-29",
+   "expected_at_forecast": "2027-01-29",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05911295",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2916,6 +3021,8 @@
    "indication": "Melanoma",
    "phase": "Phase 3",
    "expected": "2027-01-29",
+   "expected_at_forecast": "2027-01-29",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04657991",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2957,6 +3064,8 @@
    "indication": "Breast Neoplasms",
    "phase": "Phase 2",
    "expected": "2027-01-29",
+   "expected_at_forecast": "2027-01-29",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04544189",
    "predictions": {
     "Claude Opus 5.5": {
@@ -2991,47 +3100,6 @@
    "outcome_url": ""
   },
   {
-   "task_id": "TF-NCT06589986",
-   "nct_id": "NCT06589986",
-   "drug": "Afimkibart",
-   "sponsor": "Hoffmann-La Roche",
-   "indication": "Moderately to Severely Active Ulcerative Colitis",
-   "phase": "Phase 3",
-   "expected": "2027-01-30",
-   "source_url": "https://clinicaltrials.gov/study/NCT06589986",
-   "predictions": {
-    "Claude Opus 5.5": {
-     "p_fail": 0.1,
-     "asked_at": "2026-12-08T20:09:24+00:00",
-     "reason": "The anti-TL1A class has consistently beaten placebo in UC (afimkibart's TUSCANY-2 Phase 2b plus positive tulisokibart and duvakitug data), and a placebo-controlled treat-through Phase 3 with clinical-remission endpoints at weeks 12 and 52 has a high chance of success, with residual risk from high placebo response, the need to win at both timepoints, or an unexpected safety signal."
-    },
-    "GPT-6.2 Astra": {
-     "p_fail": 0.34,
-     "asked_at": "2026-12-09T00:30:29+00:00",
-     "reason": "Afimkibart showed promising Phase 2 activity but missed its prespecified remission endpoint, leaving meaningful uncertainty about whether it will beat placebo at both Week 12 and Week 52."
-    },
-    "Phase rule (no AI)": {
-     "p_fail": 0.3381,
-     "asked_at": "2026-12-10T18:14:23+00:00",
-     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
-    },
-    "Combined AI forecast": {
-     "p_fail": 0.22,
-     "asked_at": "2026-12-09T00:30:29+00:00",
-     "reason": "Average of 2 AI entrants."
-    }
-   },
-   "spread": 0.24,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
-   "outcome": "",
-   "outcome_detail": "",
-   "outcome_url": ""
-  },
-  {
    "task_id": "TF-NCT04241185",
    "nct_id": "NCT04241185",
    "drug": "Pembrolizumab",
@@ -3039,6 +3107,8 @@
    "indication": "Urinary Bladder Neoplasms",
    "phase": "Phase 3",
    "expected": "2027-01-31",
+   "expected_at_forecast": "2027-01-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04241185",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3080,6 +3150,8 @@
    "indication": "Gastro-enteropancreatic Neuroendocrine Tumor",
    "phase": "Phase 3",
    "expected": "2027-02",
+   "expected_at_forecast": "2027-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05050942",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3121,6 +3193,8 @@
    "indication": "Migraine",
    "phase": "Phase 2",
    "expected": "2027-02",
+   "expected_at_forecast": "2027-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06602479",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3162,6 +3236,8 @@
    "indication": "Glioma",
    "phase": "Phase 2",
    "expected": "2027-02",
+   "expected_at_forecast": "2027-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06413706",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3203,6 +3279,8 @@
    "indication": "Adults With Overweight/Obesity and Type 2 Diabetes",
    "phase": "Phase 2",
    "expected": "2027-02",
+   "expected_at_forecast": "2027-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07724340",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3244,6 +3322,8 @@
    "indication": "Asthma",
    "phase": "Phase 2",
    "expected": "2027-02",
+   "expected_at_forecast": "2027-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06680947",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3285,6 +3365,8 @@
    "indication": "Encephalitis",
    "phase": "Phase 2",
    "expected": "2027-02",
+   "expected_at_forecast": "2027-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06899802",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3326,6 +3408,8 @@
    "indication": "Triple Negative Breast Cancer",
    "phase": "Phase 3",
    "expected": "2027-02",
+   "expected_at_forecast": "2027-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05382286",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3367,6 +3451,8 @@
    "indication": "Vasomotor Symptoms Associated With Menopause",
    "phase": "Phase 1/Phase 2",
    "expected": "2027-02",
+   "expected_at_forecast": "2027-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07118891",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3408,6 +3494,8 @@
    "indication": "Trigeminal Neuralgia",
    "phase": "Phase 2/Phase 3",
    "expected": "2027-02-02",
+   "expected_at_forecast": "2027-02-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05217628",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3449,6 +3537,8 @@
    "indication": "Narcolepsy",
    "phase": "Phase 2",
    "expected": "2027-02-04",
+   "expected_at_forecast": "2027-02-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07493265",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3490,6 +3580,8 @@
    "indication": "Sjogrens Syndrome",
    "phase": "Phase 3",
    "expected": "2027-02-04",
+   "expected_at_forecast": "2027-02-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06741969",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3531,6 +3623,8 @@
    "indication": "Neovascular Age-related Macular Degeneration (nAMD)",
    "phase": "Phase 3",
    "expected": "2027-02-04",
+   "expected_at_forecast": "2027-02-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04657289",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3572,6 +3666,8 @@
    "indication": "Hidradenitis Suppurativa",
    "phase": "Phase 2",
    "expected": "2027-02-05",
+   "expected_at_forecast": "2027-02-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07244263",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3606,47 +3702,6 @@
    "outcome_url": ""
   },
   {
-   "task_id": "TF-NCT06807424",
-   "nct_id": "NCT06807424",
-   "drug": "Icotrokinra",
-   "sponsor": "Janssen Research & Development, LLC",
-   "indication": "Arthritis, Psoriatic",
-   "phase": "Phase 3",
-   "expected": "2027-02-10",
-   "source_url": "https://clinicaltrials.gov/study/NCT06807424",
-   "predictions": {
-    "Claude Opus 5.5": {
-     "p_fail": 0.08,
-     "asked_at": "2026-12-09T00:00:12+00:00",
-     "reason": "Icotrokinra, an oral IL-23 receptor antagonist, showed strong phase 3 efficacy in psoriasis, and the IL-23 class reliably beats placebo on ACR20 at week 16 in PsA, so the main risks are a high placebo response or weaker joint efficacy than in skin."
-    },
-    "GPT-6.2 Astra": {
-     "p_fail": 0.19,
-     "asked_at": "2026-12-09T00:31:36+00:00",
-     "reason": "IL-23 blockade has proven joint efficacy in psoriatic arthritis, making a week-16 ACR20 benefit likely, but icotrokinra’s demonstrated skin efficacy does not guarantee a joint response, particularly in biologic-experienced participants."
-    },
-    "Phase rule (no AI)": {
-     "p_fail": 0.3381,
-     "asked_at": "2026-12-10T18:14:23+00:00",
-     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
-    },
-    "Combined AI forecast": {
-     "p_fail": 0.135,
-     "asked_at": "2026-12-09T00:31:36+00:00",
-     "reason": "Average of 2 AI entrants."
-    }
-   },
-   "spread": 0.11,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
-   "outcome": "",
-   "outcome_detail": "",
-   "outcome_url": ""
-  },
-  {
    "task_id": "TF-NCT04224493",
    "nct_id": "NCT04224493",
    "drug": "Tazemetostat",
@@ -3654,6 +3709,8 @@
    "indication": "Relapsed/Refractory Follicular Lymphoma",
    "phase": "Phase 3",
    "expected": "2027-02-13",
+   "expected_at_forecast": "2027-02-13",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04224493",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3695,6 +3752,8 @@
    "indication": "Lymphoma, Mantle Cell",
    "phase": "Phase 3",
    "expected": "2027-02-15",
+   "expected_at_forecast": "2027-02-15",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT02972840",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3736,6 +3795,8 @@
    "indication": "Psoriatic Arthritis",
    "phase": "Phase 2",
    "expected": "2027-02-17",
+   "expected_at_forecast": "2027-02-17",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07486960",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3777,6 +3838,8 @@
    "indication": "Chronic Kidney Disease With High Proteinuria",
    "phase": "Phase 3",
    "expected": "2027-02-18",
+   "expected_at_forecast": "2027-02-18",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06087835",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3818,6 +3881,8 @@
    "indication": "Anemia Due to Chronic Kidney Disease",
    "phase": "Phase 3",
    "expected": "2027-02-20",
+   "expected_at_forecast": "2027-02-20",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07494409",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3859,6 +3924,8 @@
    "indication": "Chronic Spontaneous Urticaria (CSU)",
    "phase": "Phase 3",
    "expected": "2027-02-22",
+   "expected_at_forecast": "2027-02-22",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06868212",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3900,6 +3967,8 @@
    "indication": "Dyslipidaemia",
    "phase": "Phase 2/Phase 3",
    "expected": "2027-02-22",
+   "expected_at_forecast": "2027-02-22",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06834932",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3941,6 +4010,8 @@
    "indication": "Diffuse Large B-Cell Lymphoma",
    "phase": "Phase 3",
    "expected": "2027-02-22",
+   "expected_at_forecast": "2027-02-22",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04529772",
    "predictions": {
     "Claude Opus 5.5": {
@@ -3982,6 +4053,8 @@
    "indication": "Lupus Nephritis",
    "phase": "Phase 3",
    "expected": "2027-02-23",
+   "expected_at_forecast": "2027-02-23",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05138133",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4023,6 +4096,8 @@
    "indication": "Chronic Idiopathic Constipation (CIC)",
    "phase": "Phase 3",
    "expected": "2027-02-26",
+   "expected_at_forecast": "2027-02-26",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07382167",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4064,6 +4139,8 @@
    "indication": "Obesity",
    "phase": "Phase 2",
    "expected": "2027-02-27",
+   "expected_at_forecast": "2027-02-27",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07073417",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4105,6 +4182,8 @@
    "indication": "Neovascular Age-related Macular Degeneration",
    "phase": "Phase 3",
    "expected": "2027-02-28",
+   "expected_at_forecast": "2027-02-28",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05972473",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4146,6 +4225,8 @@
    "indication": "Hyperphosphatemia",
    "phase": "Phase 2",
    "expected": "2027-02-28",
+   "expected_at_forecast": "2027-02-28",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06712654",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4187,6 +4268,8 @@
    "indication": "Atopic Dermatitis (AD)",
    "phase": "Phase 2",
    "expected": "2027-02-28",
+   "expected_at_forecast": "2027-02-28",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07105488",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4228,6 +4311,8 @@
    "indication": "Metastatic Castrate Resistant Prostate Cancer (mCRPC)",
    "phase": "Phase 3",
    "expected": "2027-02-28",
+   "expected_at_forecast": "2027-02-28",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06551324",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4269,6 +4354,8 @@
    "indication": "Systemic Lupus Erythematosus",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05843643",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4310,6 +4397,8 @@
    "indication": "Dravet Syndrome",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06872125",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4351,6 +4440,8 @@
    "indication": "Amyotrophic Lateral Sclerosis (ALS)",
    "phase": "Phase 2",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07142291",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4392,6 +4483,8 @@
    "indication": "Psoriasis",
    "phase": "Phase 1/Phase 2",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07623486",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4433,6 +4526,8 @@
    "indication": "Idiopathic Short Stature",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06927310",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4474,6 +4569,8 @@
    "indication": "Crohn's Disease",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06063967",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4515,6 +4612,8 @@
    "indication": "Ovarian Cancer",
    "phase": "Phase 1/Phase 2",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06888921",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4556,6 +4655,8 @@
    "indication": "Obesity",
    "phase": "Phase 2",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07215559",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4597,6 +4698,8 @@
    "indication": "Type 2 Diabetes",
    "phase": "Phase 2",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07502495",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4638,6 +4741,8 @@
    "indication": "Obesity",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07285902",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4679,6 +4784,8 @@
    "indication": "Episodic Migraine",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07018700",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4720,6 +4827,8 @@
    "indication": "Diffuse Large B-cell Lymphoma",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06929624",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4761,6 +4870,8 @@
    "indication": "Chronic Migraine",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07018713",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4802,6 +4913,8 @@
    "indication": "Chronic Rhinosinusitis With Nasal Polyps (CRSwNP)",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07107256",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4843,6 +4956,8 @@
    "indication": "Generalized Myasthenia Gravis",
    "phase": "Phase 3",
    "expected": "2027-03",
+   "expected_at_forecast": "2027-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06456580",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4884,6 +4999,8 @@
    "indication": "Obesity",
    "phase": "Phase 3",
    "expected": "2027-03-01",
+   "expected_at_forecast": "2027-03-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07011667",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4925,6 +5042,8 @@
    "indication": "Prostatic Neoplasms",
    "phase": "Phase 3",
    "expected": "2027-03-01",
+   "expected_at_forecast": "2027-03-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT02531516",
    "predictions": {
     "Claude Opus 5.5": {
@@ -4966,6 +5085,8 @@
    "indication": "Refractory or Relapsed Multiple Myeloma",
    "phase": "Phase 3",
    "expected": "2027-03-08",
+   "expected_at_forecast": "2027-03-08",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06952478",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5007,6 +5128,8 @@
    "indication": "Moderate to Severe Plaque Psoriasis",
    "phase": "Phase 3",
    "expected": "2027-03-09",
+   "expected_at_forecast": "2027-03-09",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06506916",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5048,6 +5171,8 @@
    "indication": "Idiopathic Pulmonary Fibrosis",
    "phase": "Phase 2",
    "expected": "2027-03-11",
+   "expected_at_forecast": "2027-03-11",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07036523",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5089,6 +5214,8 @@
    "indication": "Sjogren Disease",
    "phase": "Phase 2",
    "expected": "2027-03-13",
+   "expected_at_forecast": "2027-03-13",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06928142",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5130,6 +5257,8 @@
    "indication": "Thyroid Eye Disease (TED)",
    "phase": "Phase 3",
    "expected": "2027-03-14",
+   "expected_at_forecast": "2027-03-14",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07211776",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5171,6 +5300,8 @@
    "indication": "Carcinoma, Non-Small-Cell Lung",
    "phase": "Phase 3",
    "expected": "2027-03-15",
+   "expected_at_forecast": "2027-03-15",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06140836",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5212,6 +5343,8 @@
    "indication": "Immune System Diseases",
    "phase": "Phase 2",
    "expected": "2027-03-16",
+   "expected_at_forecast": "2027-03-16",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07220811",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5253,6 +5386,8 @@
    "indication": "Chronic Kidney Disease",
    "phase": "Phase 3",
    "expected": "2027-03-16",
+   "expected_at_forecast": "2027-03-16",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07107945",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5294,6 +5429,8 @@
    "indication": "Chronic Obstructive Pulmonary Disease",
    "phase": "Phase 2",
    "expected": "2027-03-17",
+   "expected_at_forecast": "2027-03-17",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06789289",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5335,6 +5472,8 @@
    "indication": "Ovarian Cancer Recurrent",
    "phase": "Phase 2",
    "expected": "2027-03-24",
+   "expected_at_forecast": "2027-03-24",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06014528",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5376,6 +5515,8 @@
    "indication": "Osteoarthritis (OA) of the Knee",
    "phase": "Phase 2",
    "expected": "2027-03-25",
+   "expected_at_forecast": "2027-03-25",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06865079",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5417,6 +5558,8 @@
    "indication": "Chronic Migraine in Children",
    "phase": "Phase 3",
    "expected": "2027-03-26",
+   "expected_at_forecast": "2027-03-26",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04965675",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5458,6 +5601,8 @@
    "indication": "Systemic Lupus Erythematosus",
    "phase": "Phase 3",
    "expected": "2027-03-26",
+   "expected_at_forecast": "2027-03-26",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05639114",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5499,6 +5644,8 @@
    "indication": "Radiographic Axial Spondyloarthritis",
    "phase": "Phase 2",
    "expected": "2027-03-29",
+   "expected_at_forecast": "2027-03-29",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07133633",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5540,6 +5687,8 @@
    "indication": "Primary Membranous Nephropathy",
    "phase": "Phase 2",
    "expected": "2027-03-31",
+   "expected_at_forecast": "2027-03-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06642909",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5581,6 +5730,8 @@
    "indication": "Lupus Erythematosus, Systemic",
    "phase": "Phase 3",
    "expected": "2027-03-31",
+   "expected_at_forecast": "2027-03-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05648500",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5622,6 +5773,8 @@
    "indication": "Spinocerebellar Degeneration",
    "phase": "Phase 3",
    "expected": "2027-03-31",
+   "expected_at_forecast": "2027-03-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07040137",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5663,6 +5816,8 @@
    "indication": "Breast Cancer",
    "phase": "Phase 3",
    "expected": "2027-03-31",
+   "expected_at_forecast": "2027-03-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04873362",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5704,6 +5859,8 @@
    "indication": "Duchenne Muscular Dystrophy",
    "phase": "Phase 2",
    "expected": "2027-03-31",
+   "expected_at_forecast": "2027-03-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07287189",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5745,6 +5902,8 @@
    "indication": "Melanoma",
    "phase": "Phase 3",
    "expected": "2027-03-31",
+   "expected_at_forecast": "2027-03-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05270044",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5786,6 +5945,8 @@
    "indication": "Ovarian Cancer",
    "phase": "Phase 3",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05445778",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5827,6 +5988,8 @@
    "indication": "Amyotrophic Lateral Sclerosis (ALS)",
    "phase": "Phase 2/Phase 3",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07161999",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5868,6 +6031,8 @@
    "indication": "Diabetes Mellitus, Type 1",
    "phase": "Phase 3",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06334133",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5909,6 +6074,8 @@
    "indication": "Non-small Cell Lung Cancer (NSCLC)",
    "phase": "Phase 1/Phase 2",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06162572",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5950,6 +6117,8 @@
    "indication": "Triple Negative Breast Cancer",
    "phase": "Phase 3",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06279364",
    "predictions": {
     "Claude Opus 5.5": {
@@ -5991,6 +6160,8 @@
    "indication": "Neovascular Age-related Macular Degeneration (nAMD)",
    "phase": "Phase 1/Phase 2",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05769153",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6032,6 +6203,8 @@
    "indication": "Venous Leg Ulcer",
    "phase": "Phase 3",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06489028",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6073,6 +6246,8 @@
    "indication": "Multiple Sclerosis, Primary Progressive",
    "phase": "Phase 2",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06384976",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6114,6 +6289,8 @@
    "indication": "Lipoprotein Disorder",
    "phase": "Phase 2",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07185776",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6155,6 +6332,8 @@
    "indication": "Hidradenitis Suppurativa (HS)",
    "phase": "Phase 2",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06993233",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6196,6 +6375,8 @@
    "indication": "Amyotrophic Lateral Sclerosis",
    "phase": "Phase 2/Phase 3",
    "expected": "2027-04",
+   "expected_at_forecast": "2027-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04057898",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6237,6 +6418,8 @@
    "indication": "Myopia",
    "phase": "Phase 3",
    "expected": "2027-04-01",
+   "expected_at_forecast": "2027-04-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07790640",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6278,6 +6461,8 @@
    "indication": "Plasma Cell Myeloma",
    "phase": "Phase 3",
    "expected": "2027-04-05",
+   "expected_at_forecast": "2027-04-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT03319667",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6319,6 +6504,8 @@
    "indication": "Complex Cardiovascular Surgery With Cardiopulmonary Bypass",
    "phase": "Phase 3",
    "expected": "2027-04-06",
+   "expected_at_forecast": "2027-04-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07094087",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6360,6 +6547,8 @@
    "indication": "Type II Diabetes Mellitus",
    "phase": "Phase 2",
    "expected": "2027-04-08",
+   "expected_at_forecast": "2027-04-08",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07340320",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6401,6 +6590,8 @@
    "indication": "Microscopic Colitis",
    "phase": "Phase 2",
    "expected": "2027-04-08",
+   "expected_at_forecast": "2027-04-08",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07156175",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6442,6 +6633,8 @@
    "indication": "Chronic Kidney Disease",
    "phase": "Phase 3",
    "expected": "2027-04-10",
+   "expected_at_forecast": "2027-04-10",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05196035",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6483,6 +6676,8 @@
    "indication": "Systemic Lupus Erythematosus",
    "phase": "Phase 3",
    "expected": "2027-04-12",
+   "expected_at_forecast": "2027-04-12",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05624749",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6524,6 +6719,8 @@
    "indication": "Interstitial Lung Diseases",
    "phase": "Phase 3",
    "expected": "2027-04-15",
+   "expected_at_forecast": "2027-04-15",
+   "registry_status": "RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06806592",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6565,6 +6762,8 @@
    "indication": "Metastatic Colorectal Cancer",
    "phase": "Phase 2",
    "expected": "2027-04-16",
+   "expected_at_forecast": "2027-04-16",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06106308",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6606,6 +6805,8 @@
    "indication": "Paroxysmal Nocturnal Hemoglobinuria",
    "phase": "Phase 3",
    "expected": "2027-04-18",
+   "expected_at_forecast": "2027-04-18",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04432584",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6647,6 +6848,8 @@
    "indication": "Bladder Cancer",
    "phase": "Phase 1/Phase 2",
    "expected": "2027-04-23",
+   "expected_at_forecast": "2027-04-23",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06305767",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6688,6 +6891,8 @@
    "indication": "Dermatitis, Atopic",
    "phase": "Phase 3",
    "expected": "2027-04-25",
+   "expected_at_forecast": "2027-04-25",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06526182",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6729,6 +6934,8 @@
    "indication": "Lipoprotein Disorder",
    "phase": "Phase 2",
    "expected": "2027-04-26",
+   "expected_at_forecast": "2027-04-26",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07235046",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6769,7 +6976,9 @@
    "sponsor": "Amgen",
    "indication": "Obesity Disease",
    "phase": "Phase 3",
-   "expected": "2027-04-27",
+   "expected": "2027-04-28",
+   "expected_at_forecast": "2027-04-27",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06987695",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6811,6 +7020,8 @@
    "indication": "Asthma",
    "phase": "Phase 2",
    "expected": "2027-04-29",
+   "expected_at_forecast": "2027-04-29",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07011524",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6852,6 +7063,8 @@
    "indication": "Type 2 Diabetes (T2DM)",
    "phase": "Phase 3",
    "expected": "2027-04-30",
+   "expected_at_forecast": "2027-04-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07064486",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6893,6 +7106,8 @@
    "indication": "Gout",
    "phase": "Phase 3",
    "expected": "2027-04-30",
+   "expected_at_forecast": "2027-04-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07414394",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6934,6 +7149,8 @@
    "indication": "Generalized Myasthenia Gravis",
    "phase": "Phase 3",
    "expected": "2027-04-30",
+   "expected_at_forecast": "2027-04-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06517758",
    "predictions": {
     "Claude Opus 5.5": {
@@ -6975,6 +7192,8 @@
    "indication": "Eosinophilic Esophagitis (EoE)",
    "phase": "Phase 2",
    "expected": "2027-04-30",
+   "expected_at_forecast": "2027-04-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06598462",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7016,6 +7235,8 @@
    "indication": "Chronic Lymphocytic Leukemia",
    "phase": "Phase 3",
    "expected": "2027-04-30",
+   "expected_at_forecast": "2027-04-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT03836261",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7057,6 +7278,8 @@
    "indication": "MASH - Metabolic Dysfunction-Associated Steatohepatitis",
    "phase": "Phase 2",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07491458",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7098,6 +7321,8 @@
    "indication": "SCLC",
    "phase": "Phase 3",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06616532",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7139,6 +7364,8 @@
    "indication": "T2DM",
    "phase": "Phase 2",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07599410",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7180,6 +7407,8 @@
    "indication": "Systemic Sclerosis (SSc)",
    "phase": "Phase 2",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06843239",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7221,6 +7450,8 @@
    "indication": "Agitation",
    "phase": "Phase 2",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06052254",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7262,6 +7493,8 @@
    "indication": "Idiopathic Pulmonary Fibrosis (IPF)",
    "phase": "Phase 2",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06588686",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7303,6 +7536,8 @@
    "indication": "Obesity",
    "phase": "Phase 2",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07458269",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7344,6 +7579,8 @@
    "indication": "Huntington Disease",
    "phase": "Phase 2/Phase 3",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06873334",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7385,6 +7622,8 @@
    "indication": "Cerebral Adrenoleukodystrophy (cALD)",
    "phase": "Phase 3",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05819866",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7426,6 +7665,8 @@
    "indication": "Major Depressive Disorder",
    "phase": "Phase 3",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07076407",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7467,6 +7708,8 @@
    "indication": "Non-Small Cell Lung Cancer",
    "phase": "Phase 3",
    "expected": "2027-05",
+   "expected_at_forecast": "2027-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06670196",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7508,6 +7751,8 @@
    "indication": "Primary Sjögren Syndrome",
    "phase": "Phase 2",
    "expected": "2027-05-01",
+   "expected_at_forecast": "2027-05-01",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06440525",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7549,6 +7794,8 @@
    "indication": "Eczema",
    "phase": "Phase 3",
    "expected": "2027-05-02",
+   "expected_at_forecast": "2027-05-02",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06807268",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7590,6 +7837,8 @@
    "indication": "Breast Cancer; HER2-positive; Metastatic",
    "phase": "Phase 3",
    "expected": "2027-05-03",
+   "expected_at_forecast": "2027-05-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04784715",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7631,6 +7880,8 @@
    "indication": "Osteogenesis Imperfecta",
    "phase": "Phase 3",
    "expected": "2027-05-04",
+   "expected_at_forecast": "2027-05-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05972551",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7672,6 +7923,8 @@
    "indication": "Gastric Cancer",
    "phase": "Phase 2",
    "expected": "2027-05-04",
+   "expected_at_forecast": "2027-05-04",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04379596",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7713,6 +7966,8 @@
    "indication": "Metastatic Breast Cancer",
    "phase": "Phase 2",
    "expected": "2027-05-05",
+   "expected_at_forecast": "2027-05-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06428396",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7754,6 +8009,8 @@
    "indication": "Lung Neoplasms",
    "phase": "Phase 3",
    "expected": "2027-05-05",
+   "expected_at_forecast": "2027-05-05",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04380636",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7795,6 +8052,8 @@
    "indication": "Multiple Sclerosis",
    "phase": "Phase 3",
    "expected": "2027-05-06",
+   "expected_at_forecast": "2027-05-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06141473",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7836,6 +8095,8 @@
    "indication": "Myelin Oligodendrocyte Glycoprotein Antibody-associated Disease (MOGAD)",
    "phase": "Phase 3",
    "expected": "2027-05-06",
+   "expected_at_forecast": "2027-05-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05063162",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7877,6 +8138,8 @@
    "indication": "Non-small Cell Lung Cancer (NSCLC)",
    "phase": "Phase 3",
    "expected": "2027-05-10",
+   "expected_at_forecast": "2027-05-10",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06074588",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7918,6 +8181,8 @@
    "indication": "Obesity",
    "phase": "Phase 3",
    "expected": "2027-05-11",
+   "expected_at_forecast": "2027-05-11",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07220642",
    "predictions": {
     "Claude Opus 5.5": {
@@ -7959,6 +8224,8 @@
    "indication": "Overweight",
    "phase": "Phase 3",
    "expected": "2027-05-12",
+   "expected_at_forecast": "2027-05-12",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07220759",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8000,6 +8267,8 @@
    "indication": "Ovarian Neoplasm Epithelial",
    "phase": "Phase 2",
    "expected": "2027-05-15",
+   "expected_at_forecast": "2027-05-15",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05605535",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8041,6 +8310,8 @@
    "indication": "Hidradenitis Suppurativa",
    "phase": "Phase 3",
    "expected": "2027-05-17",
+   "expected_at_forecast": "2027-05-17",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06799000",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8082,6 +8353,8 @@
    "indication": "Atopic Dermatitis",
    "phase": "Phase 2",
    "expected": "2027-05-17",
+   "expected_at_forecast": "2027-05-17",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07277660",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8123,6 +8396,8 @@
    "indication": "Psoriatic Arthritis",
    "phase": "Phase 3",
    "expected": "2027-05-18",
+   "expected_at_forecast": "2027-05-18",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06671483",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8164,6 +8439,8 @@
    "indication": "Chronic Lymphocytic Leukemia",
    "phase": "Phase 3",
    "expected": "2027-05-19",
+   "expected_at_forecast": "2027-05-19",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05624554",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8205,6 +8482,8 @@
    "indication": "Multiple Sclerosis, Relapsing-Remitting",
    "phase": "Phase 3",
    "expected": "2027-05-20",
+   "expected_at_forecast": "2027-05-20",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT03958877",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8246,6 +8525,8 @@
    "indication": "Endometrial Neoplasms",
    "phase": "Phase 3",
    "expected": "2027-05-27",
+   "expected_at_forecast": "2027-05-27",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05173987",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8287,6 +8568,8 @@
    "indication": "Overweight , Obesity",
    "phase": "Phase 3",
    "expected": "2027-05-29",
+   "expected_at_forecast": "2027-05-29",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07230119",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8328,6 +8611,8 @@
    "indication": "Early Alzheimer's Disease",
    "phase": "Phase 2",
    "expected": "2027-05-31",
+   "expected_at_forecast": "2027-05-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05531656",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8369,6 +8654,8 @@
    "indication": "Metastatic Urothelial Carcinoma",
    "phase": "Phase 1/Phase 2",
    "expected": "2027-05-31",
+   "expected_at_forecast": "2027-05-31",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05845814",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8410,6 +8697,8 @@
    "indication": "Multiple Myeloma",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT03539744",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8451,6 +8740,8 @@
    "indication": "Low-grade Glioma",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05566795",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8492,6 +8783,8 @@
    "indication": "Obesity",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07232719",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8533,6 +8826,8 @@
    "indication": "Androgenetic Alopecia (AGA)",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07146022",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8574,6 +8869,8 @@
    "indication": "Corneal Edema",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07368959",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8615,6 +8912,8 @@
    "indication": "Urothelial Carcinoma",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06857175",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8656,6 +8955,8 @@
    "indication": "Neuroendocrine Tumors",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT04919226",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8697,6 +8998,8 @@
    "indication": "Locally Advanced Pancreatic Cancer",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT03257033",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8738,6 +9041,8 @@
    "indication": "Endometriosis",
    "phase": "Phase 2",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07260669",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8779,6 +9084,8 @@
    "indication": "Macular Neovascularization Secondary to Age-Related Macular Degeneration",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06864988",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8820,6 +9127,8 @@
    "indication": "Atopic Dermatitis",
    "phase": "Phase 2",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07217015",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8861,6 +9170,8 @@
    "indication": "Pulmonary Fibrosis",
    "phase": "Phase 2",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06329401",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8902,6 +9213,8 @@
    "indication": "Breast Cancer",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT03980054",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8943,6 +9256,8 @@
    "indication": "Severe Hypertriglyceridemia With a High Risk of Acute Pancreatitis",
    "phase": "Phase 2",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07308392",
    "predictions": {
     "Claude Opus 5.5": {
@@ -8984,6 +9299,8 @@
    "indication": "End Stage Renal Disease (ESRD)",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT05908084",
    "predictions": {
     "Claude Opus 5.5": {
@@ -9025,6 +9342,8 @@
    "indication": "Hidradenitis Suppurativa",
    "phase": "Phase 3",
    "expected": "2027-06-03",
+   "expected_at_forecast": "2027-06-03",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06840392",
    "predictions": {
     "Claude Opus 5.5": {
@@ -9066,6 +9385,8 @@
    "indication": "Asthma",
    "phase": "Phase 2",
    "expected": "2027-06-07",
+   "expected_at_forecast": "2027-06-07",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06932263",
    "predictions": {
     "Claude Opus 5.5": {
@@ -9107,6 +9428,8 @@
    "indication": "Asthma",
    "phase": "Phase 2",
    "expected": "2027-06-21",
+   "expected_at_forecast": "2027-06-21",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT06676319",
    "predictions": {
     "Claude Opus 5.5": {
@@ -9148,6 +9471,8 @@
    "indication": "Indolent Systemic Mastocytosis",
    "phase": "Phase 2",
    "expected": "2027-06-23",
+   "expected_at_forecast": "2027-06-23",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT03731260",
    "predictions": {
     "Claude Opus 5.5": {
@@ -9189,6 +9514,8 @@
    "indication": "Obesity",
    "phase": "Phase 2",
    "expected": "2027-06-26",
+   "expected_at_forecast": "2027-06-26",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
    "source_url": "https://clinicaltrials.gov/study/NCT07662122",
    "predictions": {
     "Claude Opus 5.5": {
@@ -9223,6 +9550,135 @@
    "outcome_url": ""
   },
   {
+   "task_id": "TF-NCT06206733",
+   "nct_id": "NCT06206733",
+   "drug": "ASKB589",
+   "sponsor": "AskGene Pharma, Inc.",
+   "indication": "Gastroesophageal Junction Adenocarcinoma",
+   "phase": "Phase 3",
+   "expected": "2027-06-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
+   "source_url": "https://clinicaltrials.gov/study/NCT06206733",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-08T20:05:24+00:00",
+     "reason": "CLDN18.2 antibodies have reliably improved PFS when added to chemotherapy (SPOTLIGHT/GLOW), and ASKB589's phase 2 combination data were encouraging, but the added benefit on top of a PD-1 backbone is unproven, which leaves meaningful risk."
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-09T00:11:43+00:00",
+     "reason": "Prior phase 3 PFS gains with zolbetuximab plus chemotherapy in CLDN18.2-positive disease support the target, but ASKB589 must show a statistically significant benefit over CAPOX plus tislelizumab, not CAPOX alone."
+    },
+    "Phase rule (no AI)": {
+     "p_fail": 0.3381,
+     "asked_at": "2026-12-10T18:14:23+00:00",
+     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
+    },
+    "Combined AI forecast": {
+     "p_fail": 0.385,
+     "asked_at": "2026-12-09T00:11:43+00:00",
+     "reason": "Average of 2 AI entrants."
+    }
+   },
+   "spread": 0.07,
+   "known": false,
+   "known_kind": "",
+   "known_note": "",
+   "known_url": "",
+   "known_on": "",
+   "outcome": "",
+   "outcome_detail": "",
+   "outcome_url": ""
+  },
+  {
+   "task_id": "TF-NCT05909397",
+   "nct_id": "NCT05909397",
+   "drug": "Vepdegestrant (ARV-471/PF-07850327)",
+   "sponsor": "Pfizer",
+   "indication": "Breast Cancer",
+   "phase": "Phase 3",
+   "expected": "2027-06-30",
+   "expected_at_forecast": "2026-12-30",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
+   "source_url": "https://clinicaltrials.gov/study/NCT05909397",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-08T20:05:37+00:00",
+     "reason": "Pfizer and Arvinas decided in 2025 not to run the Phase 3 PFS portion of VERITAC-3, citing a shifting first-line landscape and a vepdegestrant–palbociclib interaction that raised neutropenia concerns, so only descriptive lead-in safety data are likely and the efficacy endpoint will probably never be met."
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-09T00:11:55+00:00",
+     "reason": "Excluding early relapse on adjuvant endocrine therapy selects for patients likely to respond well to letrozole plus palbociclib, making a statistically significant progression-free survival advantage from substituting vepdegestrant unlikely."
+    },
+    "Phase rule (no AI)": {
+     "p_fail": 0.3381,
+     "asked_at": "2026-12-10T18:14:23+00:00",
+     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
+    },
+    "Combined AI forecast": {
+     "p_fail": 0.67,
+     "asked_at": "2026-12-09T00:11:55+00:00",
+     "reason": "Average of 2 AI entrants."
+    }
+   },
+   "spread": 0.1,
+   "known": false,
+   "known_kind": "",
+   "known_note": "",
+   "known_url": "",
+   "known_on": "",
+   "outcome": "",
+   "outcome_detail": "",
+   "outcome_url": ""
+  },
+  {
+   "task_id": "TF-NCT06807424",
+   "nct_id": "NCT06807424",
+   "drug": "Icotrokinra",
+   "sponsor": "Janssen Research & Development, LLC",
+   "indication": "Arthritis, Psoriatic",
+   "phase": "Phase 3",
+   "expected": "2027-11-23",
+   "expected_at_forecast": "2027-02-10",
+   "registry_status": "ACTIVE_NOT_RECRUITING",
+   "source_url": "https://clinicaltrials.gov/study/NCT06807424",
+   "predictions": {
+    "Claude Opus 5.5": {
+     "p_fail": 0.08,
+     "asked_at": "2026-12-09T00:00:12+00:00",
+     "reason": "Icotrokinra, an oral IL-23 receptor antagonist, showed strong phase 3 efficacy in psoriasis, and the IL-23 class reliably beats placebo on ACR20 at week 16 in PsA, so the main risks are a high placebo response or weaker joint efficacy than in skin."
+    },
+    "GPT-6.2 Astra": {
+     "p_fail": 0.19,
+     "asked_at": "2026-12-09T00:31:36+00:00",
+     "reason": "IL-23 blockade has proven joint efficacy in psoriatic arthritis, making a week-16 ACR20 benefit likely, but icotrokinra’s demonstrated skin efficacy does not guarantee a joint response, particularly in biologic-experienced participants."
+    },
+    "Phase rule (no AI)": {
+     "p_fail": 0.3381,
+     "asked_at": "2026-12-10T18:14:23+00:00",
+     "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
+    },
+    "Combined AI forecast": {
+     "p_fail": 0.135,
+     "asked_at": "2026-12-09T00:31:36+00:00",
+     "reason": "Average of 2 AI entrants."
+    }
+   },
+   "spread": 0.11,
+   "known": false,
+   "known_kind": "",
+   "known_note": "",
+   "known_url": "",
+   "known_on": "",
+   "outcome": "",
+   "outcome_detail": "",
+   "outcome_url": ""
+  },
+  {
    "task_id": "TF-NCT06726265",
    "nct_id": "NCT06726265",
    "drug": "eftilagimod alfa",
@@ -9230,6 +9686,8 @@
    "indication": "Advanced/Metastatic Non-Small Cell Lung Cancer (NSCLC)",
    "phase": "Phase 3",
    "expected": "2027-06",
+   "expected_at_forecast": "2027-06",
+   "registry_status": "",
    "source_url": "https://clinicaltrials.gov/study/NCT06726265",
    "predictions": {
     "Claude Opus 5.5": {

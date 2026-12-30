@@ -8,7 +8,7 @@
   <p class="lede">{{ r.indication }} · {{ r.sponsor }} · {{ r.phase }}</p>
 
   <div class="stats stats-plain">
-    <div><strong>{{ r.expected|nice_date }}</strong><span>trial due to finish</span></div>
+    <div><strong>{{ r.expected|nice_date }}</strong><span>trial due to finish{% if r.expected_at_forecast and r.expected_at_forecast != r.expected %} (registry said {{ r.expected_at_forecast|nice_date }} when forecast){% endif %}</span></div>
     <div><strong>{% if r.known %}Not scored{% elif r.outcome == "failed" %}Failed{% elif r.outcome == "succeeded" %}Succeeded{% elif r.outcome == "void" %}Not graded{% else %}Running{% endif %}</strong><span>status</span></div>
     {% if r.spread is not none %}<div><strong>{{ "%.0f"|format(r.spread * 100) }} pts</strong><span>gap between the AI entrants</span></div>{% endif %}
   </div>

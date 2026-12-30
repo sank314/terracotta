@@ -18,6 +18,7 @@ Files (all in bench/forecast/ unless noted):
   predictions.jsonl  append-only log of every prediction; never edit by hand
   outcomes.jsonl     how each trial ended, from the registry or outcomes_manual.csv
   outcomes_manual.csv  outcomes you enter yourself from a press release, with the link
+  registry_dates.json  each trial's status and finish date as the registry shows them now (refreshed by resolve)
   known_results.csv  trials left out of the score: an entrant's reason pointed to the outcome, or our own
                      check found the result was public before the forecast (entrant_quoted left empty)
   locks.jsonl        every fingerprint of the log, oldest first; each must still match the start of the log
@@ -50,6 +51,7 @@ PREDICTIONS = os.path.join(DIR, "predictions.jsonl")
 OUTCOMES = os.path.join(DIR, "outcomes.jsonl")
 MANUAL = os.path.join(DIR, "outcomes_manual.csv")
 KNOWN = os.path.join(DIR, "known_results.csv")
+DATES = os.path.join(DIR, "registry_dates.json")
 LOCKS = os.path.join(DIR, "locks.jsonl")
 SITE = os.path.join(ROOT, "data", "bench", "forecast.json")
 OPEN_SITE = os.path.join(ROOT, "data", "bench", "open_trials.json")
@@ -367,9 +369,16 @@ def cmd_resolve(args):
                             "resolved_by": "manual", "resolved_at": now()})
                 known.add(r["task_id"])
     tasks = [t for t in read_jsonl(TASKS) if t["task_id"] not in known]
+    dates = json.load(open(DATES)) if os.path.exists(DATES) else {}
     for i, t in enumerate(tasks, 1):
         study = get_json(f"{API}/{t['nct_id']}?fields={urllib.parse.quote(FIELDS)}&format=json")
         res = outcome_from_registry(study)
+        sm = study["protocolSection"]["statusModule"]
+        dates[t["task_id"]] = {"status": sm.get("overallStatus", ""),
+                               "primary_completion": parse.g(sm, "primaryCompletionDateStruct", "date", default=""),
+                               "date_type": parse.g(sm, "primaryCompletionDateStruct", "type", default=""),
+                               "registry_updated": parse.g(sm, "lastUpdatePostDateStruct", "date", default=""),
+                               "checked": dt.date.today().isoformat()}
         if res:
             st = study["protocolSection"]["statusModule"]
             new.append({"task_id": t["task_id"], "outcome": res[0], "detail": res[1], "source_url": t["source_url"],
@@ -380,7 +389,11 @@ def cmd_resolve(args):
     with open(OUTCOMES, "a", encoding="utf-8") as f:
         for o in new:
             f.write(json.dumps(o, ensure_ascii=False) + "\n")
-    print(f"\n{len(new)} trials resolved this run")
+    json.dump(dates, open(DATES, "w"), indent=0, sort_keys=True)
+    moved = sum(1 for t in tasks if dates[t["task_id"]]["primary_completion"]
+                and dates[t["task_id"]]["primary_completion"] != t["expected_primary_completion"])
+    print(f"\n{moved} trials now show a different finish date in the registry than when they were forecast")
+    print(f"{len(new)} trials resolved this run")
     cmd_publish(args)
 
 
@@ -430,6 +443,7 @@ def cmd_publish(args):
     outcomes = {o["task_id"]: o for o in read_jsonl(OUTCOMES)}
     known = known_results()
     locks = check_locks()
+    dates = json.load(open(DATES)) if os.path.exists(DATES) else {}
     today = dt.date.today().isoformat()
 
     kinds, order = {}, []
@@ -480,7 +494,12 @@ def cmd_publish(args):
         ps = by_task.get(tid, {})
         vals = [ps[n]["p_fail"] for n in ai if n in ps]
         rows.append({"task_id": tid, "nct_id": t["nct_id"], "drug": t["drug"], "sponsor": t["sponsor"],
-                     "indication": t["indication"], "phase": t["phase"], "expected": t["expected_primary_completion"],
+                     "indication": t["indication"], "phase": t["phase"],
+                     # "expected" is the registry's finish date today; "expected_at_forecast" is what it
+                     # said when the trial was chosen, which is the date every entrant was shown.
+                     "expected": dates.get(tid, {}).get("primary_completion") or t["expected_primary_completion"],
+                     "expected_at_forecast": t["expected_primary_completion"],
+                     "registry_status": dates.get(tid, {}).get("status", ""),
                      "source_url": t["source_url"], "predictions": ps,
                      "spread": round(max(vals) - min(vals), 4) if len(vals) >= 2 else None,
                      "known": bool(tid in known),
