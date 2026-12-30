@@ -57,6 +57,9 @@ SITE = os.path.join(ROOT, "data", "bench", "forecast.json")
 OPEN_SITE = os.path.join(ROOT, "data", "bench", "open_trials.json")
 RULE_ID, RULE_NAME = "phase-rule", "Phase rule (no AI)"
 COMBINED = "Combined AI forecast"
+# The combined forecast averages only the AI entrants that forecast in the opening round. An entrant
+# that joins later gets its own row, and never changes a combined forecast that was already public.
+COMBINED_UNTIL = "2026-12-10"
 
 API = "https://clinicaltrials.gov/api/v2/studies"
 FIELDS = ",".join([
@@ -460,16 +463,20 @@ def cmd_publish(args):
         by_task.setdefault(p["task_id"], {})[name] = {
             "p_fail": p["p_fail"], "asked_at": p["asked_at"], "reason": reason_of(p.get("answer_text", ""))}
 
-    # The combined forecast is the plain average of the AI entrants on a trial. It is worked
-    # out from locked predictions, so it is fixed the moment they are.
+    # The combined forecast is the plain average of the opening-round AI entrants on a trial. It is
+    # worked out from locked predictions, so it is fixed the moment they are.
     ai = [n for n in order if kinds[n] == "ai"]
-    if len(ai) >= 2:
+    first = {}
+    for p in preds:
+        first[p["model_name"]] = min(first.get(p["model_name"], p["asked_at"]), p["asked_at"])
+    founders = [n for n in ai if first[n][:10] <= COMBINED_UNTIL]
+    if len(founders) >= 2:
         for tid, ps in by_task.items():
-            got = [ps[n] for n in ai if n in ps]
+            got = [ps[n] for n in founders if n in ps]
             if len(got) >= 2:
                 ps[COMBINED] = {"p_fail": round(sum(g["p_fail"] for g in got) / len(got), 4),
                                 "asked_at": max(g["asked_at"] for g in got),
-                                "reason": f"Average of {len(got)} AI entrants."}
+                                "reason": f"Average of the {len(got)} AI entrants from the opening round."}
         kinds[COMBINED] = "combined"
         order.append(COMBINED)
 

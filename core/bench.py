@@ -33,7 +33,7 @@ SAMPLE_REPORT = _load("sample_report.json", {})
 ROWS = {r["task_id"]: r for r in FORECAST.get("rows", [])}
 DOSSIERS = {t["task_id"]: t["dossier"] for t in OPEN_TRIALS.get("trials", [])}
 KINDS = FORECAST.get("kinds", {})
-KIND_LABEL = {"ai": "AI model", "rule": "Rule, no AI", "combined": "Average of the AI entrants", "team": "Human team"}
+KIND_LABEL = {"ai": "AI model", "rule": "Rule, no AI", "combined": "Average of the opening-round AI entrants", "team": "Human team"}
 
 
 def nice_date(s, year=True):

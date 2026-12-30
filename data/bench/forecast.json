@@ -4,9 +4,9 @@
  "known_results": 24,
  "known_by_entrant": 19,
  "known_by_check": 5,
- "predictions": 669,
+ "predictions": 761,
  "resolved": 0,
- "sha256": "938c17fd3193d84d783921721a49a572ca2b81c738af06d10c409a15bf902546",
+ "sha256": "ebcd9d1e40d0b5589ac6e631c107f91b5bb9c88ddb2713d1ba450aceba59db60",
  "locks": [
   {
    "date": "2026-12-08",
@@ -17,18 +17,25 @@
    "date": "2026-12-10",
    "lines": 669,
    "sha256": "938c17fd3193d84d783921721a49a572ca2b81c738af06d10c409a15bf902546"
+  },
+  {
+   "date": "2026-12-30",
+   "lines": 761,
+   "sha256": "ebcd9d1e40d0b5589ac6e631c107f91b5bb9c88ddb2713d1ba450aceba59db60"
   }
  ],
  "models": [
   "Claude Opus 5.5",
   "GPT-6.2 Astra",
   "Phase rule (no AI)",
+  "gpt-oss-120b",
   "Combined AI forecast"
  ],
  "kinds": {
   "Claude Opus 5.5": "ai",
   "GPT-6.2 Astra": "ai",
   "Phase rule (no AI)": "rule",
+  "gpt-oss-120b": "ai",
   "Combined AI forecast": "combined"
  },
  "scores": [
@@ -60,6 +67,15 @@
    "first_prediction": "2026-12-10"
   },
   {
+   "name": "gpt-oss-120b",
+   "kind": "ai",
+   "open": 85,
+   "graded": null,
+   "says_fail": 56,
+   "mean_p_fail": 0.5535,
+   "first_prediction": "2026-12-30"
+  },
+  {
    "name": "Combined AI forecast",
    "kind": "combined",
    "open": 199,
@@ -80,14 +96,14 @@
   "TF-NCT07162883"
  ],
  "disagree": [
-  "TF-NCT06873334",
-  "TF-NCT07308392",
-  "TF-NCT04224493",
-  "TF-NCT06646055",
-  "TF-NCT04657289",
-  "TF-NCT06929624",
-  "TF-NCT06857175",
-  "TF-NCT05987332"
+  "TF-NCT05911295",
+  "TF-NCT07205900",
+  "TF-NCT07215559",
+  "TF-NCT07118891",
+  "TF-NCT06589986",
+  "TF-NCT06884293",
+  "TF-NCT07493265",
+  "TF-NCT04224493"
  ],
  "by_month": [
   [
@@ -162,7 +178,7 @@
     "Combined AI forecast": {
      "p_fail": 0.475,
      "asked_at": "2026-12-09T00:11:52+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.35,
@@ -205,7 +221,7 @@
     "Combined AI forecast": {
      "p_fail": 0.54,
      "asked_at": "2026-12-09T00:11:58+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -245,13 +261,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:09:18+00:00",
+     "reason": "Based on typical Phase 3 success rates for ulcerative colitis therapies and the inherent uncertainty of a novel biologic, there is roughly a two‑thirds chance the trial will not meet its primary endpoints or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.22,
      "asked_at": "2026-12-09T00:30:29+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.24,
+   "spread": 0.56,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -291,7 +312,7 @@
     "Combined AI forecast": {
      "p_fail": 0.22,
      "asked_at": "2026-12-09T00:10:40+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.04,
@@ -334,7 +355,7 @@
     "Combined AI forecast": {
      "p_fail": 0.2,
      "asked_at": "2026-12-09T00:10:46+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -377,7 +398,7 @@
     "Combined AI forecast": {
      "p_fail": 0.65,
      "asked_at": "2026-12-09T00:10:51+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -420,7 +441,7 @@
     "Combined AI forecast": {
      "p_fail": 0.375,
      "asked_at": "2026-12-09T00:10:54+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.15,
@@ -463,7 +484,7 @@
     "Combined AI forecast": {
      "p_fail": 0.06,
      "asked_at": "2026-12-09T00:10:57+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -506,7 +527,7 @@
     "Combined AI forecast": {
      "p_fail": 0.385,
      "asked_at": "2026-12-09T00:11:04+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.07,
@@ -549,7 +570,7 @@
     "Combined AI forecast": {
      "p_fail": 0.64,
      "asked_at": "2026-12-09T00:11:06+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.18,
@@ -592,7 +613,7 @@
     "Combined AI forecast": {
      "p_fail": 0.34,
      "asked_at": "2026-12-09T00:11:10+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -635,7 +656,7 @@
     "Combined AI forecast": {
      "p_fail": 0.71,
      "asked_at": "2026-12-09T00:11:13+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -678,7 +699,7 @@
     "Combined AI forecast": {
      "p_fail": 0.755,
      "asked_at": "2026-12-09T00:11:17+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.05,
@@ -721,7 +742,7 @@
     "Combined AI forecast": {
      "p_fail": 0.27,
      "asked_at": "2026-12-09T00:11:19+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.0,
@@ -764,7 +785,7 @@
     "Combined AI forecast": {
      "p_fail": 0.885,
      "asked_at": "2026-12-09T00:11:33+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.21,
@@ -807,7 +828,7 @@
     "Combined AI forecast": {
      "p_fail": 0.41,
      "asked_at": "2026-12-09T00:11:36+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -850,7 +871,7 @@
     "Combined AI forecast": {
      "p_fail": 0.325,
      "asked_at": "2026-12-09T00:11:39+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.15,
@@ -893,7 +914,7 @@
     "Combined AI forecast": {
      "p_fail": 0.15,
      "asked_at": "2026-12-09T00:11:48+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.06,
@@ -936,7 +957,7 @@
     "Combined AI forecast": {
      "p_fail": 0.86,
      "asked_at": "2026-12-09T00:12:01+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.2,
@@ -979,7 +1000,7 @@
     "Combined AI forecast": {
      "p_fail": 0.5,
      "asked_at": "2026-12-09T00:12:04+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.16,
@@ -1022,7 +1043,7 @@
     "Combined AI forecast": {
      "p_fail": 0.6,
      "asked_at": "2026-12-09T00:12:07+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.04,
@@ -1062,13 +1083,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-30T09:02:23+00:00",
+     "reason": "The novel aldosterone synthase inhibitor adds modest incremental benefit to established SGLT2 therapy in a hard CKD composite endpoint, making success less likely."
+    },
     "Combined AI forecast": {
      "p_fail": 0.39,
      "asked_at": "2026-12-09T00:12:12+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.02,
+   "spread": 0.24,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1105,13 +1131,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.78,
+     "asked_at": "2026-12-30T09:02:23+00:00",
+     "reason": "Given the modest historical Phase II success rate in oncology and the added safety challenges of an IL‑2 fusion, a head‑to‑head comparison against pembrolizumab makes failure more likely."
+    },
     "Combined AI forecast": {
      "p_fail": 0.45,
      "asked_at": "2026-12-09T00:12:15+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.3,
+   "spread": 0.48,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1148,13 +1179,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.78,
+     "asked_at": "2026-12-30T09:02:24+00:00",
+     "reason": "Phase‑3 trials for novel Dravet‑syndrome drugs historically have low success rates due to stringent seizure‑frequency endpoints and safety concerns, making failure more likely."
+    },
     "Combined AI forecast": {
      "p_fail": 0.34,
      "asked_at": "2026-12-09T00:12:19+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.08,
+   "spread": 0.48,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1191,13 +1227,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:02:24+00:00",
+     "reason": "The modest sample size and dual co-primary endpoints raise the bar for efficacy, reducing the likelihood of meeting both outcomes."
+    },
     "Combined AI forecast": {
      "p_fail": 0.76,
      "asked_at": "2026-12-09T00:12:22+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.08,
+   "spread": 0.12,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1234,13 +1275,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-30T09:02:25+00:00",
+     "reason": "Biosimilar PK equivalence studies historically succeed at ~85‑90% rate, so failure risk is low but possible due to PK variance or unexpected safety signals."
+    },
     "Combined AI forecast": {
      "p_fail": 0.085,
      "asked_at": "2026-12-09T00:12:26+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.05,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1277,13 +1323,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.71,
+     "asked_at": "2026-12-30T09:02:31+00:00",
+     "reason": "Given the novel mechanism, complex multi‑arm design, stringent central‑apnea criteria, and historically low success rates for Phase 2 sleep‑apnea interventions, there is a high likelihood the study will not meet its primary endpoint or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.37,
      "asked_at": "2026-12-09T00:12:29+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.04,
+   "spread": 0.36,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1320,13 +1371,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:02:32+00:00",
+     "reason": "Testing a known steroid/bronchodilator combo versus albuterol alone gives a moderate chance the primary exacerbation endpoint won't be met due to safety or insufficient incremental efficacy."
+    },
     "Combined AI forecast": {
      "p_fail": 0.235,
      "asked_at": "2026-12-09T00:12:33+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.13,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1363,13 +1419,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:02:33+00:00",
+     "reason": "Given the high efficacy of semaglutide, the stringent dual primary endpoints, and the difficulty of demonstrating superiority with a new GLP‑1 analog, the trial has a roughly two‑thirds chance of not meeting its primary goals or being stopped early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.17,
      "asked_at": "2026-12-09T00:12:39+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.14,
+   "spread": 0.56,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1406,10 +1467,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.74,
+     "asked_at": "2026-12-30T09:02:42+00:00",
+     "reason": "Given the historically low success rates of disease-modifying OA drugs and the challenging structural MRI endpoints, the trial is more likely than not to miss its primary outcomes or be halted for futility or safety."
+    },
     "Combined AI forecast": {
      "p_fail": 0.7,
      "asked_at": "2026-12-09T00:12:42+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.16,
@@ -1449,13 +1515,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.56,
+     "asked_at": "2026-12-30T09:03:02+00:00",
+     "reason": "Given the competitive standard of care, modest historical success rates for phase 3 HER2‑targeted trials, and potential safety or efficacy challenges with a novel ADC, the trial has a slightly higher than even chance of not meeting its primary endpoint or being stopped early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.13,
      "asked_at": "2026-12-09T00:12:47+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.14,
+   "spread": 0.5,
    "known": true,
    "known_kind": "entrant",
    "known_note": "Claude Opus 5.5 said: SHR-A1811 is a trastuzumab deruxtecan-like HER2 ADC with strong phase 1/2 activity in HER2-positive breast cancer, and analogous DESTINY-Breast03 data plus reports of positive interim PFS results make superiority over pyrotinib plus capecitabine highly likely.",
@@ -1492,13 +1563,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.56,
+     "asked_at": "2026-12-30T09:03:02+00:00",
+     "reason": "Given typical Phase 2 ophthalmology success rates, the novel bispecific IBI302 faces moderate efficacy and safety uncertainties versus an established active comparator, suggesting a slightly higher than even chance of missing its BCVA endpoint or being halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.35,
      "asked_at": "2026-12-09T00:27:37+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.1,
+   "spread": 0.26,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1535,10 +1611,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.26,
+     "asked_at": "2026-12-30T09:03:10+00:00",
+     "reason": "Based on comparable PARP‑abiraterone phase 3 data showing efficacy but also notable toxicities, the trial faces moderate risk of not meeting rPFS or encountering safety/futility issues."
+    },
     "Combined AI forecast": {
      "p_fail": 0.24,
      "asked_at": "2026-12-09T00:27:43+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -1578,13 +1659,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:03:16+00:00",
+     "reason": "Given limited prior efficacy data for CBT-001 in pterygium and the stringent dual primary endpoints, there is a moderate to high risk of not meeting the primary outcome or encountering safety/futility issues."
+    },
     "Combined AI forecast": {
      "p_fail": 0.51,
      "asked_at": "2026-12-09T00:27:47+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.18,
+   "spread": 0.26,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1621,10 +1707,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:03:25+00:00",
+     "reason": "Given modest historical Phase 3 success rates for novel S1P modulators in autoimmune disease, the size and duration of the trial, and potential safety concerns, the likelihood of not meeting the primary SRI‑4 endpoint or encountering futility/safety issues is roughly two‑thirds."
+    },
     "Combined AI forecast": {
      "p_fail": 0.615,
      "asked_at": "2026-12-09T00:27:51+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.09,
@@ -1664,13 +1755,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-30T09:03:43+00:00",
+     "reason": "Given the novel inactive TED indication, modest historical phase‑3 success rates in ophthalmology, and potential efficacy/safety uncertainties, there is roughly a 38% chance the trial will not meet its primary endpoint or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.13,
      "asked_at": "2026-12-09T00:27:55+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.06,
+   "spread": 0.28,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1707,13 +1803,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-30T09:03:49+00:00",
+     "reason": "Acute stroke neuroprotection trials historically have high failure rates, and the stringent safety endpoint of symptomatic intracranial hemorrhage within 24 h makes it unlikely to meet the primary outcome in a Phase 2b study."
+    },
     "Combined AI forecast": {
      "p_fail": 0.345,
      "asked_at": "2026-12-09T00:27:58+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.01,
+   "spread": 0.38,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1750,13 +1851,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.22,
+     "asked_at": "2026-12-30T09:03:55+00:00",
+     "reason": "Given lecanemab's prior positive Phase 3 data but the historically high attrition in early‑Alzheimer trials and potential safety/efficacy uncertainties, the chance of not meeting the primary endpoint or stopping early is moderate."
+    },
     "Combined AI forecast": {
      "p_fail": 0.015,
      "asked_at": "2026-12-09T00:28:01+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.22,
    "known": true,
    "known_kind": "entrant",
    "known_note": "Claude Opus 5.5 said: This is Clarity AD, whose core-study primary endpoint (18-month CDR-SB) was already met in 2022 (27% slowing, p<0.001, leading to full FDA approval), and the remaining extension-phase primary outcomes are descriptive safety and exposure measures that are very unlikely to count as a failure.",
@@ -1793,13 +1899,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.48,
+     "asked_at": "2026-12-30T09:04:01+00:00",
+     "reason": "Limited prior efficacy data in HCM combined with safety concerns and a modest endpoint raise the likelihood of not meeting the primary outcome."
+    },
     "Combined AI forecast": {
      "p_fail": 0.635,
      "asked_at": "2026-12-09T00:28:05+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.17,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1836,13 +1947,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "4 of the 6 past Phase 1/Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.72,
+     "asked_at": "2026-12-30T09:04:12+00:00",
+     "reason": "Phase I/II oncology combination trials often face high attrition from safety and efficacy uncertainties, making failure more likely."
+    },
     "Combined AI forecast": {
      "p_fail": 0.33,
      "asked_at": "2026-12-09T00:28:09+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.16,
+   "spread": 0.47,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1879,13 +1995,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.71,
+     "asked_at": "2026-12-30T09:04:26+00:00",
+     "reason": "Phase 2 ulcerative colitis trials historically have a low success rate, and the modest efficacy signal required for a clinical response at week 12 makes failure due to insufficient efficacy or safety concerns most likely."
+    },
     "Combined AI forecast": {
      "p_fail": 0.565,
      "asked_at": "2026-12-09T00:28:14+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.16,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1922,13 +2043,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:04:27+00:00",
+     "reason": "Phase‑2 obesity trials historically have high attrition and the stringent weight‑loss endpoint plus safety exclusions raise the risk of not meeting efficacy."
+    },
     "Combined AI forecast": {
      "p_fail": 0.095,
      "asked_at": "2026-12-09T00:28:19+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.09,
+   "spread": 0.63,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -1965,13 +2091,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:04:36+00:00",
+     "reason": "Given the modest early data for CD70 antibodies, the high bar for overall survival benefit in AML, and the risk of added toxicity in an already vulnerable population, the trial has a higher likelihood of not meeting its primary endpoint or being halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.765,
      "asked_at": "2026-12-09T00:28:22+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.1,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2008,13 +2139,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:04:52+00:00",
+     "reason": "Phase‑3 epilepsy trials often have high attrition and the multiple dose arms increase the chance the primary seizure‑frequency endpoint will not reach significance or the study will be halted for safety/futility."
+    },
     "Combined AI forecast": {
      "p_fail": 0.315,
      "asked_at": "2026-12-09T00:28:28+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.13,
+   "spread": 0.41,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2051,13 +2187,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-30T09:05:18+00:00",
+     "reason": "Strong adult efficacy data and a generally favorable safety profile suggest success, but pediatric safety uncertainties and regulatory caution give about a 30% chance of missing the primary endpoint or stopping early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.09,
      "asked_at": "2026-12-09T00:28:33+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.06,
+   "spread": 0.26,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2094,13 +2235,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:05:34+00:00",
+     "reason": "The ambitious neoadjuvant combination and stringent 24‑month EFS endpoint give it a moderate‑to‑high risk of not meeting its primary goal or being halted for futility/safety."
+    },
     "Combined AI forecast": {
      "p_fail": 0.225,
      "asked_at": "2026-12-09T00:28:37+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.05,
+   "spread": 0.46,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2137,13 +2283,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-30T09:05:34+00:00",
+     "reason": "Phase‑2 trials for novel IBAT inhibitors in PBC have modest historical success and safety concerns (e.g., diarrhea) that raise the risk of not meeting the itch‑score endpoint or early termination."
+    },
     "Combined AI forecast": {
      "p_fail": 0.25,
      "asked_at": "2026-12-09T00:28:42+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.1,
+   "spread": 0.42,
    "known": true,
    "known_kind": "entrant",
    "known_note": "Claude Opus 5.5 said: The IBAT-inhibitor class has been validated for PBC pruritus (linerixibat's GLISTEN met its primary endpoint), and Part 1 interim data for volixibat supported advancing the 20mg dose, but large placebo responses in itch trials and GI-tolerability-driven dropouts remain real risks for Part 2.",
@@ -2180,13 +2331,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-30T09:05:41+00:00",
+     "reason": "Given modest historical success rates for phase‑3 oncology ADCs, safety concerns (e.g., interstitial lung disease) and a heterogeneous chemotherapy comparator, there is a slightly higher than average chance the trial will not meet its PFS endpoint or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.2,
      "asked_at": "2026-12-09T00:28:46+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.2,
+   "spread": 0.45,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2223,13 +2379,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "13 of the 17 past Phase 2/Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:05:51+00:00",
+     "reason": "Historical oncology trial failure rates are high, and the experimental immunotherapy combo must outperform the established atezolizumab‑bevacizumab regimen, making failure more likely."
+    },
     "Combined AI forecast": {
      "p_fail": 0.765,
      "asked_at": "2026-12-09T00:28:49+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.01,
+   "spread": 0.09,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2266,13 +2427,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:06:00+00:00",
+     "reason": "Given typical Phase 3 attrition (~30‑40%) and the high efficacy bar in a TNF‑IR psoriatic arthritis population, the trial has a moderate risk of not meeting its ACR50 primary endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.135,
      "asked_at": "2026-12-09T00:28:53+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.23,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2309,13 +2475,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:06:09+00:00",
+     "reason": "Moderate risk due to high efficacy bar, competition in LDL‑C lowering therapies, and potential safety or futility concerns typical for Phase 3 lipid‑lowering trials."
+    },
     "Combined AI forecast": {
      "p_fail": 0.035,
      "asked_at": "2026-12-09T00:28:57+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.01,
+   "spread": 0.32,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2352,13 +2523,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "4 of the 6 past Phase 1/Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-30T09:06:17+00:00",
+     "reason": "Early‑phase, first‑in‑human study of a novel agent in a complex disease carries moderate risk of safety issues or insufficient efficacy to meet the primary proptosis endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.37,
      "asked_at": "2026-12-09T00:29:02+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.3,
+   "spread": 0.35,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2395,13 +2571,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-30T09:06:24+00:00",
+     "reason": "Given the high efficacy benchmark set by aflibercept, the novel implant's safety and delivery challenges, and historical ~50‑60% Phase 3 success rates in AMD, the trial faces a moderate‑to‑high risk of not meeting its primary BCVA endpoint or being halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.375,
      "asked_at": "2026-12-09T00:29:07+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.15,
+   "spread": 0.28,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2438,10 +2619,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.63,
+     "asked_at": "2026-12-30T09:06:34+00:00",
+     "reason": "Given the modest historical success rate of novel immunotherapy combos in NSCLC and the stringent comparison against an active durvalumab control, the trial faces a high likelihood of not meeting its PFS endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.695,
      "asked_at": "2026-12-09T00:29:13+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.15,
@@ -2481,13 +2667,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "13 of the 17 past Phase 2/Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-30T09:06:54+00:00",
+     "reason": "Given the high efficacy bar against an established anti‑VEGF (ranibizumab) and typical success rates for pivotal Phase 2/3 ophthalmology trials, the likelihood of not meeting the BCVA endpoint or encountering safety/futility concerns is moderate to high."
+    },
     "Combined AI forecast": {
      "p_fail": 0.51,
      "asked_at": "2026-12-09T00:29:17+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.02,
+   "spread": 0.12,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2524,13 +2715,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-30T09:06:55+00:00",
+     "reason": "Given the modest historical success rate of novel LDL‑C lowering agents in Phase 3 and remaining uncertainties around safety and magnitude of LDL‑C reduction, there is roughly a one‑third chance the primary endpoint will not be met or the study halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.035,
      "asked_at": "2026-12-09T00:29:20+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.01,
+   "spread": 0.29,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2567,13 +2763,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-30T09:07:03+00:00",
+     "reason": "The trial faces moderate risk due to the novel anti‑LAG‑3 agent, possible safety/tolerability issues, and uncertain incremental efficacy over pembrolizumab in the adjuvant setting."
+    },
     "Combined AI forecast": {
      "p_fail": 0.8,
      "asked_at": "2026-12-09T00:29:32+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.0,
+   "spread": 0.35,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2610,13 +2811,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "13 of the 17 past Phase 2/Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-30T09:07:13+00:00",
+     "reason": "The novel PKC/MET combo faces high uncertainty in efficacy and safety against established immunotherapies in a difficult-to-treat, HLA‑negative uveal melanoma population."
+    },
     "Combined AI forecast": {
      "p_fail": 0.305,
      "asked_at": "2026-12-09T00:29:35+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.31,
+   "spread": 0.47,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2653,10 +2859,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.12,
+     "asked_at": "2026-12-30T09:07:25+00:00",
+     "reason": "Given Pfizer's prior successful Phase 3 data for RSVpreF in older adults and the trial’s robust design, the likelihood of missing the primary endpoint or early termination is low."
+    },
     "Combined AI forecast": {
      "p_fail": 0.105,
      "asked_at": "2026-12-09T00:29:40+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.15,
@@ -2696,13 +2907,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-30T09:07:34+00:00",
+     "reason": "Limited prior data for alectinib in stage III post‑chemoradiation and a strong durvalumab control raise the risk of not meeting the PFS endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.17,
      "asked_at": "2026-12-09T00:29:45+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.1,
+   "spread": 0.43,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2739,13 +2955,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-30T09:07:49+00:00",
+     "reason": "Based on historical Phase 3 AD biologic success (~60% meet primary) and the added difficulty of enrolling patients with prior biologic/JAK‑inhibitor failure, the trial has roughly a 40‑45% chance of not meeting its endpoints or stopping early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.35,
      "asked_at": "2026-12-09T00:29:49+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.1,
+   "spread": 0.12,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2782,13 +3003,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-30T09:07:56+00:00",
+     "reason": "Given the strong efficacy of similar GLP‑1 agents but the added safety concerns and the ambitious multi‑dose design, there is a moderate (~27%) chance the study will miss its weight‑loss endpoint or be halted for safety/futility."
+    },
     "Combined AI forecast": {
      "p_fail": 0.045,
      "asked_at": "2026-12-09T00:29:52+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.24,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2825,13 +3051,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.46,
+     "asked_at": "2026-12-30T09:08:04+00:00",
+     "reason": "Given moderate historical Phase 3 success rates for obesity drugs, potential safety concerns with GLP‑1 analogues, and the stringent efficacy requirement, there is roughly a 46% chance the trial will not meet its primary endpoint or be stopped early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.035,
      "asked_at": "2026-12-09T00:29:55+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.01,
+   "spread": 0.43,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2868,13 +3099,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.27,
+     "asked_at": "2026-12-30T09:08:12+00:00",
+     "reason": "Given the promising earlier-phase data for insulin icodec and the relatively modest efficacy endpoint (HbA1c change) compared to an established daily insulin, the trial has a moderate (~27%) risk of failing to meet its primary goal or being stopped early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.125,
      "asked_at": "2026-12-09T00:30:00+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.05,
+   "spread": 0.17,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2911,13 +3147,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.34,
+     "asked_at": "2026-12-30T09:08:19+00:00",
+     "reason": "Based on typical Phase 3 failure rates for new pediatric asthma therapies and limited prior efficacy data for this triple combination, the study has roughly a one‑in‑three chance of missing its primary endpoint or being halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.225,
      "asked_at": "2026-12-09T00:30:04+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.05,
+   "spread": 0.14,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -2954,10 +3195,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-30T09:08:30+00:00",
+     "reason": "The trial faces modest incremental efficacy after prior CDK4/6 inhibition and known safety challenges, yielding a moderate risk of not meeting the PFS endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.31,
      "asked_at": "2026-12-09T00:30:12+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -2997,13 +3243,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.77,
+     "asked_at": "2026-12-30T09:08:41+00:00",
+     "reason": "Given modest HER2 expression requirements, strong standard‑of‑care comparator, and historically low phase‑3 success rates for novel ADC‑immunotherapy combos in urothelial cancer, the trial faces a high risk of missing its primary endpoints or being halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.135,
      "asked_at": "2026-12-09T00:30:18+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.01,
+   "spread": 0.64,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3040,13 +3291,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.42,
+     "asked_at": "2026-12-30T09:09:10+00:00",
+     "reason": "The trial faces moderate risk of not meeting the OR endpoint due to potential safety issues and limited incremental efficacy over pembrolizumab alone."
+    },
     "Combined AI forecast": {
      "p_fail": 0.195,
      "asked_at": "2026-12-09T00:30:21+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.09,
+   "spread": 0.27,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3083,13 +3339,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.55,
+     "asked_at": "2026-12-30T09:09:11+00:00",
+     "reason": "Despite prior efficacy data, phase‑2 oncology trials in a specific Chinese cohort face moderate risk of not meeting PFS due to population‑specific efficacy or safety variations."
+    },
     "Combined AI forecast": {
      "p_fail": 0.25,
      "asked_at": "2026-12-09T00:30:25+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.1,
+   "spread": 0.35,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3126,13 +3387,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:09:30+00:00",
+     "reason": "The trial faces a moderate risk of not meeting the stringent bladder‑intact EFS endpoint and potential safety/futility concerns despite promising early data for pembrolizumab in bladder cancer."
+    },
     "Combined AI forecast": {
      "p_fail": 0.49,
      "asked_at": "2026-12-09T00:30:35+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.08,
+   "spread": 0.18,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3169,13 +3435,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:09:38+00:00",
+     "reason": "Given typical Phase 3 oncology success rates and the challenge of showing superiority or clear non‑inferiority over established long‑acting octreotide formulations, there is about a 35% chance the trial will not meet its primary PFS endpoint or be stopped early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.575,
      "asked_at": "2026-12-09T00:30:39+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.15,
+   "spread": 0.3,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3212,10 +3483,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-30T09:09:58+00:00",
+     "reason": "Phase 2 migraine prevention studies have modest success rates and the trial’s multiple dose arms, stringent efficacy endpoint, and early‑stage safety uncertainties increase the risk of not meeting the primary outcome or being halted for futility or safety."
+    },
     "Combined AI forecast": {
      "p_fail": 0.595,
      "asked_at": "2026-12-09T00:30:44+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.15,
@@ -3255,13 +3531,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.71,
+     "asked_at": "2026-12-30T09:09:58+00:00",
+     "reason": "Given the historically low response rates of CDK4/6 inhibitors in high‑grade glioma and the modest success odds for phase‑2 oncology trials, the study faces a high chance of not meeting its EFS endpoint or being halted for futility or safety."
+    },
     "Combined AI forecast": {
      "p_fail": 0.81,
      "asked_at": "2026-12-09T00:30:48+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.02,
+   "spread": 0.11,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3298,13 +3579,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:10:04+00:00",
+     "reason": "Given the modest incremental benefit expected from a low dose add‑on to semaglutide and typical Phase 2 weight‑loss trial attrition, there is a high likelihood the primary weight‑loss endpoint will not be met or the study could be halted for futility or safety."
+    },
     "Combined AI forecast": {
      "p_fail": 0.485,
      "asked_at": "2026-12-09T00:30:52+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.07,
+   "spread": 0.21,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3341,13 +3627,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-30T09:10:10+00:00",
+     "reason": "Given the modest historical success rate of Phase 2b asthma trials targeting IL‑5 and the competitive landscape, there is a slightly higher than even chance the study will not meet its primary FEV1 endpoint or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.44,
      "asked_at": "2026-12-09T00:30:55+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.02,
+   "spread": 0.15,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3384,13 +3675,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.38,
+     "asked_at": "2026-12-30T09:10:20+00:00",
+     "reason": "The trial faces moderate risk as it tests a novel multivalent MVA vaccine for two encephalitis viruses, creating higher uncertainty around achieving the required immunogenicity and safety thresholds."
+    },
     "Combined AI forecast": {
      "p_fail": 0.165,
      "asked_at": "2026-12-09T00:31:00+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.13,
+   "spread": 0.28,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3427,13 +3723,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-30T09:10:40+00:00",
+     "reason": "Modest incremental efficacy over pembrolizumab‑chemo and potential safety/tolerability issues make failure more likely than success"
+    },
     "Combined AI forecast": {
      "p_fail": 0.17,
      "asked_at": "2026-12-09T00:31:07+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.26,
+   "spread": 0.54,
    "known": true,
    "known_kind": "entrant",
    "known_note": "Claude Opus 5.5 said: This is ASCENT-04/KEYNOTE-D19, which Gilead reported in 2025 as meeting its BICR-assessed PFS primary endpoint (HR about 0.65; median 11.2 vs 7.8 months, presented at ASCO 2025), so the remaining risk is mainly about how the registry ultimately records the outcome.",
@@ -3470,13 +3771,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "4 of the 6 past Phase 1/Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.73,
+     "asked_at": "2026-12-30T09:10:57+00:00",
+     "reason": "As a first‑in‑human Phase 1/2 study of a novel biologic, historical success rates are low and safety/efficacy uncertainties are high, leading to an estimated ~73% chance of not meeting primary endpoints or being halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.15,
      "asked_at": "2026-12-09T00:31:10+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.06,
+   "spread": 0.61,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3513,13 +3819,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "13 of the 17 past Phase 2/Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.67,
+     "asked_at": "2026-12-30T09:10:58+00:00",
+     "reason": "High historical attrition in neuropathic pain drug trials and limited prior efficacy data for basimglurant increase the risk of not meeting the primary endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.565,
      "asked_at": "2026-12-09T00:31:13+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.12,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3556,13 +3867,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:11:04+00:00",
+     "reason": "Phase‑2 narcolepsy trials have historically low success rates and the study’s modest sample size, multiple dose escalations, and stringent MSL endpoint increase the risk of not meeting efficacy or encountering safety concerns."
+    },
     "Combined AI forecast": {
      "p_fail": 0.235,
      "asked_at": "2026-12-09T00:31:17+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.17,
+   "spread": 0.53,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3599,13 +3915,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.67,
+     "asked_at": "2026-12-30T09:11:11+00:00",
+     "reason": "Sjogren's disease trials historically have low success rates and Nipocalimab lacks extensive Phase 2 efficacy data in this indication, making failure more likely."
+    },
     "Combined AI forecast": {
      "p_fail": 0.425,
      "asked_at": "2026-12-09T00:31:22+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.15,
+   "spread": 0.32,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3642,10 +3963,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.45,
+     "asked_at": "2026-12-30T09:11:20+00:00",
+     "reason": "The trial tests a longer 36‑week refill interval, which may compromise efficacy compared to the proven 24‑week regimen, raising the risk of missing the primary visual acuity endpoint despite a solid safety background."
+    },
     "Combined AI forecast": {
      "p_fail": 0.405,
      "asked_at": "2026-12-09T00:31:28+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.33,
@@ -3685,13 +4011,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-30T09:11:57+00:00",
+     "reason": "Given the stringent HiSCR75 endpoint, modest historical Phase 2 success rates for JAK inhibitors in hidradenitis suppurativa, and the limited patient population, there is a higher than average chance the trial will not meet its primary goal or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.625,
      "asked_at": "2026-12-09T00:31:31+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.05,
+   "spread": 0.08,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3728,13 +4059,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:11:59+00:00",
+     "reason": "Moderate risk of not meeting PFS endpoints, especially in wild‑type patients, despite tolerable safety and prior EZH2‑mutant efficacy."
+    },
     "Combined AI forecast": {
      "p_fail": 0.68,
      "asked_at": "2026-12-09T00:31:42+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.36,
+   "spread": 0.51,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3771,13 +4107,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:12:09+00:00",
+     "reason": "Based on historical Phase 3 oncology success rates and modest added benefit/safety uncertainties of adding acalabrutinib to BR in older MCL patients, there is roughly a 35% chance of not meeting the primary PFS endpoint or early termination."
+    },
     "Combined AI forecast": {
      "p_fail": 0.115,
      "asked_at": "2026-12-09T00:31:47+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.17,
+   "spread": 0.32,
    "known": true,
    "known_kind": "entrant",
    "known_note": "Claude Opus 5.5 said: This is the ECHO trial, which reported a significant PFS improvement for acalabrutinib plus BR over placebo plus BR (HR about 0.73) and led to regulatory approval, so the primary endpoint has effectively already been met.",
@@ -3814,13 +4155,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:12:27+00:00",
+     "reason": "Based on typical Phase 2b success rates (~30‑35%) for novel PsA therapies and added uncertainty from multiple dosing arms and early‑stage safety data, the trial has a roughly 68% chance of not meeting its primary endpoint or being halted."
+    },
     "Combined AI forecast": {
      "p_fail": 0.465,
      "asked_at": "2026-12-09T00:31:51+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.23,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3857,10 +4203,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.46,
+     "asked_at": "2026-12-30T09:12:27+00:00",
+     "reason": "Moderate risk of not meeting the eGFR endpoint given mixed prior data on zibotentan and potential safety/tolerability issues in CKD patients"
+    },
     "Combined AI forecast": {
      "p_fail": 0.45,
      "asked_at": "2026-12-09T00:31:54+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.04,
@@ -3900,13 +4251,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-30T09:12:50+00:00",
+     "reason": "Given the modest historical success of oral HIF‑PH agents in CKD anemia and potential safety and efficacy uncertainties, there is a moderate likelihood the trial will not meet its primary endpoint or be stopped early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.175,
      "asked_at": "2026-12-09T00:31:58+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.11,
+   "spread": 0.45,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3943,13 +4299,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.52,
+     "asked_at": "2026-12-30T09:12:51+00:00",
+     "reason": "The active comparator and ambitious 4‑week endpoint increase the difficulty of demonstrating superiority, raising the risk of not meeting the primary outcome."
+    },
     "Combined AI forecast": {
      "p_fail": 0.22,
      "asked_at": "2026-12-09T00:32:01+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.1,
+   "spread": 0.35,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -3986,13 +4347,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "13 of the 17 past Phase 2/Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:13:07+00:00",
+     "reason": "Given AstraZeneca's strong track record but the modest novelty of an add‑on lipid therapy and typical Phase 2/3 attrition, there is roughly a 35% chance the trial will not meet its primary PK/efficacy endpoints or be stopped early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.06,
      "asked_at": "2026-12-09T00:32:05+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.02,
+   "spread": 0.3,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4029,13 +4395,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.58,
+     "asked_at": "2026-12-30T09:13:26+00:00",
+     "reason": "Historical BTK inhibitor combos with R‑CHOP in non‑GCB DLBCL have shown limited benefit and safety concerns, making a modest success probability unlikely."
+    },
     "Combined AI forecast": {
      "p_fail": 0.625,
      "asked_at": "2026-12-09T00:32:09+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.05,
+   "spread": 0.07,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4072,13 +4443,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:13:27+00:00",
+     "reason": "Limited prior evidence of renal benefit and a stringent complete renal response endpoint raise the risk of not meeting the primary outcome."
+    },
     "Combined AI forecast": {
      "p_fail": 0.49,
      "asked_at": "2026-12-09T00:32:12+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.02,
+   "spread": 0.2,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4115,10 +4491,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.35,
+     "asked_at": "2026-12-30T09:13:35+00:00",
+     "reason": "Based on Tenapanor's prior Phase 2 efficacy, moderate safety profile, and typical Phase 3 success rates for constipation agents, there is a roughly 35% chance the trial will not meet its primary endpoint or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.41,
      "asked_at": "2026-12-09T00:32:17+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.28,
@@ -4158,13 +4539,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:13:41+00:00",
+     "reason": "Phase‑2 obesity trials with an active GLP‑1 comparator face a high efficacy bar and historically see around 60‑70% not meeting primary weight‑loss endpoints."
+    },
     "Combined AI forecast": {
      "p_fail": 0.35,
      "asked_at": "2026-12-09T00:32:23+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.2,
+   "spread": 0.43,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4201,13 +4587,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.34,
+     "asked_at": "2026-12-30T09:13:50+00:00",
+     "reason": "The trial faces a moderate risk of failing to meet its visual acuity endpoint due to the high efficacy benchmark set by aflibercept and the inherent challenges of demonstrating superiority or non‑inferiority in a competitive AMD space."
+    },
     "Combined AI forecast": {
      "p_fail": 0.21,
      "asked_at": "2026-12-09T00:32:27+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.02,
+   "spread": 0.14,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4244,13 +4635,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:14:01+00:00",
+     "reason": "Given typical Phase 2 attrition rates for hyperphosphatemia agents and the challenges of multiple dose arms and dose‑titration, the trial has a moderate‑to‑high chance of not meeting its primary endpoint or stopping early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.25,
      "asked_at": "2026-12-09T00:32:32+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.0,
+   "spread": 0.43,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4287,13 +4683,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:14:18+00:00",
+     "reason": "Historical Phase 2 success rates for novel multi‑cytokine antibodies in atopic dermatitis are low, and the trial’s complex dosing/crossover design adds additional risk of not meeting efficacy or encountering safety issues."
+    },
     "Combined AI forecast": {
      "p_fail": 0.535,
      "asked_at": "2026-12-09T00:32:35+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.14,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4330,13 +4731,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:14:27+00:00",
+     "reason": "Phase 3 oncology trials have a historically low success rate and the study faces a stringent rPFS endpoint, limited safety data for the novel agent, and a heterogeneous control arm that may reduce observable benefit."
+    },
     "Combined AI forecast": {
      "p_fail": 0.37,
      "asked_at": "2026-12-09T00:32:40+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.14,
+   "spread": 0.36,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4373,13 +4779,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.62,
+     "asked_at": "2026-12-30T09:14:40+00:00",
+     "reason": "Modest Phase 2 efficacy, known JAK‑inhibitor safety signals, and a stringent BICLA endpoint make failure more likely than success."
+    },
     "Combined AI forecast": {
      "p_fail": 0.44,
      "asked_at": "2026-12-09T00:32:45+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.02,
+   "spread": 0.19,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4416,13 +4827,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:14:47+00:00",
+     "reason": "Dravet syndrome trials have historically low success rates and the intrathecal, multi‑dose design carries significant safety and efficacy uncertainty."
+    },
     "Combined AI forecast": {
      "p_fail": 0.315,
      "asked_at": "2026-12-09T00:32:48+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.13,
+   "spread": 0.41,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4459,10 +4875,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.87,
+     "asked_at": "2026-12-30T09:14:56+00:00",
+     "reason": "Given ALS’s historically low trial success rates and limited prior evidence that cromolyn sodium can modify disease progression, the Phase 2 study is likely to miss its primary endpoint or be halted for futility or safety."
+    },
     "Combined AI forecast": {
      "p_fail": 0.865,
      "asked_at": "2026-12-09T00:32:51+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -4502,13 +4923,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "4 of the 6 past Phase 1/Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-30T09:15:05+00:00",
+     "reason": "Early-phase trial with a small sample size, ambitious PASI‑75 endpoint, and limited prior data on HSK44459 suggest a moderate to high risk of not meeting efficacy or encountering safety/futility issues."
+    },
     "Combined AI forecast": {
      "p_fail": 0.485,
      "asked_at": "2026-12-09T00:32:54+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.07,
+   "spread": 0.12,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4545,13 +4971,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-30T09:15:13+00:00",
+     "reason": "Given the moderate sample size, open-label design, and reliance on a novel weekly formulation versus daily rhGH, there is a realistic but not high chance of unmet efficacy or safety issues leading to failure."
+    },
     "Combined AI forecast": {
      "p_fail": 0.17,
      "asked_at": "2026-12-09T00:32:59+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.1,
+   "spread": 0.2,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4588,13 +5019,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.25,
+     "asked_at": "2026-12-30T09:15:32+00:00",
+     "reason": "Risankizumab is already approved for Crohn's disease, so efficacy is expected, but the multi‑stage design and stringent endpoints introduce moderate risk of not meeting the primary outcomes."
+    },
     "Combined AI forecast": {
      "p_fail": 0.135,
      "asked_at": "2026-12-09T00:33:02+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.13,
+   "spread": 0.18,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4631,13 +5067,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "4 of the 6 past Phase 1/Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.71,
+     "asked_at": "2026-12-30T09:15:32+00:00",
+     "reason": "Based on historical low success rates of early‑phase oncology maintenance studies and the high bar for progression‑free survival benefit in relapsed platinum‑sensitive ovarian cancer, the trial likely has a roughly 70% chance of not meeting its primary endpoint or being halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.77,
      "asked_at": "2026-12-09T00:33:06+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.0,
+   "spread": 0.06,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4674,13 +5115,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2026-12-30T09:15:52+00:00",
+     "reason": "Obesity Phase 2 trials historically have a high attrition rate, and the stringent inclusion criteria plus competitive mechanisms increase the risk of not meeting the weight‑loss endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.15,
      "asked_at": "2026-12-09T00:33:11+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.2,
+   "spread": 0.63,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4717,13 +5163,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.78,
+     "asked_at": "2026-12-30T09:16:01+00:00",
+     "reason": "Phase 2 diabetes trials historically have low success rates and the novel mechanism of icovamenib adds considerable uncertainty to efficacy and safety outcomes."
+    },
     "Combined AI forecast": {
      "p_fail": 0.6,
      "asked_at": "2026-12-09T00:33:14+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.04,
+   "spread": 0.2,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4760,13 +5211,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-30T09:16:08+00:00",
+     "reason": "Given the strong efficacy of semaglutide, the open‑label design, and typical Phase III success rates for novel obesity drugs, there is a moderate‑to‑high chance the trial will not meet its primary weight‑loss endpoint or be halted for safety/futility."
+    },
     "Combined AI forecast": {
      "p_fail": 0.185,
      "asked_at": "2026-12-09T00:33:19+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.13,
+   "spread": 0.45,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4803,13 +5259,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.57,
+     "asked_at": "2026-12-30T09:16:15+00:00",
+     "reason": "Episodic migraine is a less proven indication for Xeomin, so uncertainties in efficacy and safety raise the risk of not meeting the primary endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.65,
      "asked_at": "2026-12-09T00:33:23+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.1,
+   "spread": 0.13,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4846,13 +5307,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2026-12-30T09:16:22+00:00",
+     "reason": "Phase‑3 oncology combination trials in relapsed/refractory DLBCL historically have ~60‑70% failure rates due to modest efficacy gains and safety concerns for new agents like SHR‑A1912."
+    },
     "Combined AI forecast": {
      "p_fail": 0.36,
      "asked_at": "2026-12-09T00:33:25+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.32,
+   "spread": 0.46,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -4889,10 +5355,15 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.32,
+     "asked_at": "2026-12-30T09:16:28+00:00",
+     "reason": "Based on historical Phase 3 success rates for botulinum toxin migraine prophylaxis and modest novel dose differentiation, the trial has a moderate (~30%) chance of missing its primary endpoint or stopping early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.36,
      "asked_at": "2026-12-09T00:33:28+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.12,
@@ -4935,7 +5406,7 @@
     "Combined AI forecast": {
      "p_fail": 0.165,
      "asked_at": "2026-12-09T00:33:31+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -4978,7 +5449,7 @@
     "Combined AI forecast": {
      "p_fail": 0.19,
      "asked_at": "2026-12-09T00:33:35+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -5021,7 +5492,7 @@
     "Combined AI forecast": {
      "p_fail": 0.02,
      "asked_at": "2026-12-09T00:33:39+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -5064,7 +5535,7 @@
     "Combined AI forecast": {
      "p_fail": 0.49,
      "asked_at": "2026-12-09T00:33:46+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.22,
@@ -5107,7 +5578,7 @@
     "Combined AI forecast": {
      "p_fail": 0.095,
      "asked_at": "2026-12-09T00:33:53+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.05,
@@ -5150,7 +5621,7 @@
     "Combined AI forecast": {
      "p_fail": 0.075,
      "asked_at": "2026-12-09T00:33:58+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.05,
@@ -5193,7 +5664,7 @@
     "Combined AI forecast": {
      "p_fail": 0.715,
      "asked_at": "2026-12-09T00:34:01+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -5236,7 +5707,7 @@
     "Combined AI forecast": {
      "p_fail": 0.59,
      "asked_at": "2026-12-09T00:34:05+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -5279,7 +5750,7 @@
     "Combined AI forecast": {
      "p_fail": 0.14,
      "asked_at": "2026-12-09T00:34:08+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -5322,7 +5793,7 @@
     "Combined AI forecast": {
      "p_fail": 0.205,
      "asked_at": "2026-12-09T00:34:11+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.11,
@@ -5365,7 +5836,7 @@
     "Combined AI forecast": {
      "p_fail": 0.2,
      "asked_at": "2026-12-09T00:34:15+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.16,
@@ -5408,7 +5879,7 @@
     "Combined AI forecast": {
      "p_fail": 0.335,
      "asked_at": "2026-12-09T00:34:18+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -5451,7 +5922,7 @@
     "Combined AI forecast": {
      "p_fail": 0.66,
      "asked_at": "2026-12-09T00:34:23+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.12,
@@ -5494,7 +5965,7 @@
     "Combined AI forecast": {
      "p_fail": 0.55,
      "asked_at": "2026-12-09T00:34:27+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -5537,7 +6008,7 @@
     "Combined AI forecast": {
      "p_fail": 0.225,
      "asked_at": "2026-12-09T00:34:30+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.05,
@@ -5580,7 +6051,7 @@
     "Combined AI forecast": {
      "p_fail": 0.515,
      "asked_at": "2026-12-09T00:34:33+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.17,
@@ -5623,7 +6094,7 @@
     "Combined AI forecast": {
      "p_fail": 0.4,
      "asked_at": "2026-12-09T00:34:37+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.0,
@@ -5666,7 +6137,7 @@
     "Combined AI forecast": {
      "p_fail": 0.595,
      "asked_at": "2026-12-09T00:34:41+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.05,
@@ -5709,7 +6180,7 @@
     "Combined AI forecast": {
      "p_fail": 0.35,
      "asked_at": "2026-12-09T00:34:45+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -5752,7 +6223,7 @@
     "Combined AI forecast": {
      "p_fail": 0.61,
      "asked_at": "2026-12-09T00:34:50+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -5795,7 +6266,7 @@
     "Combined AI forecast": {
      "p_fail": 0.675,
      "asked_at": "2026-12-09T00:34:56+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.05,
@@ -5838,7 +6309,7 @@
     "Combined AI forecast": {
      "p_fail": 0.81,
      "asked_at": "2026-12-09T00:34:59+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -5881,7 +6352,7 @@
     "Combined AI forecast": {
      "p_fail": 0.485,
      "asked_at": "2026-12-09T00:35:03+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.13,
@@ -5924,7 +6395,7 @@
     "Combined AI forecast": {
      "p_fail": 0.325,
      "asked_at": "2026-12-09T00:35:08+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.15,
@@ -5967,7 +6438,7 @@
     "Combined AI forecast": {
      "p_fail": 0.27,
      "asked_at": "2026-12-09T00:35:11+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -6010,7 +6481,7 @@
     "Combined AI forecast": {
      "p_fail": 0.845,
      "asked_at": "2026-12-09T00:35:14+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.01,
@@ -6053,7 +6524,7 @@
     "Combined AI forecast": {
      "p_fail": 0.55,
      "asked_at": "2026-12-09T00:35:19+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.14,
@@ -6096,7 +6567,7 @@
     "Combined AI forecast": {
      "p_fail": 0.265,
      "asked_at": "2026-12-09T00:35:23+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -6139,7 +6610,7 @@
     "Combined AI forecast": {
      "p_fail": 0.15,
      "asked_at": "2026-12-09T00:35:28+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.06,
@@ -6182,7 +6653,7 @@
     "Combined AI forecast": {
      "p_fail": 0.465,
      "asked_at": "2026-12-09T00:35:32+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.23,
@@ -6225,7 +6696,7 @@
     "Combined AI forecast": {
      "p_fail": 0.615,
      "asked_at": "2026-12-09T00:35:36+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.07,
@@ -6268,7 +6739,7 @@
     "Combined AI forecast": {
      "p_fail": 0.61,
      "asked_at": "2026-12-09T00:35:40+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.22,
@@ -6311,7 +6782,7 @@
     "Combined AI forecast": {
      "p_fail": 0.105,
      "asked_at": "2026-12-09T00:35:43+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.11,
@@ -6354,7 +6825,7 @@
     "Combined AI forecast": {
      "p_fail": 0.67,
      "asked_at": "2026-12-09T00:35:46+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -6397,7 +6868,7 @@
     "Combined AI forecast": {
      "p_fail": 0.855,
      "asked_at": "2026-12-09T00:35:50+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.01,
@@ -6440,7 +6911,7 @@
     "Combined AI forecast": {
      "p_fail": 0.34,
      "asked_at": "2026-12-09T00:35:54+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -6483,7 +6954,7 @@
     "Combined AI forecast": {
      "p_fail": 0.075,
      "asked_at": "2026-12-09T00:36:01+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.09,
@@ -6526,7 +6997,7 @@
     "Combined AI forecast": {
      "p_fail": 0.135,
      "asked_at": "2026-12-09T00:36:06+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -6569,7 +7040,7 @@
     "Combined AI forecast": {
      "p_fail": 0.14,
      "asked_at": "2026-12-09T00:36:12+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -6612,7 +7083,7 @@
     "Combined AI forecast": {
      "p_fail": 0.64,
      "asked_at": "2026-12-09T00:36:15+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.04,
@@ -6655,7 +7126,7 @@
     "Combined AI forecast": {
      "p_fail": 0.31,
      "asked_at": "2026-12-09T00:36:19+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -6698,7 +7169,7 @@
     "Combined AI forecast": {
      "p_fail": 0.41,
      "asked_at": "2026-12-09T00:36:22+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -6741,7 +7212,7 @@
     "Combined AI forecast": {
      "p_fail": 0.465,
      "asked_at": "2026-12-09T00:36:26+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -6784,7 +7255,7 @@
     "Combined AI forecast": {
      "p_fail": 0.435,
      "asked_at": "2026-12-09T00:36:29+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.33,
@@ -6827,7 +7298,7 @@
     "Combined AI forecast": {
      "p_fail": 0.065,
      "asked_at": "2026-12-09T00:36:33+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -6870,7 +7341,7 @@
     "Combined AI forecast": {
      "p_fail": 0.515,
      "asked_at": "2026-12-09T00:36:39+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.13,
@@ -6913,7 +7384,7 @@
     "Combined AI forecast": {
      "p_fail": 0.2,
      "asked_at": "2026-12-09T00:36:43+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.2,
@@ -6956,7 +7427,7 @@
     "Combined AI forecast": {
      "p_fail": 0.16,
      "asked_at": "2026-12-09T00:36:47+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.22,
@@ -6999,7 +7470,7 @@
     "Combined AI forecast": {
      "p_fail": 0.05,
      "asked_at": "2026-12-09T00:36:51+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -7042,7 +7513,7 @@
     "Combined AI forecast": {
      "p_fail": 0.41,
      "asked_at": "2026-12-09T00:36:55+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.22,
@@ -7085,7 +7556,7 @@
     "Combined AI forecast": {
      "p_fail": 0.185,
      "asked_at": "2026-12-09T00:36:58+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.13,
@@ -7128,7 +7599,7 @@
     "Combined AI forecast": {
      "p_fail": 0.285,
      "asked_at": "2026-12-09T00:37:01+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.07,
@@ -7171,7 +7642,7 @@
     "Combined AI forecast": {
      "p_fail": 0.4,
      "asked_at": "2026-12-09T00:37:12+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -7214,7 +7685,7 @@
     "Combined AI forecast": {
      "p_fail": 0.57,
      "asked_at": "2026-12-09T00:37:15+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.14,
@@ -7257,7 +7728,7 @@
     "Combined AI forecast": {
      "p_fail": 0.07,
      "asked_at": "2026-12-09T00:37:18+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.06,
@@ -7300,7 +7771,7 @@
     "Combined AI forecast": {
      "p_fail": 0.24,
      "asked_at": "2026-12-09T00:37:22+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -7343,7 +7814,7 @@
     "Combined AI forecast": {
      "p_fail": 0.43,
      "asked_at": "2026-12-09T00:37:28+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.06,
@@ -7386,7 +7857,7 @@
     "Combined AI forecast": {
      "p_fail": 0.14,
      "asked_at": "2026-12-09T00:37:32+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -7429,7 +7900,7 @@
     "Combined AI forecast": {
      "p_fail": 0.69,
      "asked_at": "2026-12-09T00:37:36+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -7472,7 +7943,7 @@
     "Combined AI forecast": {
      "p_fail": 0.525,
      "asked_at": "2026-12-09T00:37:40+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.11,
@@ -7515,7 +7986,7 @@
     "Combined AI forecast": {
      "p_fail": 0.615,
      "asked_at": "2026-12-09T00:37:44+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -7558,7 +8029,7 @@
     "Combined AI forecast": {
      "p_fail": 0.04,
      "asked_at": "2026-12-09T00:37:49+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.0,
@@ -7601,7 +8072,7 @@
     "Combined AI forecast": {
      "p_fail": 0.525,
      "asked_at": "2026-12-09T00:37:53+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.45,
@@ -7644,7 +8115,7 @@
     "Combined AI forecast": {
      "p_fail": 0.72,
      "asked_at": "2026-12-09T00:37:56+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.0,
@@ -7687,7 +8158,7 @@
     "Combined AI forecast": {
      "p_fail": 0.515,
      "asked_at": "2026-12-09T00:38:02+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.09,
@@ -7730,7 +8201,7 @@
     "Combined AI forecast": {
      "p_fail": 0.245,
      "asked_at": "2026-12-09T00:38:06+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.15,
@@ -7773,7 +8244,7 @@
     "Combined AI forecast": {
      "p_fail": 0.7,
      "asked_at": "2026-12-09T00:38:11+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -7816,7 +8287,7 @@
     "Combined AI forecast": {
      "p_fail": 0.13,
      "asked_at": "2026-12-09T00:38:15+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.06,
@@ -7859,7 +8330,7 @@
     "Combined AI forecast": {
      "p_fail": 0.09,
      "asked_at": "2026-12-09T00:38:19+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.06,
@@ -7902,7 +8373,7 @@
     "Combined AI forecast": {
      "p_fail": 0.68,
      "asked_at": "2026-12-09T00:38:24+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.12,
@@ -7945,7 +8416,7 @@
     "Combined AI forecast": {
      "p_fail": 0.135,
      "asked_at": "2026-12-09T00:38:34+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.17,
@@ -7988,7 +8459,7 @@
     "Combined AI forecast": {
      "p_fail": 0.71,
      "asked_at": "2026-12-09T00:38:40+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -8031,7 +8502,7 @@
     "Combined AI forecast": {
      "p_fail": 0.865,
      "asked_at": "2026-12-09T00:38:47+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -8074,7 +8545,7 @@
     "Combined AI forecast": {
      "p_fail": 0.325,
      "asked_at": "2026-12-09T00:38:52+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.05,
@@ -8117,7 +8588,7 @@
     "Combined AI forecast": {
      "p_fail": 0.39,
      "asked_at": "2026-12-09T00:38:56+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -8160,7 +8631,7 @@
     "Combined AI forecast": {
      "p_fail": 0.215,
      "asked_at": "2026-12-09T00:39:07+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.07,
@@ -8203,7 +8674,7 @@
     "Combined AI forecast": {
      "p_fail": 0.03,
      "asked_at": "2026-12-09T00:39:11+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -8246,7 +8717,7 @@
     "Combined AI forecast": {
      "p_fail": 0.04,
      "asked_at": "2026-12-09T00:39:16+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.02,
@@ -8289,7 +8760,7 @@
     "Combined AI forecast": {
      "p_fail": 0.835,
      "asked_at": "2026-12-09T00:39:36+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.07,
@@ -8332,7 +8803,7 @@
     "Combined AI forecast": {
      "p_fail": 0.355,
      "asked_at": "2026-12-09T00:39:42+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -8375,7 +8846,7 @@
     "Combined AI forecast": {
      "p_fail": 0.325,
      "asked_at": "2026-12-09T00:39:47+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.25,
@@ -8418,7 +8889,7 @@
     "Combined AI forecast": {
      "p_fail": 0.105,
      "asked_at": "2026-12-09T00:39:51+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.05,
@@ -8461,7 +8932,7 @@
     "Combined AI forecast": {
      "p_fail": 0.19,
      "asked_at": "2026-12-09T00:40:05+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -8504,7 +8975,7 @@
     "Combined AI forecast": {
      "p_fail": 0.19,
      "asked_at": "2026-12-09T00:40:11+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.12,
@@ -8547,7 +9018,7 @@
     "Combined AI forecast": {
      "p_fail": 0.275,
      "asked_at": "2026-12-09T00:40:15+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.01,
@@ -8590,7 +9061,7 @@
     "Combined AI forecast": {
      "p_fail": 0.09,
      "asked_at": "2026-12-09T00:40:28+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.08,
@@ -8633,7 +9104,7 @@
     "Combined AI forecast": {
      "p_fail": 0.84,
      "asked_at": "2026-12-09T00:40:32+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.04,
@@ -8676,7 +9147,7 @@
     "Combined AI forecast": {
      "p_fail": 0.73,
      "asked_at": "2026-12-09T00:40:35+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -8719,7 +9190,7 @@
     "Combined AI forecast": {
      "p_fail": 0.965,
      "asked_at": "2026-12-09T00:40:42+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.07,
@@ -8762,7 +9233,7 @@
     "Combined AI forecast": {
      "p_fail": 0.195,
      "asked_at": "2026-12-09T00:40:47+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.09,
@@ -8805,7 +9276,7 @@
     "Combined AI forecast": {
      "p_fail": 0.025,
      "asked_at": "2026-12-09T00:40:51+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.01,
@@ -8848,7 +9319,7 @@
     "Combined AI forecast": {
      "p_fail": 0.26,
      "asked_at": "2026-12-09T00:41:00+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.22,
@@ -8891,7 +9362,7 @@
     "Combined AI forecast": {
      "p_fail": 0.25,
      "asked_at": "2026-12-09T00:41:04+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -8934,7 +9405,7 @@
     "Combined AI forecast": {
      "p_fail": 0.31,
      "asked_at": "2026-12-09T00:41:07+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.32,
@@ -8977,7 +9448,7 @@
     "Combined AI forecast": {
      "p_fail": 0.335,
      "asked_at": "2026-12-09T00:41:10+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -9020,7 +9491,7 @@
     "Combined AI forecast": {
      "p_fail": 0.61,
      "asked_at": "2026-12-09T00:41:18+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.22,
@@ -9063,7 +9534,7 @@
     "Combined AI forecast": {
      "p_fail": 0.65,
      "asked_at": "2026-12-09T00:41:23+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.06,
@@ -9106,7 +9577,7 @@
     "Combined AI forecast": {
      "p_fail": 0.3,
      "asked_at": "2026-12-09T00:41:27+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.0,
@@ -9149,7 +9620,7 @@
     "Combined AI forecast": {
      "p_fail": 0.185,
      "asked_at": "2026-12-09T00:41:32+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.07,
@@ -9192,7 +9663,7 @@
     "Combined AI forecast": {
      "p_fail": 0.55,
      "asked_at": "2026-12-09T00:41:36+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.0,
@@ -9235,7 +9706,7 @@
     "Combined AI forecast": {
      "p_fail": 0.355,
      "asked_at": "2026-12-09T00:41:39+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.01,
@@ -9278,7 +9749,7 @@
     "Combined AI forecast": {
      "p_fail": 0.35,
      "asked_at": "2026-12-09T00:41:52+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.4,
@@ -9321,7 +9792,7 @@
     "Combined AI forecast": {
      "p_fail": 0.435,
      "asked_at": "2026-12-09T00:41:59+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.23,
@@ -9364,7 +9835,7 @@
     "Combined AI forecast": {
      "p_fail": 0.385,
      "asked_at": "2026-12-09T00:42:05+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.13,
@@ -9407,7 +9878,7 @@
     "Combined AI forecast": {
      "p_fail": 0.535,
      "asked_at": "2026-12-09T00:42:11+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -9450,7 +9921,7 @@
     "Combined AI forecast": {
      "p_fail": 0.45,
      "asked_at": "2026-12-09T00:42:15+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.0,
@@ -9493,7 +9964,7 @@
     "Combined AI forecast": {
      "p_fail": 0.025,
      "asked_at": "2026-12-09T00:42:25+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.03,
@@ -9536,7 +10007,7 @@
     "Combined AI forecast": {
      "p_fail": 0.225,
      "asked_at": "2026-12-09T00:42:29+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.19,
@@ -9579,7 +10050,7 @@
     "Combined AI forecast": {
      "p_fail": 0.385,
      "asked_at": "2026-12-09T00:11:43+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.07,
@@ -9622,7 +10093,7 @@
     "Combined AI forecast": {
      "p_fail": 0.67,
      "asked_at": "2026-12-09T00:11:55+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.1,
@@ -9662,13 +10133,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.44,
+     "asked_at": "2026-12-30T09:11:58+00:00",
+     "reason": "Given the Phase 3 design, moderate effect size expectations for a novel IL‑17 pathway inhibitor, and the competitive PsA market, there is roughly a 44% chance the trial will miss its ACR20 endpoint or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.135,
      "asked_at": "2026-12-09T00:31:36+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.11,
+   "spread": 0.36,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -9708,7 +10184,7 @@
     "Combined AI forecast": {
      "p_fail": 0.755,
      "asked_at": "2026-12-09T00:41:13+00:00",
-     "reason": "Average of 2 AI entrants."
+     "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
    "spread": 0.13,
