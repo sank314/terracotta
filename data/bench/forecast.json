@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-23",
- "open_tasks": 200,
- "known_results": 23,
+ "generated": "2026-12-30",
+ "open_tasks": 199,
+ "known_results": 24,
  "known_by_entrant": 19,
- "known_by_check": 4,
+ "known_by_check": 5,
  "predictions": 669,
  "resolved": 0,
  "sha256": "938c17fd3193d84d783921721a49a572ca2b81c738af06d10c409a15bf902546",
@@ -35,16 +35,16 @@
   {
    "name": "Claude Opus 5.5",
    "kind": "ai",
-   "open": 200,
+   "open": 199,
    "graded": null,
    "says_fail": 56,
-   "mean_p_fail": 0.3599,
+   "mean_p_fail": 0.3605,
    "first_prediction": "2026-12-08"
   },
   {
    "name": "GPT-6.2 Astra",
    "kind": "ai",
-   "open": 200,
+   "open": 199,
    "graded": null,
    "says_fail": 75,
    "mean_p_fail": 0.4189,
@@ -53,31 +53,31 @@
   {
    "name": "Phase rule (no AI)",
    "kind": "rule",
-   "open": 200,
+   "open": 199,
    "graded": null,
    "says_fail": 84,
-   "mean_p_fail": 0.4646,
+   "mean_p_fail": 0.4652,
    "first_prediction": "2026-12-10"
   },
   {
    "name": "Combined AI forecast",
    "kind": "combined",
-   "open": 200,
+   "open": 199,
    "graded": null,
    "says_fail": 64,
-   "mean_p_fail": 0.3894,
+   "mean_p_fail": 0.3897,
    "first_prediction": "2026-12-09"
   }
  ],
  "next_up": [
-  "TF-NCT05692180",
   "TF-NCT06799247",
-  "TF-NCT06238843",
   "TF-NCT06206733",
   "TF-NCT06646055",
   "TF-NCT05909397",
   "TF-NCT06388941",
-  "TF-NCT06547151"
+  "TF-NCT06547151",
+  "TF-NCT05486104",
+  "TF-NCT06531824"
  ],
  "disagree": [
   "TF-NCT06873334",
@@ -92,7 +92,7 @@
  "by_month": [
   [
    "2026-12",
-   32
+   31
   ],
   [
    "2027-01",
@@ -685,11 +685,11 @@
     }
    },
    "spread": 0.15,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
+   "known": true,
+   "known_kind": "check",
+   "known_note": "The sponsor announced on October 23, 2026 that this trial met both of its primary endpoints, progression-free survival and overall survival, with the results presented at the ESMO Congress. The forecasts were made in December 2026.",
+   "known_url": "https://www.onclive.com/view/arcotatug-tavatecan-improves-survival-in-cldn18-2-advanced-gastric-or-gej-adenocarcinoma",
+   "known_on": "2026-12-30",
    "outcome": "",
    "outcome_detail": "",
    "outcome_url": ""
