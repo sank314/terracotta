@@ -27,6 +27,17 @@
     <li><strong>Results that were already public.</strong> Some trials stay listed as running long after their main result is announced. We set a trial aside, shown but not scored, in two cases. First, when an entrant's own reason points to that trial's outcome: {{ forecast.known_by_entrant }} trials. Second, when our own check finds the result was public before the forecasts were made: {{ forecast.known_by_check }} trials, found by searching PubMed for every trial's registry number, and the news for trials past their finish date (last checked Dec 30, 2026). A trial is only ever set aside before it is graded, and each one shows the reason and the source.</li>
   </ul>
 
+  <h2 id="others">Other work on this question</h2>
+  <p>We are not the only ones testing whether AI can predict trial results, and most of these projects are larger than ours. If you are choosing a benchmark, look at them too.</p>
+  <ul>
+    <li><strong><a href="https://ct-open.net/" target="_blank" rel="noopener noreferrer">CT Open</a></strong> (UC San Diego and Elsevier). An open, live platform for trial outcome prediction. Its paper reports that simple machine-learning methods stay competitive with large language models. <a href="https://arxiv.org/abs/2604.16742" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+    <li><strong>TrialOutlook</strong>. Tracks several thousand trials and reports forecasts made before the results, on 69 trials so far. <a href="https://doi.org/10.64898/2026.11.17.26368242" target="_blank" rel="noopener noreferrer">Preprint ↗</a></li>
+    <li><strong>ClinicoBench</strong> (Insilico Medicine). A benchmark of 2,347 past trials, with forecasts frozen on 3,235 trials still running. It is run by a company that also sells a forecasting system. <a href="https://doi.org/10.64898/2026.10.13.26365373" target="_blank" rel="noopener noreferrer">Preprint ↗</a></li>
+    <li><strong>ReadoutBench</strong>. A set of 653 trials released in November 2026.</li>
+    <li><strong>A leakage audit from Caltech</strong>. It found that models could name the exact trial from its description 43 to 69% of the time, and that patient counts can give the outcome away. Our descriptions carry no patient counts for that reason. <a href="https://arxiv.org/abs/2611.37981" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+  </ul>
+  <p>What we do differently is narrow. Every forecast is public with a fingerprint that shows it was never edited. Every trial we set aside is listed with the reason and the source. Every score sits next to no-AI rules on the same trials. And we do not build or sell a forecasting model.</p>
+
   <h2>How answers are graded</h2>
   <p>The grade comes from the registry record, pulled twice through two different interfaces; a case was dropped unless both pulls agreed. We report accuracy with a 95% range, and the Brier score, which rewards a model for being confident only when it is right. An answer of exactly 50%, or one we can't read, earns half credit instead of being skipped.</p>
 
