@@ -158,6 +158,13 @@ def create_app():
             abort(404)
         return render_template("report.html", r=bench.SAMPLE_REPORT, forecast=bench.FORECAST)
 
+    @app.route("/audit")
+    def audit_page():
+        rows = bench.set_aside()
+        return render_template("audit.html", forecast=bench.FORECAST, rows=rows,
+                               by_check=[r for r in rows if r["known_kind"] == "check"],
+                               by_entrant=[r for r in rows if r["known_kind"] != "check"])
+
     @app.route("/enter")
     def enter_page():
         return render_template("enter.html", forecast=bench.FORECAST, facts=bench.live_facts(),

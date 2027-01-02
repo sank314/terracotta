@@ -58,7 +58,7 @@
       <tbody>{% for k in forecast.locks %}<tr><td>{{ k.date|nice_date }}</td><td class="num">{{ k.lines }}</td><td><code>{{ k.sha256 }}</code></td></tr>{% endfor %}</tbody>
     </table>
   </div>
-  <p class="analysis-note">{{ forecast.known_results }} trials are shown but not scored: {{ forecast.known_by_entrant }} because an entrant's own reason pointed to the outcome, and {{ forecast.known_by_check }} because our own check found the result was already public when the forecasts were made. Trials stopped for business or enrollment reasons are not graded either.</p>
+  <p class="analysis-note">{{ forecast.known_results }} trials are shown but not scored: {{ forecast.known_by_entrant }} because an entrant's own reason pointed to the outcome, and {{ forecast.known_by_check }} because our own check found the result was already public when the forecasts were made. <a href="{{ url_for('audit_page') }}">See each one in the audit log</a>. Trials stopped for business or enrollment reasons are not graded either.</p>
   {% endif %}
 </section>
 

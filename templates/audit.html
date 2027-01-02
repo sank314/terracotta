@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Audit log · Terracotta{% endblock %}
+{% from "_board.html" import pct %}
+{% block content %}
+<section class="hero hero-small">
+  <div class="wrap">
+    <p class="eyebrow">Audit log</p>
+    <h1>{{ rows|length }} trials we refuse to score</h1>
+    <p class="lede">A forecast only proves something if the answer did not exist yet. For these trials it did, so the forecasts are shown and left out of every score. Each one is listed here with the reason and the source.</p>
+    <div class="stats">
+      <div><strong>{{ rows|length }}</strong><span>trials set aside</span></div>
+      <div><strong>{{ by_check|length }}</strong><span>caught by our own check</span></div>
+      <div><strong>{{ by_entrant|length }}</strong><span>flagged from an entrant's own reason</span></div>
+      <div><strong>{{ forecast.open_tasks }}</strong><span>trials still scored</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap prose">
+  <h2>Why this page exists</h2>
+  <p>Public registries lag. A trial can stay listed as "active" for months after its sponsor has announced the result, and an AI model that has read the news can then "forecast" something it already knows. A score built on those trials would measure memory. So before a trial counts, we check journals and the news for a result, and we read every reason an entrant gives. <a href="{{ url_for('method_page') }}">Full method</a></p>
+</section>
+
+<section class="wrap" id="check">
+  <div class="results-head"><h2>Caught by our own check</h2><span class="muted small">{{ by_check|length }} trials · no entrant mentioned the result</span></div>
+  <p class="muted">The registry listed each of these as still running when the forecasts were made. The result was already public. The forecasts below are shown for the record and are not scored.</p>
+  <div class="table-wrap">
+    <table class="log board">
+      <thead><tr><th>Drug and indication</th><th>What was already public</th>{% for m in forecast.models %}<th class="num">{{ m }}</th>{% endfor %}<th>Flagged</th></tr></thead>
+      <tbody>
+        {% for r in by_check %}
+        <tr><td><a href="{{ url_for('trial_page', task_id=r.task_id) }}">{{ r.drug }}</a><div class="muted small">{{ r.indication }} · {{ r.sponsor }} · {{ r.phase }}</div></td>
+          <td>{{ r.known_note }}{% if r.known_url %} <a href="{{ r.known_url }}" target="_blank" rel="noopener noreferrer">Source ↗</a>{% endif %}</td>
+          {% for m in forecast.models %}<td class="num">{% if r.predictions[m] %}{{ pct(r.predictions[m].p_fail) }}{% else %}—{% endif %}</td>{% endfor %}
+          <td class="nowrap">{{ r.known_on|nice_date }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="analysis-note">Numbers are the chance of failure each entrant gave. A dash means that entrant did not forecast the trial.</p>
+</section>
+
+<section class="wrap" id="entrant">
+  <div class="results-head"><h2>Flagged from an entrant's own reason</h2><span class="muted small">{{ by_entrant|length }} trials</span></div>
+  <p class="muted">Each entrant gives a one-line reason with its forecast. When a reason points to that trial's own result, the trial is set aside for every entrant.</p>
+  <div class="cards">
+    {% for r in by_entrant %}
+    <details class="card task">
+      <summary><span class="task-main"><strong>{{ r.drug }}</strong> · {{ r.indication }}<span class="card-sub">{{ r.sponsor }} · {{ r.phase }} · flagged {{ r.known_on|nice_date }}</span></span><span class="badge badge-cat">Not scored</span></summary>
+      <dl class="fields">
+        <div><dt>What the entrant wrote</dt><dd>{{ r.known_note }}</dd></div>
+      </dl>
+      <footer class="card-foot"><a href="{{ url_for('trial_page', task_id=r.task_id) }}">Trial page</a><a href="{{ r.source_url }}" target="_blank" rel="noopener noreferrer">Registry record ↗</a><span class="verif-line">{{ r.task_id }}</span></footer>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap prose">
+  <h2>What this check can miss</h2>
+  <p>We search journals for every trial and the news for trials past their listed finish date. A result given only in a press release for a trial that is not yet due could slip through until that trial comes due. When we find one late, it is added here with the date we found it, and the scores are rebuilt without it.</p>
+  <p>If you know of a result we have missed{% if contact_email %}, tell us at <a href="mailto:{{ contact_email }}?subject=Audit%20log">{{ contact_email }}</a>{% else %}, tell us{% endif %}. <a href="{{ url_for('enter_page') }}">We run the same audit on private models</a>.</p>
+</section>
+{% endblock %}

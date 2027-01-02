@@ -68,6 +68,12 @@ def standings():
     return graded + [e for e in s if not e.get("graded")]
 
 
+def set_aside():
+    """Trials shown but not scored, newest flag first."""
+    rows = [r for r in FORECAST.get("rows", []) if r.get("known")]
+    return sorted(rows, key=lambda r: (r.get("known_on", ""), r["task_id"]), reverse=True)
+
+
 def pick(ids):
     return [ROWS[i] for i in ids if i in ROWS]
 

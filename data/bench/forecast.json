@@ -1,9 +1,9 @@
 {
- "generated": "2027-01-01",
- "open_tasks": 199,
- "known_results": 24,
+ "generated": "2027-01-02",
+ "open_tasks": 196,
+ "known_results": 27,
  "known_by_entrant": 19,
- "known_by_check": 5,
+ "known_by_check": 8,
  "predictions": 869,
  "resolved": 0,
  "sha256": "dd61d3c13ee717ebadcc33f2814df4f34078b9f48ee665f894e86bfc7c36e305",
@@ -52,46 +52,46 @@
   {
    "name": "Claude Opus 5.5",
    "kind": "ai",
-   "open": 199,
+   "open": 196,
    "graded": null,
    "says_fail": 56,
-   "mean_p_fail": 0.3605,
+   "mean_p_fail": 0.3613,
    "first_prediction": "2026-12-08"
   },
   {
    "name": "GPT-6.2 Astra",
    "kind": "ai",
-   "open": 199,
+   "open": 196,
    "graded": null,
-   "says_fail": 75,
-   "mean_p_fail": 0.4189,
+   "says_fail": 74,
+   "mean_p_fail": 0.4195,
    "first_prediction": "2026-12-09"
   },
   {
    "name": "Phase rule (no AI)",
    "kind": "rule",
-   "open": 199,
+   "open": 196,
    "graded": null,
    "says_fail": 84,
-   "mean_p_fail": 0.4652,
+   "mean_p_fail": 0.4672,
    "first_prediction": "2026-12-10"
   },
   {
    "name": "gpt-oss-120b",
    "kind": "ai",
-   "open": 182,
+   "open": 179,
    "graded": null,
-   "says_fail": 119,
-   "mean_p_fail": 0.5502,
+   "says_fail": 117,
+   "mean_p_fail": 0.55,
    "first_prediction": "2026-12-30"
   },
   {
    "name": "Combined AI forecast",
    "kind": "combined",
-   "open": 199,
+   "open": 196,
    "graded": null,
-   "says_fail": 64,
-   "mean_p_fail": 0.3897,
+   "says_fail": 63,
+   "mean_p_fail": 0.3904,
    "first_prediction": "2026-12-09"
   }
  ],
@@ -126,7 +126,7 @@
   ],
   [
    "2026-12",
-   28
+   25
   ],
   [
    "2027-01",
@@ -1105,11 +1105,11 @@
     }
    },
    "spread": 0.24,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
+   "known": true,
+   "known_kind": "check",
+   "known_note": "The sponsor stopped this trial on September 15, 2026 after an independent monitoring committee found the drug was not showing the expected benefit. The forecasts were made in December 2026. The registry still listed the trial as active.",
+   "known_url": "https://www.hcplive.com/view/vicadrostat-easi-kidney-trial-discontinued-for-lack-of-benefit-in-ckd",
+   "known_on": "2027-01-02",
    "outcome": "",
    "outcome_detail": "",
    "outcome_url": ""
@@ -1681,11 +1681,11 @@
     }
    },
    "spread": 0.26,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
+   "known": true,
+   "known_kind": "check",
+   "known_note": "The sponsor announced on November 5, 2026 that this trial met both of its primary endpoints. The forecasts were made in December 2026.",
+   "known_url": "https://www.fiercebiotech.com/biotech/cloudbreak-posts-phase-3-eye-disease-win-amid-ipo-storm",
+   "known_on": "2027-01-02",
    "outcome": "",
    "outcome_detail": "",
    "outcome_url": ""
@@ -1777,11 +1777,11 @@
     }
    },
    "spread": 0.28,
-   "known": false,
-   "known_kind": "",
-   "known_note": "",
-   "known_url": "",
-   "known_on": "",
+   "known": true,
+   "known_kind": "check",
+   "known_note": "The sponsor announced on October 9, 2026 that this trial met its primary endpoint at Week 24. The forecasts were made in December 2026.",
+   "known_url": "https://allsci.com/news/biotech/thyroid-eye-disease-sycume-teprotumumab-n01-meets/",
+   "known_on": "2027-01-02",
    "outcome": "",
    "outcome_detail": "",
    "outcome_url": ""
