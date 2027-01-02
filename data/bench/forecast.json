@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "open_tasks": 199,
  "known_results": 24,
  "known_by_entrant": 19,
  "known_by_check": 5,
- "predictions": 856,
+ "predictions": 869,
  "resolved": 0,
- "sha256": "a8f085b9b00eaecf3eb1dbba9945f7165bca3dbabc4b32bfe92a6abce8a8d5c9",
+ "sha256": "dd61d3c13ee717ebadcc33f2814df4f34078b9f48ee665f894e86bfc7c36e305",
  "locks": [
   {
    "date": "2026-12-08",
@@ -27,6 +27,11 @@
    "date": "2026-12-31",
    "lines": 856,
    "sha256": "a8f085b9b00eaecf3eb1dbba9945f7165bca3dbabc4b32bfe92a6abce8a8d5c9"
+  },
+  {
+   "date": "2027-01-01",
+   "lines": 869,
+   "sha256": "dd61d3c13ee717ebadcc33f2814df4f34078b9f48ee665f894e86bfc7c36e305"
   }
  ],
  "models": [
@@ -74,10 +79,10 @@
   {
    "name": "gpt-oss-120b",
    "kind": "ai",
-   "open": 171,
+   "open": 182,
    "graded": null,
-   "says_fail": 110,
-   "mean_p_fail": 0.5476,
+   "says_fail": 119,
+   "mean_p_fail": 0.5502,
    "first_prediction": "2026-12-30"
   },
   {
@@ -91,14 +96,14 @@
   }
  ],
  "next_up": [
-  "TF-NCT06531824",
-  "TF-NCT06797297",
-  "TF-NCT06660394",
-  "TF-NCT05464784",
-  "TF-NCT07162883",
-  "TF-NCT06776432",
-  "TF-NCT06052267",
-  "TF-NCT06884293"
+  "TF-NCT06641089",
+  "TF-NCT07000136",
+  "TF-NCT06401044",
+  "TF-NCT06495918",
+  "TF-NCT05221840",
+  "TF-NCT06957080",
+  "TF-NCT07000123",
+  "TF-NCT05608291"
  ],
  "disagree": [
   "TF-NCT05911295",
@@ -9968,6 +9973,11 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2027-01-02T06:12:56+00:00",
+     "reason": "Given the historically low success rates of Phase 3 pancreatic cancer trials and the added uncertainty of intra‑arterial delivery, the study faces a high risk of not meeting its overall survival endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.61,
      "asked_at": "2026-12-09T00:41:18+00:00",
@@ -10010,6 +10020,11 @@
      "p_fail": 0.6372,
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
+    },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2027-01-02T06:12:56+00:00",
+     "reason": "Phase‑2 pain trials in endometriosis historically have low success rates and the dual‑dose design adds uncertainty, making failure more likely than success."
     },
     "Combined AI forecast": {
      "p_fail": 0.65,
@@ -10054,13 +10069,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.62,
+     "asked_at": "2027-01-02T06:12:57+00:00",
+     "reason": "Gene‑therapy phase‑3 AMD trials historically have lower success rates than standard anti‑VEGF comparators, and uncertainties around durability and safety increase the risk of missing the BCVA endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.3,
      "asked_at": "2026-12-09T00:41:27+00:00",
      "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.0,
+   "spread": 0.32,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -10097,13 +10117,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.62,
+     "asked_at": "2027-01-02T06:12:58+00:00",
+     "reason": "Phase‑2 AD trials historically have a ~60% failure rate due to modest efficacy of oral agents and safety concerns, making a failure for KT‑621 more likely than success."
+    },
     "Combined AI forecast": {
      "p_fail": 0.185,
      "asked_at": "2026-12-09T00:41:32+00:00",
      "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.07,
+   "spread": 0.47,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -10139,6 +10164,11 @@
      "p_fail": 0.6372,
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
+    },
+    "gpt-oss-120b": {
+     "p_fail": 0.55,
+     "asked_at": "2027-01-02T06:12:58+00:00",
+     "reason": "Moderate risk due to novel inhaled formulation in a heterogeneous progressive pulmonary fibrosis population with limited prior data, increasing chances of unmet primary endpoint or early termination."
     },
     "Combined AI forecast": {
      "p_fail": 0.55,
@@ -10183,13 +10213,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.45,
+     "asked_at": "2027-01-02T06:12:59+00:00",
+     "reason": "While pyrotinib shows activity in HER2+ disease, the adjuvant setting now uses more effective standards (e.g., T‑DM1, pertuzumab) and the trial's placebo control plus safety concerns (diarrhea) raise the chance of missing the iDFS endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.355,
      "asked_at": "2026-12-09T00:41:39+00:00",
      "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.01,
+   "spread": 0.1,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -10226,13 +10261,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2027-01-02T06:13:00+00:00",
+     "reason": "The trial tests a novel therapy in a severe, high‑risk population with stringent TG reduction and pancreatitis endpoints, and limited early data suggest a higher chance of not meeting primary outcomes or early discontinuation."
+    },
     "Combined AI forecast": {
      "p_fail": 0.35,
      "asked_at": "2026-12-09T00:41:52+00:00",
      "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.4,
+   "spread": 0.53,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -10268,6 +10308,11 @@
      "p_fail": 0.3381,
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
+    },
+    "gpt-oss-120b": {
+     "p_fail": 0.47,
+     "asked_at": "2027-01-02T06:13:00+00:00",
+     "reason": "Limited phase‑2 data and the challenges of demonstrating superior catheter‑free days and lower infection rates versus standard AVF suggest a moderate chance of not meeting primary endpoints or early termination."
     },
     "Combined AI forecast": {
      "p_fail": 0.435,
@@ -10312,13 +10357,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "58 of the 174 past Phase 3 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.66,
+     "asked_at": "2027-01-02T06:13:08+00:00",
+     "reason": "BTK inhibitors have shown limited efficacy in HS and phase‑3 dermatology trials historically have a high attrition rate, suggesting a greater likelihood of missing the primary endpoint or early termination."
+    },
     "Combined AI forecast": {
      "p_fail": 0.385,
      "asked_at": "2026-12-09T00:42:05+00:00",
      "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.13,
+   "spread": 0.34,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -10354,6 +10404,11 @@
      "p_fail": 0.6372,
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
+    },
+    "gpt-oss-120b": {
+     "p_fail": 0.55,
+     "asked_at": "2027-01-02T06:13:17+00:00",
+     "reason": "Phase IIb asthma trials for novel IL‑33 antibodies face a high bar for efficacy and safety, and historically only about half meet their primary endpoints, giving a moderate probability of failure."
     },
     "Combined AI forecast": {
      "p_fail": 0.535,
@@ -10398,13 +10453,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.55,
+     "asked_at": "2027-01-02T06:13:27+00:00",
+     "reason": "Given the modest historical Phase 2 success rate for novel asthma add‑on therapies and the stringent exacerbation endpoint, there is a moderate‑to‑high chance the study will not meet its primary goal or be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.45,
      "asked_at": "2026-12-09T00:42:15+00:00",
      "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.0,
+   "spread": 0.1,
    "known": false,
    "known_kind": "",
    "known_note": "",
@@ -10441,13 +10501,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.55,
+     "asked_at": "2027-01-02T06:13:37+00:00",
+     "reason": "Given limited prior efficacy data in indolent SM, safety concerns with avapritinib, and the challenge of demonstrating symptom improvement over placebo in a small, heterogeneous population, there is a moderate-to-high chance the primary endpoints will not be met or the study may be halted early."
+    },
     "Combined AI forecast": {
      "p_fail": 0.025,
      "asked_at": "2026-12-09T00:42:25+00:00",
      "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.03,
+   "spread": 0.54,
    "known": true,
    "known_kind": "entrant",
    "known_note": "Claude Opus 5.5 said: This is the PIONEER trial, whose Part 2 already met its primary ISM-SAF TSS endpoint versus placebo and supported FDA approval of avapritinib for ISM in 2023; what remains is the Part 3 long-term safety readout, a descriptive endpoint that is very unlikely to count as a failure.",
@@ -10484,13 +10549,18 @@
      "asked_at": "2026-12-10T18:14:23+00:00",
      "reason": "116 of the 181 past Phase 2 trials in the Terracotta set failed."
     },
+    "gpt-oss-120b": {
+     "p_fail": 0.68,
+     "asked_at": "2027-01-02T06:13:46+00:00",
+     "reason": "Phase‑2 obesity trials historically have low success rates and the multi‑dose design increases risk of safety or futility stopping before meeting the weight‑loss endpoint."
+    },
     "Combined AI forecast": {
      "p_fail": 0.225,
      "asked_at": "2026-12-09T00:42:29+00:00",
      "reason": "Average of the 2 AI entrants from the opening round."
     }
    },
-   "spread": 0.19,
+   "spread": 0.55,
    "known": false,
    "known_kind": "",
    "known_note": "",
